@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQGYHBHHT3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TQGYHBHHT3');
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muay Thai Camp Registration Form</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #333; font-size: 15px; line-height: 1.6; }
+
+  .page-header { background: linear-gradient(135deg, #c0392b 0%, #8e1a11 100%); color: white; text-align: center; padding: 40px 20px 30px; }
+  .page-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .page-header p  { font-size: 14px; opacity: .85; max-width: 560px; margin: 0 auto; }
+
+  .form-wrapper { max-width: 780px; margin: 32px auto 60px; padding: 0 16px; }
+
+  .section-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 24px; overflow: hidden; }
+  .section-header { background: #c0392b; color: white; padding: 14px 22px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .section-header .num { background: rgba(255,255,255,.25); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .section-body { padding: 22px 22px 10px; }
+
+  .field-row { margin-bottom: 18px; }
+  .field-row.half { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field-row.third { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .field-row.half, .field-row.third { grid-template-columns: 1fr; } }
+
+  label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
+  label .req { color: #c0392b; margin-left: 3px; }
+  label .hint { font-weight: 400; color: #888; font-size: 12px; margin-left: 6px; }
+
+  input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="time"], input[type="date"], textarea, select {
+    width: 100%; padding: 9px 12px; border: 1.5px solid #ddd; border-radius: 7px;
+    font-size: 14px; font-family: inherit; color: #333; background: #fafafa;
+    transition: border-color .2s, box-shadow .2s; outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192,57,43,.1); background: #fff; }
+  textarea { resize: vertical; min-height: 80px; }
+  select { cursor: pointer; }
+  select:disabled { background: #f0f0f0; color: #aaa; cursor: not-allowed; }
+
+  .checkbox-group, .radio-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .check-item, .radio-item { display: flex; align-items: center; gap: 6px; background: #f5f5f5; border: 1.5px solid #e0e0e0; border-radius: 20px; padding: 5px 13px; cursor: pointer; font-size: 13px; transition: all .15s; user-select: none; }
+  .check-item:hover, .radio-item:hover { border-color: #c0392b; background: #fff5f5; }
+  .check-item input, .radio-item input { accent-color: #c0392b; cursor: pointer; }
+
+  /* ── Time Slot Picker ── */
+  .time-slots { display: flex; flex-direction: column; gap: 10px; }
+  .time-slot-row { border: 1.5px solid #e5e5e5; border-radius: 9px; padding: 12px 14px; background: #fafafa; }
+  .time-slot-row.active { border-color: #c0392b; background: #fff8f7; }
+  .slot-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .slot-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; }
+  .slot-toggle input[type="checkbox"] { accent-color: #c0392b; width: 16px; height: 16px; cursor: pointer; }
+  .slot-badge { background: #c0392b; color: white; font-size: 11px; padding: 2px 9px; border-radius: 10px; }
+  .slot-times { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .slot-times label { font-size: 12px; color: #666; font-weight: 500; margin-bottom: 0; white-space: nowrap; }
+  .slot-times input[type="time"] { width: 130px; font-size: 13px; padding: 5px 8px; }
+  .slot-sep { color: #aaa; font-size: 13px; }
+  .slot-days { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .day-btn { background: #f0f0f0; border: 1.5px solid #ddd; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; user-select: none; transition: all .15s; }
+  .day-btn.selected { background: #c0392b; color: white; border-color: #c0392b; }
+  .slot-body { display: none; margin-top: 4px; }
+  .slot-body.open { display: block; }
+
+  /* ── Accommodation pricing table ── */
+  .accom-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  .accom-table th { background: #f7f7f7; color: #555; font-weight: 600; padding: 8px 10px; border: 1px solid #e5e5e5; text-align: center; }
+  .accom-table th:first-child { text-align: left; }
+  .accom-table td { padding: 8px 10px; border: 1px solid #e8e8e8; vertical-align: middle; }
+  .accom-table tr.selected-row td { background: #fff8f7; }
+  .accom-table .room-label { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; user-select: none; }
+  .accom-table .room-label input[type="checkbox"] { accent-color: #c0392b; width: 15px; height: 15px; cursor: pointer; }
+  .accom-price-wrap { position: relative; }
+  .accom-price-wrap input[type="number"] { padding-right: 32px; font-size: 13px; background: #f9f9f9; }
+  .accom-price-wrap input[type="number"]:disabled { background: #f0f0f0; color: #ccc; }
+  .accom-price-wrap .unit { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 11px; color: #aaa; pointer-events: none; }
+
+  /* ── Price inputs ── */
+  .price-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 480px) { .price-row { grid-template-columns: 1fr 1fr; } }
+  .price-item label { font-size: 12px; }
+  .price-input-wrap { position: relative; }
+  .price-input-wrap input { padding-right: 40px; }
+  .price-unit { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; color: #999; pointer-events: none; }
+
+  /* ── Scale ── */
+  .scale-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .scale-row span { font-size: 12px; color: #888; white-space: nowrap; }
+  .scale-row input[type="range"] { flex: 1; accent-color: #c0392b; height: 6px; padding: 0; border: none; background: transparent; box-shadow: none; }
+  .scale-value { background: #c0392b; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+
+  .submit-bar { text-align: center; padding: 10px 0 30px; }
+  .submit-btn { background: linear-gradient(135deg, #c0392b, #8e1a11); color: white; border: none; padding: 14px 52px; font-size: 16px; font-weight: 700; border-radius: 30px; cursor: pointer; box-shadow: 0 4px 14px rgba(192,57,43,.4); transition: transform .15s, box-shadow .15s; letter-spacing: .4px; }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,57,43,.5); }
+  .submit-btn:disabled { opacity: .72; cursor: not-allowed; transform: none; }
+  .submit-status { max-width: 560px; margin: 14px auto 0; padding: 12px 16px; border-radius: 10px; font-size: 14px; line-height: 1.6; display: none; }
+  .submit-status.ok { display: block; background: #eaf8ef; color: #176c35; border: 1px solid #bce8c9; }
+  .submit-status.error { display: block; background: #fff0ed; color: #9b261b; border: 1px solid #ffd0c8; }
+  .note { font-size: 12px; color: #999; margin-top: 10px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>🥊 Muay Thai Camp Registration</h1>
+  <p>กรอกข้อมูลค่ายมวยไทยของคุณให้ครบถ้วน ทีมงานจะตรวจสอบก่อนเผยแพร่บนเว็บไซต์</p>
+</div>
+
+<div class="form-wrapper">
+<form id="campForm" name="camp-registration" onsubmit="return handleSubmit(event)">
+  <input type="hidden" name="submitted_at_client" id="submitted_at_client">
+  <input type="hidden" name="source_page" id="source_page">
+  <!-- Aggregated checkbox values (populated on submit) -->
+  <input type="hidden" name="training_levels_agg" id="agg_training_levels">
+  <input type="hidden" name="class_types_agg" id="agg_class_types">
+  <input type="hidden" name="training_focus_agg" id="agg_training_focus">
+  <input type="hidden" name="facilities_agg" id="agg_facilities">
+  <input type="hidden" name="payment_methods_agg" id="agg_payment_methods">
+
+  <!-- ===== 1. Basic Camp Profile ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">1</span>ข้อมูลพื้นฐานของค่าย</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div><label>ชื่อค่ายภาษาไทย<span class="req">*</span></label><input type="text" name="camp_name_th" placeholder="เช่น ค่ายมวยสิทธิชัย" required></div>
+        <div><label>ชื่อค่ายภาษาอังกฤษ<span class="req">*</span></label><input type="text" name="camp_name_en" placeholder="e.g. Sithichai Muay Thai" required></div>
+      </div>
+      <div class="field-row">
+        <label>ภูมิภาค<span class="req">*</span></label>
+        <select name="region" required>
+          <option value="">-- เลือกภูมิภาค --</option>
+          <option value="North">North – ภาคเหนือ</option>
+          <option value="Northeast">Northeast – ภาคอีสาน</option>
+          <option value="Central">Central – ภาคกลาง / กรุงเทพฯ</option>
+          <option value="East">East – ภาคตะวันออก (พัทยา ชลบุรี ระยอง)</option>
+          <option value="South">South – ภาคใต้ (ภูเก็ต กระบี่ สมุย)</option>
+        </select>
+      </div>
+      <div class="field-row"><label>คำอธิบายค่ายแบบสั้น<span class="req">*</span><span class="hint">1–2 ประโยค สำหรับการ์ดค่าย</span></label><textarea name="camp_short_description" rows="2" placeholder="เช่น ค่ายมวยชื่อดังใจกลางเชียงใหม่ เปิดสอนทุกระดับ รับทั้งไทยและต่างชาติ" required></textarea></div>
+      <div class="field-row"><label>คำอธิบายค่ายแบบเต็ม<span class="hint">สำหรับหน้ารายละเอียดค่าย</span></label><textarea name="camp_full_description" rows="4" placeholder="รายละเอียดเพิ่มเติม ประวัติค่าย จุดเด่น ฯลฯ"></textarea></div>
+    </div>
+  </div>
+
+  <!-- ===== 2. Location & Map ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">2</span>ที่ตั้งและแผนที่</div>
+    <div class="section-body">
+      <div class="field-row third">
+        <div><label>จังหวัด<span class="req">*</span></label><input type="text" name="province" id="province" required></div>
+        <div><label>อำเภอ/เขต<span class="req">*</span></label><input type="text" name="district" id="district" required></div>
+        <div><label>ตำบล/แขวง</label><input type="text" name="subdistrict" id="subdistrict"></div>
+      </div>
+      <div class="field-row half">
+        <div><label>รหัสไปรษณีย์</label><input type="text" name="postcode" placeholder="เช่น 50100" maxlength="5"></div>
+        <div></div>
+      </div>
+      <div class="field-row"><label>ที่อยู่เต็ม<span class="req">*</span></label><textarea name="full_address" rows="2" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด" required></textarea></div>
+      <div class="field-row"><label>Google Maps URL<span class="req">*</span><span class="hint">วาง Share Link จาก Google Maps</span></label><input type="url" name="google_maps_url" placeholder="https://maps.app.goo.gl/..." required></div>
+      <div class="field-row half">
+        <div><label>Latitude<span class="hint">เช่น 18.7883</span></label><input type="text" name="latitude" placeholder="13.756331"></div>
+        <div><label>Longitude<span class="hint">เช่น 98.9853</span></label><input type="text" name="longitude" placeholder="100.501765"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. Contact & Social ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">3</span>ติดต่อและโซเชียลมีเดีย</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div><label>เบอร์โทรศัพท์<span class="req">*</span></label><input type="text" name="phone" placeholder="02-xxx-xxxx" required></div>
+        <div><label>เบอร์มือถือ</label><input type="text" name="mobile" placeholder="08x-xxx-xxxx"></div>
+      </div>
+      <div class="field-row half">
+        <div><label>WhatsApp</label><input type="text" name="whatsapp" placeholder="+66 8x-xxx-xxxx"></div>
+        <div><label>Line ID</label><input type="text" name="line_id" placeholder="@yourcamp"></div>
+      </div>
+      <div class="field-row half">
+        <div><label>Email<span class="req">*</span></label><input type="email" name="email" placeholder="contact@yourcamp.com" required></div>
+        <div><label>Website</label><input type="url" name="website" placeholder="https://www.yourcamp.com"></div>
+      </div>
+      <div class="field-row half">
+        <div><label>Facebook</label><input type="url" name="facebook" placeholder="https://facebook.com/yourpage"></div>
+        <div><label>Instagram</label><input type="text" name="instagram" placeholder="@yourcamp"></div>
+      </div>
+      <div class="field-row half">
+        <div><label>TikTok</label><input type="text" name="tiktok" placeholder="@yourcamp"></div>
+        <div><label>YouTube</label><input type="url" name="youtube" placeholder="https://youtube.com/@yourcamp"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. Training Programs ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">4</span>โปรแกรมการฝึก</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div>
+          <label>รับชาวต่างชาติ</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="accepts_foreigners" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="accepts_foreigners" value="No"> No</label>
+          </div>
+        </div>
+        <div>
+          <label>รับคนไทย</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="accepts_thai" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="accepts_thai" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>ระดับที่เปิดสอน</label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox" name="training_levels" value="Beginner"> Beginner</label>
+          <label class="check-item"><input type="checkbox" name="training_levels" value="Intermediate"> Intermediate</label>
+          <label class="check-item"><input type="checkbox" name="training_levels" value="Professional Fighter"> Professional Fighter</label>
+          <label class="check-item"><input type="checkbox" name="training_levels" value="Fight Team"> Fight Team</label>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>ประเภทคลาส</label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox" name="class_types" value="Private Class"> Private Class</label>
+          <label class="check-item"><input type="checkbox" name="class_types" value="Group Class"> Group Class</label>
+          <label class="check-item"><input type="checkbox" name="class_types" value="Women Only"> Women Only</label>
+          <label class="check-item"><input type="checkbox" name="class_types" value="Kids Class"> Kids Class</label>
+          <label class="check-item"><input type="checkbox" name="class_types" value="Fitness / Weight Loss"> Fitness / Weight Loss</label>
+          <label class="check-item"><input type="checkbox" name="class_types" value="Retreat"> Retreat</label>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>จุดเน้นการฝึก</label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox" name="training_focus" value="Muay Thai"> Muay Thai</label>
+          <label class="check-item"><input type="checkbox" name="training_focus" value="Boxing"> Boxing</label>
+          <label class="check-item"><input type="checkbox" name="training_focus" value="MMA"> MMA</label>
+          <label class="check-item"><input type="checkbox" name="training_focus" value="BJJ"> BJJ</label>
+          <label class="check-item"><input type="checkbox" name="training_focus" value="Yoga"> Yoga</label>
+          <label class="check-item"><input type="checkbox" name="training_focus" value="Fitness"> Fitness</label>
+          <label class="check-item"><input type="checkbox" name="training_focus" value="Weight Loss"> Weight Loss</label>
+        </div>
+      </div>
+      <div class="field-row half">
+        <div><label>จำนวนครูฝึก</label><input type="number" name="trainer_count" placeholder="เช่น 5" min="1"></div>
+        <div>
+          <label>มี Champion Trainer หรือไม่</label>
+          <div class="radio-group" style="margin-top:8px">
+            <label class="radio-item"><input type="radio" name="champion_trainers" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="champion_trainers" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+      <div class="field-row"><label>รายชื่อครูฝึกหลัก</label><textarea name="head_trainers" rows="2" placeholder="เช่น ครูสมชาย – อดีตแชมป์ลุมพินี, ครูนิรันดร์ ..."></textarea></div>
+      <div class="field-row"><label>นักมวยดังประจำค่าย<span class="hint">ชื่อและผลงาน</span></label><textarea name="famous_fighters" rows="2" placeholder="เช่น บัวขาว บัญชาเมฆ – อดีตแชมป์โลก K-1 ..."></textarea></div>
+
+      <!-- Time Slot Picker -->
+      <div class="field-row">
+        <label>ตารางคลาส<span class="hint">เลือกช่วงเวลาและวันที่เปิดสอน</span></label>
+        <div class="time-slots">
+          <div class="time-slot-row" id="slot_morning">
+            <div class="slot-header">
+              <label class="slot-toggle"><input type="checkbox" id="chk_morning" onchange="toggleSlot('morning')"><span>🌅 เช้า</span></label>
+              <div class="slot-times" id="times_morning" style="display:none">
+                <label>เริ่ม</label><input type="time" name="morning_start" value="06:00"><span class="slot-sep">–</span><label>ถึง</label><input type="time" name="morning_end" value="09:00">
+              </div>
+            </div>
+            <div class="slot-body" id="days_morning">
+              <div class="slot-days">
+                <span class="day-btn" onclick="toggleDay(this,'morning','Mon')">จ</span>
+                <span class="day-btn" onclick="toggleDay(this,'morning','Tue')">อ</span>
+                <span class="day-btn" onclick="toggleDay(this,'morning','Wed')">พ</span>
+                <span class="day-btn" onclick="toggleDay(this,'morning','Thu')">พฤ</span>
+                <span class="day-btn" onclick="toggleDay(this,'morning','Fri')">ศ</span>
+                <span class="day-btn" onclick="toggleDay(this,'morning','Sat')">ส</span>
+                <span class="day-btn" onclick="toggleDay(this,'morning','Sun')">อา</span>
+              </div>
+              <input type="hidden" name="morning_days" id="hidden_morning_days">
+            </div>
+          </div>
+          <div class="time-slot-row" id="slot_afternoon">
+            <div class="slot-header">
+              <label class="slot-toggle"><input type="checkbox" id="chk_afternoon" onchange="toggleSlot('afternoon')"><span>☀️ บ่าย</span></label>
+              <div class="slot-times" id="times_afternoon" style="display:none">
+                <label>เริ่ม</label><input type="time" name="afternoon_start" value="12:00"><span class="slot-sep">–</span><label>ถึง</label><input type="time" name="afternoon_end" value="14:00">
+              </div>
+            </div>
+            <div class="slot-body" id="days_afternoon">
+              <div class="slot-days">
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Mon')">จ</span>
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Tue')">อ</span>
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Wed')">พ</span>
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Thu')">พฤ</span>
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Fri')">ศ</span>
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Sat')">ส</span>
+                <span class="day-btn" onclick="toggleDay(this,'afternoon','Sun')">อา</span>
+              </div>
+              <input type="hidden" name="afternoon_days" id="hidden_afternoon_days">
+            </div>
+          </div>
+          <div class="time-slot-row" id="slot_evening">
+            <div class="slot-header">
+              <label class="slot-toggle"><input type="checkbox" id="chk_evening" onchange="toggleSlot('evening')"><span>🌆 เย็น</span></label>
+              <div class="slot-times" id="times_evening" style="display:none">
+                <label>เริ่ม</label><input type="time" name="evening_start" value="16:00"><span class="slot-sep">–</span><label>ถึง</label><input type="time" name="evening_end" value="19:00">
+              </div>
+            </div>
+            <div class="slot-body" id="days_evening">
+              <div class="slot-days">
+                <span class="day-btn" onclick="toggleDay(this,'evening','Mon')">จ</span>
+                <span class="day-btn" onclick="toggleDay(this,'evening','Tue')">อ</span>
+                <span class="day-btn" onclick="toggleDay(this,'evening','Wed')">พ</span>
+                <span class="day-btn" onclick="toggleDay(this,'evening','Thu')">พฤ</span>
+                <span class="day-btn" onclick="toggleDay(this,'evening','Fri')">ศ</span>
+                <span class="day-btn" onclick="toggleDay(this,'evening','Sat')">ส</span>
+                <span class="day-btn" onclick="toggleDay(this,'evening','Sun')">อา</span>
+              </div>
+              <input type="hidden" name="evening_days" id="hidden_evening_days">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. Pricing ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">5</span>ราคา (บาท)</div>
+    <div class="section-body">
+      <div class="field-row">
+        <label>ราคาคลาส</label>
+        <div class="price-row">
+          <div class="price-item"><label>Private Class</label><div class="price-input-wrap"><input type="number" name="private_class_price" placeholder="0" min="0"><span class="price-unit">฿/ครั้ง</span></div></div>
+          <div class="price-item"><label>Group Class</label><div class="price-input-wrap"><input type="number" name="group_class_price" placeholder="0" min="0"><span class="price-unit">฿/ครั้ง</span></div></div>
+          <div class="price-item"><label>ค่าเช่าอุปกรณ์</label><div class="price-input-wrap"><input type="number" name="equipment_rental_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>ราคาแพ็กเกจ</label>
+        <div class="price-row">
+          <div class="price-item"><label>1 วัน</label><div class="price-input-wrap"><input type="number" name="one_day_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+          <div class="price-item"><label>1 สัปดาห์</label><div class="price-input-wrap"><input type="number" name="one_week_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+          <div class="price-item"><label>1 เดือน</label><div class="price-input-wrap"><input type="number" name="one_month_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+        </div>
+      </div>
+      <div class="field-row"><label>ราคา Long Stay<span class="hint">หรือรายละเอียด</span></label><input type="text" name="long_stay_price" placeholder="เช่น 3 เดือน 12,000 ฿ / ต่อรองได้"></div>
+    </div>
+  </div>
+
+  <!-- ===== 6. Accommodation & Facilities ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">6</span>ที่พักและสิ่งอำนวยความสะดวก</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div>
+          <label>มีที่พักในค่าย</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="has_accommodation" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="has_accommodation" value="No"> No</label>
+          </div>
+        </div>
+        <div>
+          <label>มีร้านอาหาร</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="has_restaurant" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="has_restaurant" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>ราคาที่พัก<span class="hint">ติ๊กประเภทที่มี แล้วระบุราคา</span></label>
+        <table class="accom-table">
+          <thead><tr><th style="width:36%">ประเภทที่พัก</th><th>ต่อคืน (฿)</th><th>ต่อสัปดาห์ (฿)</th><th>ต่อเดือน (฿)</th></tr></thead>
+          <tbody>
+            <tr id="row_shared">
+              <td><label class="room-label"><input type="checkbox" name="accom_shared" value="1" onchange="toggleAccomRow('shared')"> Shared Room</label></td>
+              <td><div class="accom-price-wrap"><input type="number" name="shared_night" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="shared_week" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="shared_month" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+            </tr>
+            <tr id="row_private">
+              <td><label class="room-label"><input type="checkbox" name="accom_private" value="1" onchange="toggleAccomRow('private')"> Private Room</label></td>
+              <td><div class="accom-price-wrap"><input type="number" name="private_night" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="private_week" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="private_month" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+            </tr>
+            <tr id="row_hotel">
+              <td><label class="room-label"><input type="checkbox" name="accom_hotel" value="1" onchange="toggleAccomRow('hotel')"> Hotel Partner</label></td>
+              <td><div class="accom-price-wrap"><input type="number" name="hotel_night" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="hotel_week" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="hotel_month" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+            </tr>
+            <tr id="row_guesthouse">
+              <td><label class="room-label"><input type="checkbox" name="accom_guesthouse" value="1" onchange="toggleAccomRow('guesthouse')"> Nearby Guesthouse</label></td>
+              <td><div class="accom-price-wrap"><input type="number" name="guesthouse_night" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="guesthouse_week" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+              <td><div class="accom-price-wrap"><input type="number" name="guesthouse_month" placeholder="–" min="0" disabled><span class="unit">฿</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="field-row"><label>วิธีตรวจสอบห้องว่าง</label><textarea name="room_availability_process" rows="2" placeholder="เช่น โทรจองล่วงหน้า หรือ Line @yourcamp"></textarea></div>
+      <div class="field-row">
+        <label>สิ่งอำนวยความสะดวก</label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox" name="facilities" value="Wi-Fi"> Wi-Fi</label>
+          <label class="check-item"><input type="checkbox" name="facilities" value="Fitness"> Fitness</label>
+          <label class="check-item"><input type="checkbox" name="facilities" value="Pool"> Pool</label>
+          <label class="check-item"><input type="checkbox" name="facilities" value="Sauna"> Sauna</label>
+          <label class="check-item"><input type="checkbox" name="facilities" value="Laundry"> Laundry</label>
+          <label class="check-item"><input type="checkbox" name="facilities" value="Equipment shop"> Equipment shop</label>
+          <label class="check-item"><input type="checkbox" name="facilities" value="Beach nearby"> Beach nearby</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 7. Transport ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">7</span>การเดินทางและรับส่งสนามบิน</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div>
+          <label>มีรถรับส่งสนามบิน</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="has_airport_transfer" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="has_airport_transfer" value="No"> No</label>
+          </div>
+        </div>
+        <div>
+          <label>สนามบินที่ใกล้ที่สุด</label>
+          <select name="nearest_airport">
+            <option value="">-- เลือกสนามบิน --</option>
+            <optgroup label="กรุงเทพมหานคร">
+              <option value="BKK">BKK – สุวรรณภูมิ (Bangkok)</option>
+              <option value="DMK">DMK – ดอนเมือง (Bangkok)</option>
+            </optgroup>
+            <optgroup label="ภาคเหนือ">
+              <option value="CNX">CNX – เชียงใหม่</option>
+              <option value="CEI">CEI – เชียงราย</option>
+              <option value="PHS">PHS – พิษณุโลก</option>
+              <option value="MAQ">MAQ – แม่สอด</option>
+              <option value="NNT">NNT – น่าน</option>
+              <option value="PRH">PRH – แพร่</option>
+            </optgroup>
+            <optgroup label="ภาคตะวันออก">
+              <option value="UTP">UTP – อู่ตะเภา (ระยอง/พัทยา)</option>
+            </optgroup>
+            <optgroup label="ภาคใต้">
+              <option value="HKT">HKT – ภูเก็ต</option>
+              <option value="KBV">KBV – กระบี่</option>
+              <option value="USM">USM – เกาะสมุย</option>
+              <option value="NST">NST – นครศรีธรรมราช</option>
+              <option value="HDY">HDY – หาดใหญ่ (สงขลา)</option>
+              <option value="TST">TST – ตรัง</option>
+              <option value="NAW">NAW – นราธิวาส</option>
+            </optgroup>
+            <optgroup label="ภาคอีสาน">
+              <option value="KKC">KKC – ขอนแก่น</option>
+              <option value="UTH">UTH – อุดรธานี</option>
+              <option value="UBP">UBP – อุบลราชธานี</option>
+              <option value="SNO">SNO – สกลนคร</option>
+              <option value="LOE">LOE – เลย</option>
+              <option value="BFV">BFV – บึงกาฬ</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>ราคารับส่ง</label>
+        <div class="price-row">
+          <div class="price-item"><label>ขาเดียว</label><div class="price-input-wrap"><input type="number" name="one_way_transfer_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+          <div class="price-item"><label>ไป-กลับ</label><div class="price-input-wrap"><input type="number" name="round_trip_transfer_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+          <div class="price-item"><label>จองล่วงหน้า (วัน)</label><input type="number" name="pickup_booking_notice" placeholder="เช่น 2" min="0"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 8. Visa & Long Stay ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">8</span>วีซ่าและการอยู่ระยะยาว</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div>
+          <label>มีบริการ Muay Thai Visa</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="has_muay_thai_visa" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="has_muay_thai_visa" value="No"> No</label>
+          </div>
+        </div>
+        <div><label>ระยะพักขั้นต่ำ Long Stay</label><input type="text" name="long_stay_minimum" placeholder="เช่น 1 เดือน"></div>
+      </div>
+      <div class="field-row"><label>รายละเอียดวีซ่า/เอกสาร</label><textarea name="visa_details" rows="2" placeholder="เช่น ออกหนังสือรับรองจากค่ายเพื่อขอ Non-Immigrant ED Visa ..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ===== 9. Media Assets ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">9</span>รูปภาพและวิดีโอ</div>
+    <div class="section-body">
+      <div class="field-row"><label>รูปภาพหน้าปก (URL)<span class="hint">แนะนำ landscape 1600px+</span></label><input type="url" name="cover_photo_url" placeholder="https://drive.google.com/..."></div>
+      <div class="field-row half">
+        <div><label>วิดีโอแนะนำค่าย</label><input type="url" name="video_url" placeholder="YouTube / Google Drive link"></div>
+        <div><label>Drone Video</label><input type="url" name="drone_video_url" placeholder="YouTube / Google Drive link"></div>
+      </div>
+      <div class="field-row"><label>Virtual Tour</label><input type="url" name="virtual_tour_url" placeholder="ลิงก์ Virtual Tour"></div>
+    </div>
+  </div>
+
+  <!-- ===== 10. Reviews ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">10</span>รีวิวและความน่าเชื่อถือ</div>
+    <div class="section-body">
+      <div class="field-row"><label>Google Business Profile URL<span class="hint">สำหรับดึง Google Review API</span></label><input type="url" name="google_business_url" placeholder="https://maps.google.com/?cid=..."></div>
+      <div class="field-row half">
+        <div><label>คะแนนรีวิว Google<span class="hint">0–5</span></label><input type="number" name="google_rating" placeholder="เช่น 4.8" min="0" max="5" step="0.1"></div>
+        <div><label>จำนวนรีวิว Google</label><input type="number" name="google_review_count" placeholder="เช่น 320" min="0"></div>
+      </div>
+      <div class="field-row">
+        <label>ระดับชื่อเสียงค่าย (ประเมินตัวเอง)</label>
+        <div class="scale-row">
+          <span>น้อย</span>
+          <input type="range" name="reputation_level" min="1" max="5" value="3" oninput="document.getElementById('rep_val').textContent=this.value">
+          <span>มาก</span>
+          <div class="scale-value" id="rep_val">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 11. Booking ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">11</span>การจองและการชำระเงิน</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div>
+          <label>รับจองออนไลน์</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="accepts_online_booking" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="accepts_online_booking" value="No"> No</label>
+          </div>
+        </div>
+        <div>
+          <label>ต้องจ่ายมัดจำหรือไม่</label>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="deposit_required" value="Yes"> Yes</label>
+            <label class="radio-item"><input type="radio" name="deposit_required" value="No"> No</label>
+          </div>
+        </div>
+      </div>
+      <div class="field-row half">
+        <div><label>จองล่วงหน้ากี่วัน</label><input type="number" name="booking_notice_days" placeholder="เช่น 3" min="0"></div>
+        <div><label>จำนวนคนสูงสุดต่อ booking</label><input type="number" name="max_people_per_booking" placeholder="เช่น 10" min="1"></div>
+      </div>
+      <div class="field-row">
+        <label>วิธีชำระเงินที่รับ</label>
+        <div class="checkbox-group">
+          <label class="check-item"><input type="checkbox" name="payment_methods" value="Credit Card"> Credit Card</label>
+          <label class="check-item"><input type="checkbox" name="payment_methods" value="Bank Transfer"> Bank Transfer</label>
+          <label class="check-item"><input type="checkbox" name="payment_methods" value="PromptPay"> PromptPay</label>
+          <label class="check-item"><input type="checkbox" name="payment_methods" value="PayPal"> PayPal</label>
+          <label class="check-item"><input type="checkbox" name="payment_methods" value="Wise"> Wise</label>
+          <label class="check-item"><input type="checkbox" name="payment_methods" value="Cash"> Cash</label>
+        </div>
+      </div>
+      <div class="field-row"><label>นโยบายยกเลิก/คืนเงิน</label><textarea name="cancellation_policy" rows="2" placeholder="เช่น ยกเลิกก่อน 7 วัน คืนเงินเต็ม / ยกเลิกภายใน 48 ชม. ไม่คืนมัดจำ"></textarea></div>
+    </div>
+  </div>
+
+  <!-- ===== 12. Promotions ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">12</span>โปรโมชั่นและ SEO</div>
+    <div class="section-body">
+      <div class="field-row"><label>โปรโมชั่นปัจจุบัน</label><textarea name="current_promotion" rows="2" placeholder="เช่น สมัคร 1 เดือนฟรีค่าที่พัก 1 สัปดาห์ ถึง 31 ก.ค. นี้เท่านั้น"></textarea></div>
+      <div class="field-row half">
+        <div><label>วันที่เริ่มโปรโมชั่น</label><input type="date" name="promotion_start_date"></div>
+        <div><label>วันที่หมดโปรโมชั่น</label><input type="date" name="promotion_end_date"></div>
+      </div>
+      <div class="field-row"><label>SEO Keywords<span class="hint">คั่นด้วยคอมมา</span></label><textarea name="seo_keywords" rows="2" placeholder="muay thai camp chiang mai, training thailand, beginner muay thai ..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- ===== 13. Admin ===== -->
+  <div class="section-card">
+    <div class="section-header"><span class="num">13</span>ข้อมูลผู้กรอก</div>
+    <div class="section-body">
+      <div class="field-row half">
+        <div><label>ชื่อผู้กรอกข้อมูล</label><input type="text" name="submitted_by" placeholder="ชื่อ-นามสกุล"></div>
+        <div><label>ตำแหน่ง</label><input type="text" name="submitter_role" placeholder="เช่น เจ้าของค่าย, ผู้จัดการ"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-bar">
+    <button type="submit" class="submit-btn">📨 ส่งข้อมูลค่าย</button>
+    <p id="submitStatus" class="submit-status" aria-live="polite"></p>
+    <p class="note">ทีมงานจะตรวจสอบข้อมูลและติดต่อกลับภายใน 3–5 วันทำการ</p>
+  </div>
+
+</form>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// Time Slot Toggle
+// ══════════════════════════════════════════
+function toggleSlot(slot) {
+  const checked = document.getElementById('chk_' + slot).checked;
+  document.getElementById('times_' + slot).style.display = checked ? 'flex' : 'none';
+  document.getElementById('days_'  + slot).classList.toggle('open', checked);
+  document.getElementById('slot_'  + slot).classList.toggle('active', checked);
+}
+
+const slotDays = { morning: [], afternoon: [], evening: [] };
+
+function toggleDay(el, slot, day) {
+  el.classList.toggle('selected');
+  const arr = slotDays[slot];
+  const idx = arr.indexOf(day);
+  if (idx > -1) arr.splice(idx, 1); else arr.push(day);
+  const hidden = document.getElementById('hidden_' + slot + '_days');
+  if (hidden) hidden.value = arr.join(',');
+}
+
+// ══════════════════════════════════════════
+// Accommodation Table Toggle
+// ══════════════════════════════════════════
+const accomMap = {
+  shared: ['shared_night','shared_week','shared_month'],
+  private: ['private_night','private_week','private_month'],
+  hotel: ['hotel_night','hotel_week','hotel_month'],
+  guesthouse: ['guesthouse_night','guesthouse_week','guesthouse_month']
+};
+
+function toggleAccomRow(type) {
+  const checked = document.querySelector('[name="accom_' + type + '"]').checked;
+  document.getElementById('row_' + type).classList.toggle('selected-row', checked);
+  accomMap[type].forEach(name => {
+    const input = document.querySelector('[name="' + name + '"]');
+    if (input) { input.disabled = !checked; if (!checked) input.value = ''; }
+  });
+}
+
+// ══════════════════════════════════════════
+// EmailJS
+// ══════════════════════════════════════════
+emailjs.init('FwWZcFeg-PhhqpMyV');
+
+function getVal(name) {
+  const el = document.querySelector('[name="' + name + '"]');
+  return el ? (el.value || '-') : '-';
+}
+function getRadio(name) {
+  const el = document.querySelector('input[name="' + name + '"]:checked');
+  return el ? el.value : '-';
+}
+function getChecks(name) {
+  const els = [...document.querySelectorAll('input[name="' + name + '"]:checked')];
+  return els.length ? els.map(e => e.value).join(', ') : '-';
+}
+
+async function handleSubmit(event) {
+  event.preventDefault();
+  const form = document.getElementById('campForm');
+  const btn = form.querySelector('.submit-btn');
+  const statusEl = document.getElementById('submitStatus');
+
+  const submittedAt = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
+
+  btn.disabled = true;
+  btn.textContent = 'กำลังส่งข้อมูล...';
+  statusEl.style.display = 'none';
+
+  const msg = [
+    '=== สมัครลงทะเบียนค่ายมวยไทย ===',
+    'เวลาส่ง: ' + submittedAt,
+    '',
+    '--- ข้อมูลค่าย ---',
+    'ชื่อค่าย (ไทย): ' + getVal('camp_name_th'),
+    'ชื่อค่าย (อังกฤษ): ' + getVal('camp_name_en'),
+    'ภูมิภาค: ' + getVal('region'),
+    'คำอธิบายสั้น: ' + getVal('camp_short_description'),
+    'คำอธิบายเต็ม: ' + getVal('camp_full_description'),
+    '',
+    '--- ที่ตั้ง ---',
+    'จังหวัด: ' + getVal('province'),
+    'อำเภอ: ' + getVal('district'),
+    'ตำบล: ' + getVal('subdistrict'),
+    'รหัสไปรษณีย์: ' + getVal('postcode'),
+    'ที่อยู่เต็ม: ' + getVal('full_address'),
+    'Google Maps: ' + getVal('google_maps_url'),
+    'Lat/Lng: ' + getVal('latitude') + ' / ' + getVal('longitude'),
+    '',
+    '--- ช่องทางติดต่อ ---',
+    'โทรศัพท์: ' + getVal('phone'),
+    'มือถือ: ' + getVal('mobile'),
+    'WhatsApp: ' + getVal('whatsapp'),
+    'Line ID: ' + getVal('line_id'),
+    'Email: ' + getVal('email'),
+    'Website: ' + getVal('website'),
+    'Facebook: ' + getVal('facebook'),
+    'Instagram: ' + getVal('instagram'),
+    'TikTok: ' + getVal('tiktok'),
+    'YouTube: ' + getVal('youtube'),
+    '',
+    '--- การฝึกอบรม ---',
+    'รับนักเรียนต่างชาติ: ' + getRadio('accepts_foreigners'),
+    'รับนักเรียนไทย: ' + getRadio('accepts_thai'),
+    'ระดับการฝึก: ' + getChecks('training_levels'),
+    'ประเภทคลาส: ' + getChecks('class_types'),
+    'รูปแบบการฝึก: ' + getChecks('training_focus'),
+    'จำนวนครูฝึก: ' + getVal('trainer_count'),
+    'ครูแชมป์เปี้ยน: ' + getRadio('champion_trainers'),
+    'รายชื่อครูหลัก: ' + getVal('head_trainers'),
+    'นักมวยดัง: ' + getVal('famous_fighters'),
+    '',
+    '--- ตารางฝึก ---',
+    'ตอนเช้า: ' + getVal('morning_start') + ' - ' + getVal('morning_end'),
+    'ตอนบ่าย: ' + getVal('afternoon_start') + ' - ' + getVal('afternoon_end'),
+    'ตอนเย็น: ' + getVal('evening_start') + ' - ' + getVal('evening_end'),
+    '',
+    '--- ราคา ---',
+    'Private Class: ' + getVal('private_class_price') + ' ฿/ครั้ง',
+    'Group Class: ' + getVal('group_class_price') + ' ฿/ครั้ง',
+    'ค่าเช่าอุปกรณ์: ' + getVal('equipment_rental_price') + ' ฿',
+    '1 วัน: ' + getVal('one_day_price') + ' ฿',
+    '1 สัปดาห์: ' + getVal('one_week_price') + ' ฿',
+    '1 เดือน: ' + getVal('one_month_price') + ' ฿',
+    'Long Stay: ' + getVal('long_stay_price'),
+    '',
+    '--- ที่พัก ---',
+    'มีที่พัก: ' + getRadio('has_accommodation'),
+    'มีร้านอาหาร: ' + getRadio('has_restaurant'),
+    'กระบวนการจองห้อง: ' + getVal('room_availability_process'),
+    '',
+    '--- สิ่งอำนวยความสะดวก ---',
+    'สิ่งอำนวยความสะดวก: ' + getChecks('facilities'),
+    '',
+    '--- การรับส่ง ---',
+    'มีรถรับส่งสนามบิน: ' + getRadio('has_airport_transfer'),
+    'สนามบินใกล้สุด: ' + getVal('nearest_airport'),
+    'ราคาขาเดียว: ' + getVal('one_way_transfer_price') + ' ฿',
+    'ราคาไป-กลับ: ' + getVal('round_trip_transfer_price') + ' ฿',
+    'จองล่วงหน้า: ' + getVal('pickup_booking_notice') + ' วัน',
+    '',
+    '--- วีซ่า ---',
+    'มีวีซ่านักมวย: ' + getRadio('has_muay_thai_visa'),
+    'ระยะพักขั้นต่ำ: ' + getVal('long_stay_minimum'),
+    'รายละเอียดวีซ่า: ' + getVal('visa_details'),
+    '',
+    '--- มีเดีย ---',
+    'รูปปก: ' + getVal('cover_photo_url'),
+    'วิดีโอแนะนำ: ' + getVal('video_url'),
+    'Drone Video: ' + getVal('drone_video_url'),
+    'Virtual Tour: ' + getVal('virtual_tour_url'),
+    '',
+    '--- รีวิว ---',
+    'Google Business: ' + getVal('google_business_url'),
+    'คะแนน Google: ' + getVal('google_rating'),
+    'จำนวนรีวิว: ' + getVal('google_review_count'),
+    'ชื่อเสียงค่าย: ' + getVal('reputation_level') + '/5',
+    '',
+    '--- การจอง/ชำระเงิน ---',
+    'รับ Online Booking: ' + getRadio('accepts_online_booking'),
+    'ต้องมัดจำ: ' + getRadio('deposit_required'),
+    'จองล่วงหน้า (วัน): ' + getVal('booking_notice_days'),
+    'คนสูงสุดต่อ booking: ' + getVal('max_people_per_booking'),
+    'วิธีชำระเงิน: ' + getChecks('payment_methods'),
+    'นโยบายยกเลิก: ' + getVal('cancellation_policy'),
+    '',
+    '--- โปรโมชั่น ---',
+    'โปรโมชั่น: ' + getVal('current_promotion'),
+    'เริ่ม: ' + getVal('promotion_start_date'),
+    'หมด: ' + getVal('promotion_end_date'),
+    'SEO Keywords: ' + getVal('seo_keywords'),
+    '',
+    '--- ผู้ส่งข้อมูล ---',
+    'ชื่อ: ' + getVal('submitted_by'),
+    'ตำแหน่ง: ' + getVal('submitter_role'),
+  ].join('\n');
+
+  const params = {
+    from_name: getVal('camp_name_th') + ' / ' + getVal('camp_name_en'),
+    from_email: getVal('email'),
+    reply_to: getVal('email'),
+    to_name: 'Sawasdee Fight Club',
+    subject: 'สมัครลงทะเบียนค่าย: ' + getVal('camp_name_th'),
+    message: msg,
+  };
+
+  try {
+    await emailjs.send('service_ksyk64i', 'template_pgaekwg', params);
+    statusEl.className = 'submit-status ok';
+    statusEl.innerHTML = '&#x2705; <strong>ส่งข้อมูลสำเร็จแล้ว!</strong><br>ทีมงานจะตรวจสอบและติดต่อกลับภายใน 3-5 วันทำการ ขอบคุณมากครับ/ค่ะ';
+    statusEl.style.display = 'block';
+    form.reset();
+    statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } catch (err) {
+    statusEl.className = 'submit-status error';
+    statusEl.innerHTML = '&#x274C; <strong>เกิดข้อผิดพลาด</strong><br>ไม่สามารถส่งข้อมูลได้ กรุณาลองใหม่<br><small>' + JSON.stringify(err) + '</small>';
+    statusEl.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = '📨 ส่งข้อมูลค่าย';
+  }
+  return false;
+}
+</script>
+</body>
+</html>

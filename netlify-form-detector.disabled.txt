@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Netlify Form Detector</title>
+</head>
+<body>
+  <form name="camp-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/" hidden>
+    <input type="hidden" name="form-name" value="camp-registration">
+    <input name="bot-field">
+    <input type="hidden" name="viewport">
+    <input type="hidden" name="camp-registration">
+    <input type="hidden" name="form-name">
+    <input type="hidden" name="submitted_at_client">
+    <input type="hidden" name="source_page">
+    <input type="hidden" name="bot-field">
+    <input type="hidden" name="camp_name_th">
+    <input type="hidden" name="camp_name_en">
+    <input type="hidden" name="region">
+    <input type="hidden" name="camp_short_description">
+    <input type="hidden" name="camp_full_description">
+    <input type="hidden" name="province">
+    <input type="hidden" name="district">
+    <input type="hidden" name="subdistrict">
+    <input type="hidden" name="postcode">
+    <input type="hidden" name="full_address">
+    <input type="hidden" name="google_maps_url">
+    <input type="hidden" name="latitude">
+    <input type="hidden" name="longitude">
+    <input type="hidden" name="phone">
+    <input type="hidden" name="mobile">
+    <input type="hidden" name="whatsapp">
+    <input type="hidden" name="line_id">
+    <input type="hidden" name="email">
+    <input type="hidden" name="website">
+    <input type="hidden" name="facebook">
+    <input type="hidden" name="instagram">
+    <input type="hidden" name="tiktok">
+    <input type="hidden" name="youtube">
+    <input type="hidden" name="accepts_foreigners">
+    <input type="hidden" name="accepts_thai">
+    <input type="hidden" name="training_levels">
+    <input type="hidden" name="class_types">
+    <input type="hidden" name="training_focus">
+    <input type="hidden" name="trainer_count">
+    <input type="hidden" name="champion_trainers">
+    <input type="hidden" name="head_trainers">
+    <input type="hidden" name="famous_fighters">
+    <input type="hidden" name="morning_start">
+    <input type="hidden" name="morning_end">
+    <input type="hidden" name="morning_days">
+    <input type="hidden" name="afternoon_start">
+    <input type="hidden" name="afternoon_end">
+    <input type="hidden" name="afternoon_days">
+    <input type="hidden" name="evening_start">
+    <input type="hidden" name="evening_end">
+    <input type="hidden" name="evening_days">
+    <input type="hidden" name="private_class_price">
+    <input type="hidden" name="group_class_price">
+    <input type="hidden" name="equipment_rental_price">
+    <input type="hidden" name="one_day_price">
+    <input type="hidden" name="one_week_price">
+    <input type="hidden" name="one_month_price">
+    <input type="hidden" name="long_stay_price">
+    <input type="hidden" name="has_accommodation">
+    <input type="hidden" name="has_restaurant">
+    <input type="hidden" name="accom_shared">
+    <input type="hidden" name="shared_night">
+    <input type="hidden" name="shared_week">
+    <input type="hidden" name="shared_month">
+    <input type="hidden" name="accom_private">
+    <input type="hidden" name="private_night">
+    <input type="hidden" name="private_week">
+    <input type="hidden" name="private_month">
+    <input type="hidden" name="accom_hotel">
+    <input type="hidden" name="hotel_night">
+    <input type="hidden" name="hotel_week">
+    <input type="hidden" name="hotel_month">
+    <input type="hidden" name="accom_guesthouse">
+    <input type="hidden" name="guesthouse_night">
+    <input type="hidden" name="guesthouse_week">
+    <input type="hidden" name="guesthouse_month">
+    <input type="hidden" name="room_availability_process">
+    <input type="hidden" name="facilities">
+    <input type="hidden" name="has_airport_transfer">
+    <input type="hidden" name="nearest_airport">
+    <input type="hidden" name="one_way_transfer_price">
+    <input type="hidden" name="round_trip_transfer_price">
+    <input type="hidden" name="pickup_booking_notice">
+    <input type="hidden" name="has_muay_thai_visa">
+    <input type="hidden" name="long_stay_minimum">
+    <input type="hidden" name="visa_details">
+    <input type="hidden" name="cover_photo_url">
+    <input type="hidden" name="video_url">
+    <input type="hidden" name="drone_video_url">
+    <input type="hidden" name="virtual_tour_url">
+    <input type="hidden" name="google_business_url">
+    <input type="hidden" name="google_rating">
+    <input type="hidden" name="google_review_count">
+    <input type="hidden" name="reputation_level">
+    <input type="hidden" name="accepts_online_booking">
+    <input type="hidden" name="deposit_required">
+    <input type="hidden" name="booking_notice_days">
+    <input type="hidden" name="max_people_per_booking">
+    <input type="hidden" name="payment_methods">
+    <input type="hidden" name="cancellation_policy">
+    <input type="hidden" name="current_promotion">
+    <input type="hidden" name="promotion_start_date">
+    <input type="hidden" name="promotion_end_date">
+    <input type="hidden" name="seo_keywords">
+    <input type="hidden" name="submitted_by">
+    <input type="hidden" name="submitter_role">
+  </form>
+</body>
+</html>
+

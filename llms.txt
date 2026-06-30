@@ -1,0 +1,27 @@
+# Sawasdee Fight Club
+
+> Sawasdee Fight Club is a Muay Thai training-camp directory and booking platform for Thailand. It helps international trainees find, compare, and book Muay Thai camps and gyms across the country — with clear information on location, training level, focus, weekly prices, accommodation, and English-friendliness.
+
+The site ranks and compares camps so visitors can choose a practical training base, whether they want a short Muay Thai holiday or longer serious training. Many listed gyms are English-friendly and suit beginners through advanced fighters.
+
+## What you can do on the site
+- Browse and compare Muay Thai training camps across Thailand
+- Filter by region/province, training level (Beginner, Intermediate, Advanced), focus, and price
+- View camp details (location, levels, stay options, weekly price, highlights)
+- Register / book a camp through the booking form
+
+## Regions covered
+Bangkok & Metropolitan Area (Central), plus camps across other regions of Thailand (North, South incl. islands like Phuket, etc.).
+
+## Example camps listed
+- Petchyindee Kingdom — Pinklao, Bangkok (Muay Thai, beginner–intermediate, ~฿8,000+/wk, English-friendly)
+- Yokkao Training Center — Sukhumvit Soi 16, Bangkok (Muay Thai, beginner–intermediate, ~฿9,000+/wk, English-friendly)
+- Kaewsamrit Boxing Camp — Bang Phlat, Bangkok
+- ...and many more across Thailand
+
+## Who it's for
+International trainees, tourists, and fighters looking for Muay Thai training camps and gyms in Thailand — from first-timers wanting a Muay Thai experience to experienced fighters seeking a serious camp.
+
+## Site
+- Website: https://sawasdeefightclub.com
+- Topics: Muay Thai, Muay Thai training camps Thailand, Muay Thai for beginners, Muay Thai holiday, Thailand boxing gyms

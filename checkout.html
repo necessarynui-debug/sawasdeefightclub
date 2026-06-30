@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQGYHBHHT3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TQGYHBHHT3');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking Checkout | Sawasdee Fight Club</title>
+  <link rel="icon" type="image/png" href="./assets/sf-logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --red:#dc2626; --dark:#0f172a; --mid:#475569; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc; --gold:#d97706; --radius:12px; --radius-sm:8px; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--dark); background: var(--soft); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { height: 60px; padding: 0 2rem; display:flex; align-items:center; gap:1rem; background:var(--dark); color:#fff; }
+    .brand { display:flex; align-items:center; gap:.65rem; font-weight:800; }
+    .brand-mark { display:block; width:32px; height:32px; border-radius:7px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.18); }
+    .language-select { margin-left:auto; min-height:36px; border:1px solid rgba(255,255,255,.18); border-radius:8px; padding:0 .55rem; color:#fff; background:rgba(255,255,255,.08); font:inherit; font-size:.82rem; font-weight:800; outline:none; }
+    .language-select option { color: var(--dark); }
+    .wrap { width:min(1120px, calc(100% - 32px)); margin: 2rem auto 4rem; }
+    .heading { margin-bottom: 1.25rem; }
+    .eyebrow { color: var(--red); text-transform: uppercase; letter-spacing:.08em; font-size:.75rem; font-weight:900; }
+    h1 { margin-top:.35rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:1.25rem; align-items:start; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:1.25rem; }
+    .form-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:1rem; }
+    label { display:grid; gap:.4rem; color:var(--mid); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    input, select, textarea { width:100%; min-height:44px; border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:.65rem .75rem; font:inherit; color:var(--dark); background:#fff; }
+    textarea { min-height:90px; resize:vertical; }
+    .full { grid-column:1 / -1; }
+    .options { display:grid; gap:.75rem; margin-top:.75rem; }
+    .option { display:flex; justify-content:space-between; gap:1rem; align-items:center; border:1px solid var(--line); border-radius:var(--radius-sm); padding:.85rem; }
+    .option span { color:var(--muted); font-size:.86rem; }
+    .summary { position:sticky; top:1rem; display:grid; gap:.85rem; }
+    .summary-row { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding-bottom:.7rem; color:var(--mid); }
+    .total { display:flex; justify-content:space-between; align-items:end; padding-top:.45rem; }
+    .total strong { color:var(--red); font-size:2rem; }
+    .button { width:100%; min-height:48px; border:0; border-radius:var(--radius-sm); background:var(--red); color:#fff; font-weight:900; cursor:pointer; }
+    .note { color:var(--muted); font-size:.82rem; line-height:1.6; background:#fff7ed; border:1px solid #fed7aa; border-radius:var(--radius-sm); padding:.85rem; }
+    .success { display:none; margin-top:1rem; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534; border-radius:var(--radius-sm); padding:1rem; font-weight:800; }
+    @media (max-width: 900px) { .grid, .form-grid { grid-template-columns:1fr; } .full { grid-column:auto; } .summary { position:static; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#dc2626"/><text x="16" y="23" font-family="Arial Black,Arial,sans-serif" font-size="17" font-weight="900" fill="white" text-anchor="middle">SF</text></svg><span>Sawasdee Fight Club</span></a>
+    <select class="language-select" data-language-select aria-label="Language"></select>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <p class="eyebrow" data-i18n="checkoutEyebrow">Booking checkout mockup</p>
+      <h1 id="title" data-i18n="checkoutTitle">Book your Muay Thai camp</h1>
+    </div>
+    <div class="grid">
+      <section class="panel">
+        <div class="form-grid">
+          <label><span data-i18n="checkoutPackage">Package</span>
+            <select id="packageSelect"></select>
+          </label>
+          <label><span data-i18n="checkoutStart">Start date</span>
+            <input type="date" id="startDate">
+          </label>
+          <label><span data-i18n="checkoutTrainees">Number of trainees</span>
+            <input type="number" id="traineeCount" min="1" max="20" value="1">
+          </label>
+          <label><span data-i18n="checkoutAccommodation">Accommodation</span>
+            <select id="roomSelect"></select>
+          </label>
+          <label><span data-i18n="checkoutTransfer">Airport transfer</span>
+            <select id="transferSelect">
+              <option value="0">No transfer</option>
+              <option value="1">One-way airport pickup</option>
+              <option value="2">Round-trip airport transfer</option>
+            </select>
+          </label>
+          <label><span data-i18n="checkoutName">Full name</span>
+            <input type="text" placeholder="Passport name">
+          </label>
+          <label><span data-i18n="checkoutEmail">Email</span>
+            <input type="email" placeholder="name@example.com">
+          </label>
+          <label><span data-i18n="checkoutFlight">Flight number</span>
+            <input type="text" placeholder="Optional">
+          </label>
+          <label><span data-i18n="checkoutCard">Card number</span>
+            <input type="text" placeholder="4242 4242 4242 4242">
+          </label>
+          <label class="full"><span data-i18n="checkoutNotes">Notes for the camp</span>
+            <textarea placeholder="Training level, injuries, arrival time, room preference..."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <aside class="panel summary">
+        <h2 id="campName">Camp</h2>
+        <div class="summary-row"><span>Location</span><strong id="locationText"></strong></div>
+        <div class="summary-row"><span data-i18n="checkoutTrainees">Trainees</span><strong id="traineeText">1</strong></div>
+        <div class="summary-row"><span>Package</span><strong id="packageText"></strong></div>
+        <div class="summary-row"><span>Accommodation</span><strong id="roomText"></strong></div>
+        <div class="summary-row"><span>Transfer</span><strong id="transferText"></strong></div>
+        <div class="total"><span data-i18n="checkoutTotal">Total due</span><strong id="totalText">฿0</strong></div>
+        <button class="button" id="payButton" type="button" data-i18n="checkoutPay">Pay by card</button>
+        <div class="note" data-i18n="checkoutPrototype">Prototype only: this button simulates card payment. Real payment should connect to Stripe, Omise/Opn Payments, or another payment gateway.</div>
+        <div class="success" id="successBox" data-i18n="checkoutSuccess">Booking request created. A real system would now send confirmation email and payment receipt.</div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./assets/i18n.js"></script>
+  <script src="./assets/camps-data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const campId = Number(params.get('id')) || 1;
+    const camp = (window.MUAY_THAI_CAMPS || []).find(item => item.id === campId) || window.MUAY_THAI_CAMPS[0];
+    const base = Number(String(camp.priceLabel).replace(/[^\d]/g, '')) || 5000;
+    const transferBase = { Central: 1200, North: 900, Northeast: 1100, East: 1600, South: 1200 }[camp.region] || 1200;
+    const packages = [
+      { label: '1 Week Training', price: base },
+      { label: '2 Week Training', price: Math.round(base * 1.85) },
+      { label: '1 Month Training', price: Math.round(base * 3.45) }
+    ];
+    const rooms = camp.stay.includes('On-site rooms')
+      ? [{ label:'No accommodation', price:0 }, { label:'On-site room', price:8400 }, { label:'Shared room', price:4550 }, { label:'Nearby hotel', price:12600 }]
+      : [{ label:'No accommodation', price:0 }, { label:'Nearby hotel', price:10500 }, { label:'Budget guesthouse', price:5250 }, { label:'Premium hotel', price:18200 }];
+
+    document.title = `Book ${camp.name} | Sawasdee Fight Club`;
+    title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
+    campName.textContent = camp.name;
+    locationText.textContent = `${camp.city}, ${camp.province}`;
+    packageSelect.innerHTML = packages.map((pkg, index) => `<option value="${index}">${pkg.label} · ฿${pkg.price.toLocaleString()} / trainee</option>`).join('');
+    roomSelect.innerHTML = rooms.map((room, index) => `<option value="${index}">${room.label}${room.price ? ` · ฿${room.price.toLocaleString()} / trainee` : ''}</option>`).join('');
+
+    function updateTotal() {
+      const pkg = packages[Number(packageSelect.value)];
+      const room = rooms[Number(roomSelect.value)];
+      const trainees = Math.max(1, Number(traineeCount.value) || 1);
+      const transferCount = Number(transferSelect.value);
+      const packageTotal = pkg.price * trainees;
+      const roomTotal = room.price * trainees;
+      const transferPrice = transferBase * transferCount;
+      const total = packageTotal + roomTotal + transferPrice;
+      traineeText.textContent = `${trainees}`;
+      packageText.textContent = `฿${packageTotal.toLocaleString()}`;
+      roomText.textContent = room.price ? `฿${roomTotal.toLocaleString()}` : 'None';
+      transferText.textContent = transferPrice ? `฿${transferPrice.toLocaleString()}` : 'None';
+      totalText.textContent = `฿${total.toLocaleString()}`;
+    }
+    [packageSelect, roomSelect, transferSelect, traineeCount].forEach(control => control.addEventListener('change', updateTotal));
+    traineeCount.addEventListener('input', updateTotal);
+    payButton.addEventListener('click', () => successBox.style.display = 'block');
+    window.addEventListener('sfc:language-change', () => {
+      title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
+    });
+    window.SFC_initLanguageSwitcher();
+    title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
+    updateTotal();
+  </script>
+</body>
+</html>
+
+

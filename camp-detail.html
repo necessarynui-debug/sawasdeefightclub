@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQGYHBHHT3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TQGYHBHHT3');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camp Details | Sawasdee Fight Club</title>
+  <link rel="icon" type="image/png" href="./assets/sf-logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:#dc2626; --red-dark:#b91c1c; --gold:#d97706; --dark:#0f172a;
+      --mid:#475569; --muted:#64748b; --surface:#fff; --soft:#f8fafc;
+      --line:#e2e8f0; --radius:12px; --radius-sm:8px;
+    }
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--dark); background: var(--soft); }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; height: 60px; padding: 0 2rem;
+      display: flex; align-items: center; gap: 1rem; background: rgba(15,23,42,.98); color: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 800; }
+    .brand-mark { display:block; width:32px; height:32px; border-radius:7px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.18); }
+    .topbar nav { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+    .topbar nav a { color: rgba(255,255,255,.74); font-size: .9rem; font-weight: 700; }
+    .book-top { padding: .55rem 1rem; border-radius: var(--radius-sm); background: var(--red); color: #fff !important; }
+    .language-select { min-height: 36px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 0 .55rem; color: #fff; background: rgba(255,255,255,.08); font: inherit; font-size: .82rem; font-weight: 800; outline: none; }
+    .language-select option { color: var(--dark); }
+    .hero {
+      position: relative; min-height: 560px; display: grid; align-items: end; overflow: hidden; color: #fff;
+      background: linear-gradient(135deg, #0f172a, #4c0519);
+    }
+    .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,.9), rgba(15,23,42,.38)); }
+    .hero-content { position: relative; z-index: 1; width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 4rem 0; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 900; }
+    h1 { margin-top: .55rem; max-width: 780px; font-size: clamp(3rem, 7vw, 6rem); line-height: .95; }
+    .hero-copy { max-width: 720px; margin-top: 1rem; color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.7; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.25rem; }
+    .pill { display: inline-flex; align-items: center; min-height: 30px; padding: 0 .72rem; border-radius: 999px; background: rgba(255,255,255,.12); font-size: .78rem; font-weight: 800; }
+    .layout { width: min(1180px, calc(100% - 32px)); margin: 2rem auto 4rem; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.5rem; align-items: start; }
+    .section, .side-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.35rem; }
+    .stack { display: grid; gap: 1rem; }
+    h2 { font-size: 1.35rem; margin-bottom: .85rem; }
+    h3 { font-size: 1rem; margin-bottom: .35rem; }
+    p { color: var(--muted); line-height: 1.7; }
+    .media-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: .75rem; }
+    .media-tile { min-height: 180px; border-radius: var(--radius-sm); overflow: hidden; background: #111827; position: relative; }
+    .media-tile img, .media-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-label { position: absolute; left: .75rem; bottom: .75rem; padding: .4rem .65rem; border-radius: 999px; background: rgba(15,23,42,.76); color: #fff; font-size: .75rem; font-weight: 800; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+    .option { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1rem; background: #fff; }
+    .option strong { display: block; color: var(--dark); }
+    .price { color: var(--red); font-weight: 900; margin-top: .5rem; }
+    .list { display: grid; gap: .55rem; list-style: none; }
+    .list li { color: var(--mid); line-height: 1.5; }
+    .list li::before { content: "✓"; color: var(--red); font-weight: 900; margin-right: .45rem; }
+    .side-card { position: sticky; top: 80px; display: grid; gap: 1rem; }
+    .summary-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--mid); border-bottom: 1px solid var(--line); padding-bottom: .65rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 0; border-radius: var(--radius-sm); padding: 0 1rem; background: var(--red); color: #fff; font-weight: 900; cursor: pointer; }
+    .button.secondary { background: #fff; color: var(--dark); border: 1px solid var(--line); }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-card { position: static; }
+      .grid-3, .media-grid { grid-template-columns: 1fr; }
+      .topbar nav a:not(.book-top) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#dc2626"/><text x="16" y="23" font-family="Arial Black,Arial,sans-serif" font-size="17" font-weight="900" fill="white" text-anchor="middle">SF</text></svg><span>Sawasdee Fight Club</span></a>
+    <nav>
+      <a href="./index.html#camps" data-i18n="detailAllCamps">All camps</a>
+      <a href="./index.html#regions" data-i18n="navRegions">Regions</a>
+      <select class="language-select" data-language-select aria-label="Language"></select>
+      <a class="book-top" id="topBook" href="./checkout.html" data-i18n="detailBook">Book</a>
+    </nav>
+  </header>
+
+  <main id="detailRoot"></main>
+
+  <script src="./assets/i18n.js"></script>
+  <script src="./assets/camps-data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const campId = Number(params.get('id')) || 1;
+    const camps = window.MUAY_THAI_CAMPS || [];
+    const camp = camps.find(item => item.id === campId) || camps[0];
+
+    const regionAirport = {
+      Central: 'Bangkok Suvarnabhumi or Don Mueang',
+      North: 'Chiang Mai International Airport',
+      Northeast: 'Khon Kaen or Udon Thani Airport',
+      East: 'Suvarnabhumi Airport or U-Tapao Airport',
+      South: 'Phuket, Krabi, Surat Thani, or Samui Airport'
+    };
+    const transferPrice = { Central: 1200, North: 900, Northeast: 1100, East: 1600, South: 1200 };
+    const base = Number(String(camp.priceLabel).replace(/[^\d]/g, '')) || 5000;
+    const packages = [
+      { name: '1 Week Training', price: base, note: 'Group classes, pad work, clinch basics, and gym access.' },
+      { name: '2 Week Training', price: Math.round(base * 1.85), note: 'Best for travellers who want stronger technique gains.' },
+      { name: '1 Month Training', price: Math.round(base * 3.45), note: 'Longer stay package for real progress and local rhythm.' }
+    ];
+    const accommodations = camp.stay.includes('On-site rooms')
+      ? [
+          { name: 'On-site private room', price: 1200, note: 'Simple room near the gym, best for two-a-day training.' },
+          { name: 'Shared gym room', price: 650, note: 'Budget option for long-stay trainees.' },
+          { name: 'Nearby hotel partner', price: 1800, note: 'More comfort and privacy within easy reach.' }
+        ]
+      : [
+          { name: 'Nearby hotel partner', price: 1500, note: 'Recommended hotels within practical travel distance.' },
+          { name: 'Budget guesthouse', price: 750, note: 'Affordable local stay for independent travellers.' },
+          { name: 'Premium hotel', price: 2600, note: 'Higher comfort with private transport options.' }
+        ];
+
+    document.title = `${camp.name} | Sawasdee Fight Club`;
+    document.getElementById('topBook').href = `./checkout.html?id=${camp.id}`;
+
+    document.getElementById('detailRoot').innerHTML = `
+      <section class="hero">
+        <img class="hero-media" src="./assets/hero-muaythai-camp.png" alt="">
+        <div class="hero-content">
+          <p class="eyebrow">${camp.region} · ${camp.province}</p>
+          <h1>${camp.name}</h1>
+          <p class="hero-copy">${camp.description}</p>
+          <div class="hero-tags">
+            ${camp.levels.map(level => `<span class="pill">${level}</span>`).join('')}
+            ${camp.focus.map(focus => `<span class="pill">${focus}</span>`).join('')}
+            <span class="pill">${camp.englishFriendly ? 'English support' : 'Local Thai atmosphere'}</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="layout">
+        <div class="stack">
+          <section class="section">
+            <h2 data-i18n="detailPhotoTitle">Photos and training video</h2>
+            <div class="media-grid">
+              <div class="media-tile"><img src="./assets/hero-muaythai-camp.png" alt="${camp.name} training atmosphere"></div>
+              <div class="media-tile">
+                <img src="./assets/hero-muaythai-camp.png" alt="${camp.name} training preview">
+                <span class="video-label">Training preview</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 data-i18n="detailPackages">Training packages</h2>
+            <div class="grid-3">
+              ${packages.map(pkg => `<article class="option"><strong>${pkg.name}</strong><p>${pkg.note}</p><div class="price">฿${pkg.price.toLocaleString()}</div></article>`).join('')}
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 data-i18n="detailAccommodation">Accommodation</h2>
+            <div class="grid-3">
+              ${accommodations.map(room => `<article class="option"><strong>${room.name}</strong><p>${room.note}</p><div class="price">฿${room.price.toLocaleString()} / night</div></article>`).join('')}
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 data-i18n="detailTransfer">Airport transfer</h2>
+            <p>Suggested airport: ${regionAirport[camp.region] || 'nearest regional airport'}. Add pickup during booking with flight number and arrival time.</p>
+            <ul class="list">
+              <li>One-way private pickup from ฿${(transferPrice[camp.region] || 1200).toLocaleString()}</li>
+              <li>Driver waits at arrivals with trainee name sign</li>
+              <li>Round-trip option available during checkout</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="side-card">
+          <h2 data-i18n="detailSummary">Booking summary</h2>
+          <div class="summary-row"><span>Region</span><strong>${camp.region}</strong></div>
+          <div class="summary-row"><span>Location</span><strong>${camp.city}, ${camp.province}</strong></div>
+          <div class="summary-row"><span>From</span><strong>${camp.priceLabel}</strong></div>
+          <div class="summary-row"><span>Airport</span><strong>${regionAirport[camp.region] || 'Nearest airport'}</strong></div>
+          <a class="button" href="./checkout.html?id=${camp.id}" data-i18n="detailBookThis">Book this camp</a>
+          <a class="button secondary" href="./index.html#camps" data-i18n="detailBack">Back to camp finder</a>
+        </aside>
+      </div>
+    `;
+    window.SFC_initLanguageSwitcher();
+  </script>
+</body>
+</html>
+
