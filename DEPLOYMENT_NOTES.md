@@ -72,3 +72,6 @@
 - Auth ใช้ session cookie ของ vercel.com (ไม่ต้องใช้ API token)
 - Token แบบ `vcp_...` (team-scoped) **ไม่ work** กับ REST API → ได้ 403
 - ไฟล์ใหญ่ (>10KB) ต้องใช้ `file_upload` tool อัปโหลดโดยตรง ไม่ใช่ base64 string
+
+
+<!-- Connected to GitHub auto-deploy on 2026-06-30; added SEO/OG/structured data, GA4 (G-TQGYHBHHT3), robots/sitemap/llms, popup. -->
