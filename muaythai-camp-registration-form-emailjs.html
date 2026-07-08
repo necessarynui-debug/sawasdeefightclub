@@ -22,6 +22,26 @@
 
   .form-wrapper { max-width: 780px; margin: 32px auto 60px; padding: 0 16px; }
 
+  .partner-intro { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.09); margin-bottom: 24px; overflow: hidden; border: 1px solid #ead8d3; }
+  .partner-intro-head { background: linear-gradient(135deg, #7f1d1d, #c0392b); color: #fff; padding: 20px 24px; }
+  .partner-intro-head h2 { font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
+  .partner-intro-head p { font-size: 14px; opacity: .9; max-width: 680px; }
+  .partner-intro-body { padding: 22px 24px; display: grid; gap: 18px; }
+  .partner-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .partner-info { border: 1px solid #f0ded8; border-radius: 10px; padding: 14px 16px; background: #fffafa; }
+  .partner-info h3 { color: #8e1a11; font-size: 15px; margin-bottom: 7px; }
+  .partner-info p, .partner-info li { color: #555; font-size: 13px; line-height: 1.65; }
+  .partner-info ul { padding-left: 18px; margin-top: 6px; }
+  .commission-box { border: 1.5px solid #f2c9bd; border-radius: 10px; padding: 16px; background: #fff8f5; }
+  .commission-box h3 { color: #8e1a11; font-size: 16px; margin-bottom: 8px; }
+  .commission-box p { color: #4b4b4b; font-size: 13px; line-height: 1.7; }
+  .commission-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .commission-point { background: #fff; border: 1px solid #f0ded8; border-radius: 9px; padding: 11px; text-align: center; }
+  .commission-point strong { display: block; color: #c0392b; font-size: 18px; line-height: 1.1; }
+  .commission-point span { display: block; color: #666; font-size: 12px; margin-top: 5px; line-height: 1.4; }
+  .partner-note { font-size: 12px; color: #777; background: #f8f8f8; border-radius: 8px; padding: 10px 12px; line-height: 1.6; }
+  @media (max-width: 640px) { .partner-intro-grid, .commission-points { grid-template-columns: 1fr; } .partner-intro-head, .partner-intro-body { padding: 18px; } }
+
   .section-card { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 24px; overflow: hidden; }
   .section-header { background: #c0392b; color: white; padding: 14px 22px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
   .section-header .num { background: rgba(255,255,255,.25); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
@@ -115,6 +135,45 @@
 </div>
 
 <div class="form-wrapper">
+  <div class="partner-intro">
+    <div class="partner-intro-head">
+      <h2>ร่วมเป็นส่วนหนึ่งของ Sawasdee Fight Club</h2>
+      <p>เรากำลังสร้างเว็บไซต์สำหรับช่วยให้ชาวต่างชาติค้นหา เปรียบเทียบ และจองค่ายมวยไทยในประเทศไทยได้ง่ายขึ้น โดยให้ข้อมูลค่าย แพ็กเกจ ที่พัก การเดินทาง และรายละเอียดที่จำเป็นอย่างเป็นระบบ</p>
+    </div>
+    <div class="partner-intro-body">
+      <div class="partner-intro-grid">
+        <div class="partner-info">
+          <h3>ค่ายมวยจะได้ประโยชน์อะไร</h3>
+          <ul>
+            <li>มีโปรไฟล์ค่ายเป็นภาษาอังกฤษสำหรับลูกค้าต่างชาติ</li>
+            <li>แสดงแพ็กเกจฝึกซ้อม ราคา ที่พัก รูปภาพ และช่องทางติดต่ออย่างเป็นระบบ</li>
+            <li>ช่วยให้ลูกค้าเข้าใจข้อมูลก่อนทักหา ลดเวลาตอบคำถามซ้ำ</li>
+            <li>เพิ่มโอกาสรับลูกค้าระยะสั้น ระยะยาว กลุ่มส่วนตัว และลูกค้าที่ต้องการที่พักใกล้ค่าย</li>
+          </ul>
+        </div>
+        <div class="partner-info">
+          <h3>เราสนับสนุนมวยไทยอย่างไร</h3>
+          <p>Sawasdee Fight Club ต้องการช่วยให้ค่ายมวยไทยทั่วประเทศเข้าถึงตลาดต่างชาติได้มากขึ้น โดยนำเสนอข้อมูลจริง เข้าใจง่าย และให้ความสำคัญกับค่ายท้องถิ่น ครูมวย นักมวย และประสบการณ์การฝึกมวยไทยในประเทศไทย</p>
+        </div>
+      </div>
+
+      <div class="commission-box">
+        <h3>เงื่อนไขรายได้สำหรับค่ายมวย</h3>
+        <p>การลงข้อมูลค่ายบนเว็บไซต์ไม่มีค่าสมาชิกรายปี และไม่มีค่าเปิดบัญชี ช่วง 1-2 ปีแรกเราตั้งค่าบริการพื้นฐานจากยอดจองจริงที่ 15% เพื่อใช้ดูแลระบบ การตลาด การสื่อสารกับลูกค้า และการพัฒนาเว็บไซต์</p>
+        <div class="commission-points">
+          <div class="commission-point"><strong>0 บาท</strong><span>ไม่มีค่าสมาชิกรายปี</span></div>
+          <div class="commission-point"><strong>15%</strong><span>คิดจากยอดจองจริงในช่วงเริ่มต้น</span></div>
+          <div class="commission-point"><strong>ไม่เกิน 10%</strong><span>สำหรับลูกค้าอยู่ยาวตามเงื่อนไขที่ตกลง</span></div>
+        </div>
+        <p>หากลูกค้าเลือกแพ็กเกจระยะยาว เช่น 1 เดือน 2 เดือน หรือ 3 เดือน อัตราค่าบริการจะถูกปรับลดลงตามระยะเวลา เพื่อให้ค่ายมวยยังได้รายได้ที่เหมาะสมและลูกค้ายังได้รับราคาที่สมเหตุสมผล</p>
+      </div>
+
+      <div class="partner-note">
+        หมายเหตุ: ข้อมูลที่กรอกในฟอร์มนี้ใช้สำหรับตรวจสอบและเตรียมโปรไฟล์ค่ายก่อนเผยแพร่จริง เงื่อนไขรายได้ รายละเอียดการรับจอง และการชำระเงินจะยืนยันร่วมกันอีกครั้งก่อนเปิดขายจริงบนเว็บไซต์
+      </div>
+    </div>
+  </div>
+
 <form id="campForm" name="camp-registration" onsubmit="return handleSubmit(event)">
   <input type="hidden" name="submitted_at_client" id="submitted_at_client">
   <input type="hidden" name="source_page" id="source_page">

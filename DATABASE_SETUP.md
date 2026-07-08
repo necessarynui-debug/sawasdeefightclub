@@ -47,7 +47,7 @@ Why:
 After running `supabase-full-setup.sql`:
 
 - `camps`: 126 rows
-- `training_packages`: 504 rows, 4 packages per camp
+- `training_packages`: 756 rows, 6 packages per camp
 - `accommodation_options`: 630 rows, 5 accommodation options per camp
 - `transfer_options`: 15 rows
 - `camp_registration_requests`: empty
@@ -78,6 +78,8 @@ Use `training_packages` for:
 - 2 week
 - 3 week
 - 1 month
+- 2 month
+- 3 month
 - future custom packages
 
 Each package belongs to one camp through `camp_id`.
@@ -102,7 +104,7 @@ Use `camp_registration_requests` for new submissions from the `Register your cam
 This table stores the full raw form in `request_payload` and keeps each submission in a review status before the camp is published. After admin approval, convert the approved submission into:
 
 - `camps` for the public camp profile
-- `training_packages` for 1 week, 2 week, 3 week, 1 month, and custom packages
+- `training_packages` for 1 week, 2 week, 3 week, 1 month, 2 month, 3 month, and custom packages
 - `accommodation_options` for room types, prices, descriptions, distance, capacity, and room photos
 
 The public website should read approved camp data only. Do not publish a newly submitted camp directly without admin review.

@@ -207,10 +207,12 @@
     const base = Number(String(camp.priceLabel).replace(/[^\d]/g, '')) || 5000;
     const transferBase = { Central: 1200, North: 900, Northeast: 1100, East: 1600, South: 1200 }[camp.region] || 1200;
     const packages = [
-      { label: '1 Week Training', weeks: 1, price: base },
-      { label: '2 Week Training', weeks: 2, price: Math.round(base * 1.85) },
-      { label: '3 Week Training', weeks: 3, price: Math.round(base * 2.65) },
-      { label: '1 Month Training', weeks: 4, price: Math.round(base * 3.45) }
+      { label: '1 Week Training', durationLabel: '1 week', weeks: 1, price: base },
+      { label: '2 Week Training', durationLabel: '2 weeks', weeks: 2, price: Math.round(base * 1.85) },
+      { label: '3 Week Training', durationLabel: '3 weeks', weeks: 3, price: Math.round(base * 2.65) },
+      { label: '1 Month Training', durationLabel: '1 month', weeks: 4, price: Math.round(base * 3.45) },
+      { label: '2 Month Training', durationLabel: '2 months', weeks: 8, price: Math.round(base * 6.35) },
+      { label: '3 Month Training', durationLabel: '3 months', weeks: 12, price: Math.round(base * 9) }
     ];
     const rooms = window.SFC_getAccommodationOptions(camp, base);
 
@@ -280,17 +282,36 @@
       return 'Private practical stays';
     }
 
+    function getAccommodationStayMultiplier(weeks) {
+      if (weeks >= 12) return 8.75;
+      if (weeks >= 8) return 6.25;
+      if (weeks >= 4) return 3.4;
+      if (weeks >= 3) return 2.75;
+      if (weeks >= 2) return 1.9;
+      return 1;
+    }
+
+    function formatStayDuration(weeks) {
+      if (weeks === 12) return '3 months';
+      if (weeks === 8) return '2 months';
+      if (weeks === 4) return '1 month';
+      return `${weeks} week${weeks > 1 ? 's' : ''}`;
+    }
+
     function getAccommodationCharge(room, trainees, weeks) {
       if (room.billing === 'none') {
         return { total: 0, label: 'None' };
       }
+      const stayMultiplier = getAccommodationStayMultiplier(weeks);
+      const stayLabel = formatStayDuration(weeks);
+      const longStayNote = weeks >= 4 ? ' · long-stay rate' : '';
       if (room.billing === 'bed') {
-        const total = room.price * trainees * weeks;
-        return { total, label: `${room.label} · ${trainees} bed${trainees > 1 ? 's' : ''} · ${weeks} week${weeks > 1 ? 's' : ''} · ฿${total.toLocaleString()}` };
+        const total = Math.round(room.price * trainees * stayMultiplier);
+        return { total, label: `${room.label} · ${trainees} bed${trainees > 1 ? 's' : ''} · ${stayLabel}${longStayNote} · ฿${total.toLocaleString()}` };
       }
       const roomCount = getAccommodationRoomCount(trainees);
-      const total = room.price * roomCount * weeks;
-      return { total, label: `${room.label} · ${roomCount} room${roomCount > 1 ? 's' : ''} · ${weeks} week${weeks > 1 ? 's' : ''} · ฿${total.toLocaleString()}` };
+      const total = Math.round(room.price * roomCount * stayMultiplier);
+      return { total, label: `${room.label} · ${roomCount} room${roomCount > 1 ? 's' : ''} · ${stayLabel}${longStayNote} · ฿${total.toLocaleString()}` };
     }
 
     function getCheckoutState() {
@@ -348,6 +369,7 @@
         training_package: {
           index: state.pkgIndex,
           label: state.pkg.label,
+          duration_label: state.pkg.durationLabel,
           weeks: state.weeks,
           price_per_trainee_thb: state.pkg.price,
           trainees: state.trainees,
@@ -359,6 +381,8 @@
           billing_unit: state.room.billing,
           unit_price_per_week_thb: state.room.price,
           weeks: state.weeks,
+          duration_label: formatStayDuration(state.weeks),
+          stay_multiplier: getAccommodationStayMultiplier(state.weeks),
           rooms_required: state.room.billing === 'room' ? getAccommodationRoomCount(state.trainees) : 0,
           beds_required: state.room.billing === 'bed' ? state.trainees : 0,
           subtotal_thb: state.roomTotal
