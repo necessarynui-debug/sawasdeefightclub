@@ -89,6 +89,7 @@
 
   <script src="./assets/i18n.js"></script>
   <script src="./assets/camps-data.js"></script>
+  <script src="./assets/accommodations-data.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const campId = Number(params.get('id')) || 1;
@@ -107,19 +108,10 @@
     const packages = [
       { name: '1 Week Training', price: base, note: 'Group classes, pad work, clinch basics, and gym access.' },
       { name: '2 Week Training', price: Math.round(base * 1.85), note: 'Best for travellers who want stronger technique gains.' },
+      { name: '3 Week Training', price: Math.round(base * 2.65), note: 'A balanced training block for deeper routine, conditioning, and local rhythm.' },
       { name: '1 Month Training', price: Math.round(base * 3.45), note: 'Longer stay package for real progress and local rhythm.' }
     ];
-    const accommodations = camp.stay.includes('On-site rooms')
-      ? [
-          { name: 'On-site private room', price: 1200, note: 'Simple room near the gym, best for two-a-day training.' },
-          { name: 'Shared gym room', price: 650, note: 'Budget option for long-stay trainees.' },
-          { name: 'Nearby hotel partner', price: 1800, note: 'More comfort and privacy within easy reach.' }
-        ]
-      : [
-          { name: 'Nearby hotel partner', price: 1500, note: 'Recommended hotels within practical travel distance.' },
-          { name: 'Budget guesthouse', price: 750, note: 'Affordable local stay for independent travellers.' },
-          { name: 'Premium hotel', price: 2600, note: 'Higher comfort with private transport options.' }
-        ];
+    const accommodations = window.SFC_getAccommodationOptions(camp, base).filter(room => room.billing !== 'none');
 
     document.title = `${camp.name} | Sawasdee Fight Club`;
     document.getElementById('topBook').href = `./checkout.html?id=${camp.id}`;
@@ -162,7 +154,7 @@
           <section class="section">
             <h2 data-i18n="detailAccommodation">Accommodation</h2>
             <div class="grid-3">
-              ${accommodations.map(room => `<article class="option"><strong>${room.name}</strong><p>${room.note}</p><div class="price">฿${room.price.toLocaleString()} / night</div></article>`).join('')}
+              ${accommodations.map(room => `<article class="option"><strong>${room.name}</strong><p>${room.note}</p><div class="price">฿${room.price.toLocaleString()} / ${room.billing === 'bed' ? 'bed' : 'room'} / week</div></article>`).join('')}
             </div>
           </section>
 
@@ -192,4 +184,3 @@
   </script>
 </body>
 </html>
-

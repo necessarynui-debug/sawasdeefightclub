@@ -349,10 +349,14 @@
         <div class="price-row">
           <div class="price-item"><label>1 วัน</label><div class="price-input-wrap"><input type="number" name="one_day_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
           <div class="price-item"><label>1 สัปดาห์</label><div class="price-input-wrap"><input type="number" name="one_week_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+          <div class="price-item"><label>2 สัปดาห์</label><div class="price-input-wrap"><input type="number" name="two_week_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
+          <div class="price-item"><label>3 สัปดาห์</label><div class="price-input-wrap"><input type="number" name="three_week_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
           <div class="price-item"><label>1 เดือน</label><div class="price-input-wrap"><input type="number" name="one_month_price" placeholder="0" min="0"><span class="price-unit">฿</span></div></div>
         </div>
       </div>
       <div class="field-row"><label>ราคา Long Stay<span class="hint">หรือรายละเอียด</span></label><input type="text" name="long_stay_price" placeholder="เช่น 3 เดือน 12,000 ฿ / ต่อรองได้"></div>
+      <div class="field-row"><label>แพ็กเกจรวมอะไรบ้าง<span class="hint">ใช้แสดงในหน้าเว็บและหน้า Booking</span></label><textarea name="package_includes" rows="2" placeholder="เช่น คลาสเช้า-เย็น, ใช้ยิม, อุปกรณ์, ผ้าเช็ดตัว, เสื้อค่าย, อาหาร, รถรับส่ง"></textarea></div>
+      <div class="field-row"><label>เงื่อนไขแพ็กเกจ / หมายเหตุ</label><textarea name="package_conditions" rows="2" placeholder="เช่น ต้องจองล่วงหน้า, อัปเกรด Private Class ได้, ราคาไม่รวมที่พัก, เงื่อนไขยกเลิก"></textarea></div>
     </div>
   </div>
 
@@ -409,6 +413,12 @@
         </table>
       </div>
       <div class="field-row"><label>วิธีตรวจสอบห้องว่าง</label><textarea name="room_availability_process" rows="2" placeholder="เช่น โทรจองล่วงหน้า หรือ Line @yourcamp"></textarea></div>
+      <div class="field-row"><label>รายละเอียดห้องพักสำหรับหน้าเว็บ</label><textarea name="room_details" rows="3" placeholder="ชื่อห้อง, ห้องเดี่ยว/ห้องรวม, ห้องน้ำส่วนตัว/รวม, แอร์/พัดลม, ประเภทเตียง, การทำความสะอาด, ซักผ้า, กฎการเข้าพัก"></textarea></div>
+      <div class="field-row half">
+        <div><label>จำนวนผู้เข้าพักต่อห้อง</label><input type="text" name="room_capacity_notes" placeholder="เช่น ห้องเดี่ยวพักได้ 1-2 คน, ห้องรวม 4 เตียง"></div>
+        <div><label>ระยะทางจากที่พักถึงค่าย</label><input type="text" name="room_distance_to_camp" placeholder="เช่น อยู่ในค่าย, เดิน 3 นาที, นั่งรถ 8 นาที"></div>
+      </div>
+      <div class="field-row"><label>รูปภาพห้องพัก (URL)<span class="hint">ใส่ 1 ลิงก์ต่อ 1 บรรทัด</span></label><textarea name="room_photo_urls" rows="3" placeholder="https://...\nhttps://...\nhttps://..."></textarea></div>
       <div class="field-row">
         <label>สิ่งอำนวยความสะดวก</label>
         <div class="checkbox-group">
@@ -437,14 +447,39 @@
           </div>
         </div>
         <div>
-          <label>สนามบินที่ใกล้ที่สุด</label>
-          <select name="nearest_airport">
-            <option value="">-- เลือกสนามบิน --</option>
-            <optgroup label="กรุงเทพมหานคร">
-              <option value="BKK">BKK – สุวรรณภูมิ (Bangkok)</option>
-              <option value="DMK">DMK – ดอนเมือง (Bangkok)</option>
+          <label>สนามบินนานาชาติหลัก<span class="hint">สำหรับลูกค้าต่างชาติ</span></label>
+          <select name="international_airport">
+            <option value="">-- เลือกสนามบินนานาชาติ --</option>
+            <optgroup label="Bangkok">
+              <option value="BKK">BKK – Suvarnabhumi International Airport</option>
+              <option value="DMK">DMK – Don Mueang International Airport</option>
             </optgroup>
-            <optgroup label="ภาคเหนือ">
+            <optgroup label="North">
+              <option value="CNX">CNX – Chiang Mai International Airport</option>
+              <option value="CEI">CEI – Mae Fah Luang Chiang Rai International Airport</option>
+            </optgroup>
+            <optgroup label="East">
+              <option value="UTP">UTP – U-Tapao International Airport</option>
+            </optgroup>
+            <optgroup label="South">
+              <option value="HKT">HKT – Phuket International Airport</option>
+              <option value="KBV">KBV – Krabi International Airport</option>
+              <option value="USM">USM – Samui International Airport</option>
+              <option value="HDY">HDY – Hat Yai International Airport</option>
+            </optgroup>
+            <optgroup label="Northeast">
+              <option value="UTH">UTH – Udon Thani International Airport</option>
+              <option value="UBP">UBP – Ubon Ratchathani International Airport</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="field-row half">
+        <div>
+          <label>สนามบินในประเทศ/ท้องถิ่นที่ใกล้ที่สุด<span class="hint">ถ้าไม่มี ให้เลือก Same as international</span></label>
+          <select name="nearest_airport">
+            <option value="">-- Same as international / ไม่ระบุ --</option>
+            <optgroup label="North">
               <option value="CNX">CNX – เชียงใหม่</option>
               <option value="CEI">CEI – เชียงราย</option>
               <option value="PHS">PHS – พิษณุโลก</option>
@@ -452,19 +487,21 @@
               <option value="NNT">NNT – น่าน</option>
               <option value="PRH">PRH – แพร่</option>
             </optgroup>
-            <optgroup label="ภาคตะวันออก">
+            <optgroup label="East">
               <option value="UTP">UTP – อู่ตะเภา (ระยอง/พัทยา)</option>
+              <option value="TDX">TDX – ตราด</option>
             </optgroup>
-            <optgroup label="ภาคใต้">
+            <optgroup label="South">
               <option value="HKT">HKT – ภูเก็ต</option>
               <option value="KBV">KBV – กระบี่</option>
               <option value="USM">USM – เกาะสมุย</option>
+              <option value="URT">URT – สุราษฎร์ธานี</option>
               <option value="NST">NST – นครศรีธรรมราช</option>
               <option value="HDY">HDY – หาดใหญ่ (สงขลา)</option>
               <option value="TST">TST – ตรัง</option>
               <option value="NAW">NAW – นราธิวาส</option>
             </optgroup>
-            <optgroup label="ภาคอีสาน">
+            <optgroup label="Northeast">
               <option value="KKC">KKC – ขอนแก่น</option>
               <option value="UTH">UTH – อุดรธานี</option>
               <option value="UBP">UBP – อุบลราชธานี</option>
@@ -473,6 +510,10 @@
               <option value="BFV">BFV – บึงกาฬ</option>
             </optgroup>
           </select>
+        </div>
+        <div>
+          <label>หมายเหตุการรับส่งสนามบิน</label>
+          <input type="text" name="airport_transfer_notes" placeholder="เช่น รับได้เฉพาะ HKT, มีค่าเพิ่มช่วงกลางคืน, นัดรับที่ Gate 3">
         </div>
       </div>
       <div class="field-row">
@@ -508,7 +549,9 @@
   <div class="section-card">
     <div class="section-header"><span class="num">9</span>รูปภาพและวิดีโอ</div>
     <div class="section-body">
+      <div class="field-row"><label>โลโก้ค่าย (URL)</label><input type="url" name="logo_url" placeholder="https://drive.google.com/..."></div>
       <div class="field-row"><label>รูปภาพหน้าปก (URL)<span class="hint">แนะนำ landscape 1600px+</span></label><input type="url" name="cover_photo_url" placeholder="https://drive.google.com/..."></div>
+      <div class="field-row"><label>รูปภาพเพิ่มเติมของค่าย (URL)<span class="hint">ใส่ 1 ลิงก์ต่อ 1 บรรทัด</span></label><textarea name="gallery_photo_urls" rows="3" placeholder="รูปพื้นที่ฝึก\nรูปครูฝึก\nรูปบรรยากาศหรือพื้นที่ส่วนกลาง"></textarea></div>
       <div class="field-row half">
         <div><label>วิดีโอแนะนำค่าย</label><input type="url" name="video_url" placeholder="YouTube / Google Drive link"></div>
         <div><label>Drone Video</label><input type="url" name="drone_video_url" placeholder="YouTube / Google Drive link"></div>
@@ -735,23 +778,33 @@ async function handleSubmit(event) {
     'ค่าเช่าอุปกรณ์: ' + getVal('equipment_rental_price') + ' ฿',
     '1 วัน: ' + getVal('one_day_price') + ' ฿',
     '1 สัปดาห์: ' + getVal('one_week_price') + ' ฿',
+    '2 สัปดาห์: ' + getVal('two_week_price') + ' ฿',
+    '3 สัปดาห์: ' + getVal('three_week_price') + ' ฿',
     '1 เดือน: ' + getVal('one_month_price') + ' ฿',
     'Long Stay: ' + getVal('long_stay_price'),
+    'แพ็กเกจรวม: ' + getVal('package_includes'),
+    'เงื่อนไขแพ็กเกจ: ' + getVal('package_conditions'),
     '',
     '--- ที่พัก ---',
     'มีที่พัก: ' + getRadio('has_accommodation'),
     'มีร้านอาหาร: ' + getRadio('has_restaurant'),
     'กระบวนการจองห้อง: ' + getVal('room_availability_process'),
+    'รายละเอียดห้องพัก: ' + getVal('room_details'),
+    'จำนวนผู้เข้าพักต่อห้อง: ' + getVal('room_capacity_notes'),
+    'ระยะทางจากที่พักถึงค่าย: ' + getVal('room_distance_to_camp'),
+    'รูปภาพห้องพัก: ' + getVal('room_photo_urls'),
     '',
     '--- สิ่งอำนวยความสะดวก ---',
     'สิ่งอำนวยความสะดวก: ' + getChecks('facilities'),
     '',
     '--- การรับส่ง ---',
     'มีรถรับส่งสนามบิน: ' + getRadio('has_airport_transfer'),
-    'สนามบินใกล้สุด: ' + getVal('nearest_airport'),
+    'สนามบินนานาชาติหลัก: ' + getVal('international_airport'),
+    'สนามบินในประเทศ/ท้องถิ่นใกล้สุด: ' + getVal('nearest_airport'),
     'ราคาขาเดียว: ' + getVal('one_way_transfer_price') + ' ฿',
     'ราคาไป-กลับ: ' + getVal('round_trip_transfer_price') + ' ฿',
     'จองล่วงหน้า: ' + getVal('pickup_booking_notice') + ' วัน',
+    'หมายเหตุรับส่งสนามบิน: ' + getVal('airport_transfer_notes'),
     '',
     '--- วีซ่า ---',
     'มีวีซ่านักมวย: ' + getRadio('has_muay_thai_visa'),
@@ -759,7 +812,9 @@ async function handleSubmit(event) {
     'รายละเอียดวีซ่า: ' + getVal('visa_details'),
     '',
     '--- มีเดีย ---',
+    'โลโก้ค่าย: ' + getVal('logo_url'),
     'รูปปก: ' + getVal('cover_photo_url'),
+    'รูปภาพเพิ่มเติม: ' + getVal('gallery_photo_urls'),
     'วิดีโอแนะนำ: ' + getVal('video_url'),
     'Drone Video: ' + getVal('drone_video_url'),
     'Virtual Tour: ' + getVal('virtual_tour_url'),

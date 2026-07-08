@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -14,30 +14,27 @@
     gtag('config', 'G-TQGYHBHHT3');
   </script>
 
-  <meta name="description" content="Find, compare, and book Muay Thai training camps across Thailand. English-friendly gyms with prices, locations, levels, and stay options for international trainees.">
+  <meta name="description" content="Find, compare, and book Muay Thai training camps across Thailand. English-friendly gyms with prices, locations, levels, accommodation, airport transfer, and travel planning tools.">
   <link rel="canonical" href="https://sawasdeefightclub.com/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f172a">
 
-  <!-- Open Graph (Facebook, LINE, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Sawasdee Fight Club">
   <meta property="og:url" content="https://sawasdeefightclub.com/">
-  <meta property="og:title" content="Sawasdee Fight Club — Muay Thai Training Camps in Thailand">
-  <meta property="og:description" content="Find, compare, and book Muay Thai training camps across Thailand. English-friendly gyms with prices, locations, levels, and stay options for international trainees.">
+  <meta property="og:title" content="Sawasdee Fight Club - Muay Thai Training Camps in Thailand">
+  <meta property="og:description" content="Find, compare, and book Muay Thai training camps across Thailand with practical accommodation and travel planning options.">
   <meta property="og:image" content="https://sawasdeefightclub.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sawasdee Fight Club — Muay Thai Training Camps in Thailand">
+  <meta property="og:image:alt" content="Sawasdee Fight Club - Muay Thai Training Camps in Thailand">
 
-  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sawasdee Fight Club — Muay Thai Training Camps in Thailand">
-  <meta name="twitter:description" content="Find, compare, and book Muay Thai training camps across Thailand. English-friendly gyms with prices, locations, levels, and stay options.">
+  <meta name="twitter:title" content="Sawasdee Fight Club - Muay Thai Training Camps in Thailand">
+  <meta name="twitter:description" content="Find, compare, and book Muay Thai training camps across Thailand.">
   <meta name="twitter:image" content="https://sawasdeefightclub.com/og-image.png">
 
-  <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -46,17 +43,9 @@
     "url": "https://sawasdeefightclub.com/",
     "logo": "https://sawasdeefightclub.com/assets/sf-logo.png",
     "image": "https://sawasdeefightclub.com/og-image.png",
-    "description": "Sawasdee Fight Club helps international trainees find, compare, and book Muay Thai training camps across Thailand, with details on prices, locations, levels, and accommodation.",
+    "description": "Sawasdee Fight Club helps international trainees find, compare, and book Muay Thai training camps across Thailand, with details on prices, locations, levels, accommodation, and travel services.",
     "areaServed": { "@type": "Country", "name": "Thailand" },
     "knowsAbout": ["Muay Thai", "Muay Thai training camps", "Thailand boxing gyms", "Muay Thai for beginners", "Muay Thai holidays"]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Sawasdee Fight Club",
-    "url": "https://sawasdeefightclub.com/"
   }
   </script>
 
@@ -112,6 +101,8 @@
       font-size: 0.875rem; font-weight: 500; transition: color .15s;
     }
     .nav-links a:hover { color: #fff; }
+    .nav-links a.services-link { color: var(--gold); }
+    .nav-links a.services-link:hover { color: #fbbf24; }
     .nav-action {
       text-decoration: none; background: var(--red); color: #fff;
       padding: 8px 18px; border-radius: 8px;
@@ -119,24 +110,10 @@
       transition: background .15s; white-space: nowrap;
     }
     .nav-action:hover { background: var(--red-dark); }
-    .language-select {
-      min-height: 36px;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 8px;
-      padding: 0 .55rem;
-      color: #fff;
-      background: rgba(255,255,255,.08);
-      font: inherit;
-      font-size: .82rem;
-      font-weight: 800;
-      outline: none;
-    }
-    .language-select option { color: var(--dark); }
 
     .hero {
       position: relative; overflow: hidden;
       min-height: calc(100vh - 60px);
-      min-height: calc(100svh - 60px);
       display: flex; align-items: center;
       background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #4c0519 100%);
     }
@@ -145,23 +122,14 @@
       width: 100%; height: 100%;
       object-fit: cover;
       opacity: 0.92;
-      transform: scale(1.01);
     }
     .hero::before {
       content: '';
-      position: absolute; inset: 0;
-      z-index: 1;
+      position: absolute; inset: 0; z-index: 1;
       background:
         linear-gradient(90deg, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.62) 42%, rgba(15,23,42,0.05) 100%),
         linear-gradient(0deg, rgba(15,23,42,0.18), rgba(15,23,42,0.02)),
-        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(220,38,38,0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 60% at 20% 30%, rgba(217,119,6,0.12) 0%, transparent 70%);
-    }
-    .hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      z-index: 1;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(220,38,38,0.18) 0%, transparent 70%);
     }
     .hero-content {
       position: relative; z-index: 2;
@@ -177,7 +145,6 @@
       font-size: clamp(3.25rem, 7.5vw, 6.6rem);
       font-weight: 800; line-height: 0.95;
       color: #fff; margin-bottom: 1.25rem;
-      max-width: 780px;
     }
     .hero-copy {
       color: rgba(255,255,255,0.86); font-size: clamp(1.08rem, 1.5vw, 1.28rem);
@@ -187,16 +154,16 @@
     .primary-button {
       text-decoration: none; background: var(--red); color: #fff;
       padding: 13px 28px; border-radius: 10px;
-      font-weight: 700; font-size: 0.95rem;
-      transition: background .15s, transform .1s; display: inline-block;
+      font-weight: 700; font-size: 0.95rem; display: inline-block;
+      transition: background .15s, transform .1s;
     }
     .primary-button:hover { background: var(--red-dark); transform: translateY(-1px); }
     .secondary-button {
       text-decoration: none; color: #fff;
       border: 1.5px solid rgba(255,255,255,0.35);
       padding: 13px 28px; border-radius: 10px;
-      font-weight: 600; font-size: 0.95rem;
-      transition: border-color .15s, background .15s; display: inline-block;
+      font-weight: 600; font-size: 0.95rem; display: inline-block;
+      transition: border-color .15s, background .15s;
     }
     .secondary-button:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); }
     .hero-stats { display: flex; gap: 2.5rem; }
@@ -207,16 +174,212 @@
     }
     .hero-stats dd { font-size: 0.78rem; color: rgba(255,255,255,0.68); text-transform: uppercase; letter-spacing: .08em; }
 
-    .region-strip {
-      background: var(--surface-3);
-      border-bottom: 1px solid var(--border);
-      padding: 2.5rem 5%;
+    /* ── Travel Services Section ── */
+    .travel-services {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(15,23,42,.96) 0%, rgba(30,41,59,.98) 48%, #0f172a 100%),
+        radial-gradient(circle at 18% 20%, rgba(220,38,38,.2), transparent 34%),
+        radial-gradient(circle at 84% 12%, rgba(217,119,6,.18), transparent 30%);
+      padding: clamp(4.5rem, 8vw, 6.5rem) 5%;
     }
+    .travel-services::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 82%, transparent 100%);
+      pointer-events: none;
+    }
+    .services-header {
+      position: relative; z-index: 1;
+      text-align: center;
+      margin: 0 auto 3rem;
+      max-width: 760px;
+    }
+    .services-header .eyebrow { color: var(--gold); margin-bottom: .5rem; }
+    .services-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.45rem, 5vw, 4rem); font-weight: 800; color: #fff;
+      margin-bottom: .75rem;
+      line-height: .95;
+      text-shadow: 0 2px 0 rgba(220,38,38,.55);
+    }
+    .services-header p { color: rgba(255,255,255,0.7); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+    .services-badges {
+      display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+    .services-badges span {
+      border: 1px solid rgba(217,119,6,.35);
+      background: rgba(217,119,6,.12);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .services-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      box-shadow: 0 22px 60px rgba(0,0,0,.2);
+      transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; right: -42px; top: -42px;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: rgba(217,119,6,.12);
+      pointer-events: none;
+    }
+    .service-card:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      border-color: rgba(217,119,6,0.42);
+      transform: translateY(-3px);
+      box-shadow: 0 28px 72px rgba(0,0,0,.3);
+    }
+    .service-top {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: .85rem;
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: rgba(15,23,42,.55);
+      border: 1px solid rgba(255,255,255,.12);
+      font-size: 1.8rem; line-height: 1;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.55rem; font-weight: 800; color: #fff; line-height: 1;
+    }
+    .service-tagline {
+      display: block;
+      margin-top: .25rem;
+      color: #fbbf24;
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .service-card > p {
+      position: relative; z-index: 1;
+      color: rgba(255,255,255,0.66); font-size: .875rem; line-height: 1.65;
+    }
+
+    .service-widget {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: .75rem; flex: 1;
+      padding-top: .25rem;
+    }
+    .widget-field { display: flex; flex-direction: column; gap: .3rem; }
+    .widget-field label {
+      font-size: .68rem; font-weight: 700; color: rgba(255,255,255,0.45);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+    .widget-field input,
+    .widget-field select {
+      background: rgba(15,23,42,0.45);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-sm);
+      color: #fff; font-family: inherit; font-size: .875rem;
+      padding: 9px 12px; outline: none; width: 100%;
+      transition: border-color .15s, background .15s;
+    }
+    .widget-field input:focus,
+    .widget-field select:focus {
+      border-color: rgba(217,119,6,0.7);
+      background: rgba(15,23,42,0.68);
+    }
+    .widget-field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; }
+    .widget-field input::placeholder { color: rgba(255,255,255,0.32); }
+    .widget-field select option { color: #0f172a; background: #f8fafc; }
+    .widget-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+
+    .service-btn {
+      display: block; text-align: center;
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      font-weight: 700; font-size: .875rem; text-decoration: none;
+      letter-spacing: .01em;
+      transition: filter .15s, transform .12s, box-shadow .15s;
+      margin-top: auto;
+    }
+    .service-btn:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+    .service-btn-blue,
+    .service-btn-sky,
+    .service-btn-green {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+    }
+    .service-btn-sky { background: linear-gradient(135deg, #2563eb, #0f4fba); }
+    .service-btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
+
+    .insurance-highlight {
+      display: flex; align-items: center; gap: .55rem;
+      background: rgba(22,163,74,0.13);
+      border: 1px solid rgba(34,197,94,0.25);
+      border-radius: var(--radius-sm); padding: 9px 12px;
+      color: #86efac; font-size: .8rem; font-weight: 600;
+    }
+    .insurance-highlight .check { color: #4ade80; font-size: 1.1rem; flex-shrink: 0; }
+
+    .service-partner {
+      position: relative; z-index: 1;
+      font-size: .68rem; color: rgba(255,255,255,0.34);
+      text-align: center; letter-spacing: .04em; margin-top: .25rem;
+    }
+
+    .services-note {
+      position: relative; z-index: 1;
+      text-align: center;
+      margin-top: 2.5rem;
+      padding: 1.25rem 2rem;
+      background: rgba(217,119,6,0.1);
+      border: 1px solid rgba(217,119,6,0.25);
+      border-radius: var(--radius);
+      max-width: 700px;
+      margin-left: auto; margin-right: auto;
+    }
+    .services-note p { color: rgba(255,255,255,0.6); font-size: .85rem; line-height: 1.7; }
+    .services-note strong { color: var(--gold); }
+    /* ── Camps & Filter ── */
     .section-heading { margin-bottom: 1.5rem; }
     .section-heading .eyebrow { color: var(--red); }
     .section-heading h2 {
       font-family: 'Barlow Condensed', sans-serif;
       font-size: 1.8rem; font-weight: 800; color: var(--dark);
+    }
+    .region-strip {
+      background: var(--surface-3); border-bottom: 1px solid var(--border);
+      padding: 2.5rem 5%;
     }
     .region-grid { display: flex; gap: .75rem; flex-wrap: wrap; }
     .region-tile {
@@ -228,21 +391,18 @@
     }
     .region-tile span { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
     .region-tile strong { font-size: 0.875rem; font-weight: 600; color: var(--text); }
-    .region-tile:hover { border-color: var(--red); background: #fef2f2; }
-    .region-tile.active { border-color: var(--red); background: var(--red); }
-    .region-tile.active span, .region-tile.active strong { color: #fff; }
+    .region-tile:hover, .region-tile.active { border-color: var(--red); background: var(--red); }
+    .region-tile.active span, .region-tile.active strong,
+    .region-tile:hover span, .region-tile:hover strong { color: #fff; }
 
     .finder {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 0; min-height: 600px;
+      display: grid; grid-template-columns: 280px 1fr;
+      gap: 0; min-height: 500px;
     }
     .filter-panel {
-      background: var(--surface-2);
-      border-right: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      display: flex; flex-direction: column; gap: 1.5rem;
-      position: sticky; top: 60px; align-self: start;
+      background: var(--surface-2); border-right: 1px solid var(--border);
+      padding: 2rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+      position: sticky; top: 96px; align-self: start;
     }
     .filter-panel .eyebrow { color: var(--red); }
     .filter-panel h2 {
@@ -268,42 +428,20 @@
     }
     .trust-note strong { display: block; margin-bottom: .35rem; color: #78350f; }
     .camp-registration-card {
-      display: grid;
-      gap: .65rem;
-      padding: 1rem;
-      border-radius: var(--radius-sm);
-      background: var(--dark);
-      color: #fff;
-      box-shadow: 0 14px 28px rgba(15,23,42,.14);
+      display: grid; gap: .65rem; padding: 1rem;
+      border-radius: var(--radius-sm); background: var(--dark); color: #fff;
     }
     .camp-registration-card strong {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.25rem;
-      line-height: 1;
-      letter-spacing: .01em;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; line-height: 1;
     }
-    .camp-registration-card p {
-      color: rgba(255,255,255,.72);
-      font-size: .8rem;
-      line-height: 1.55;
-    }
+    .camp-registration-card p { color: rgba(255,255,255,.72); font-size: .8rem; line-height: 1.55; }
     .camp-registration-card a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      border-radius: 8px;
-      background: var(--red);
-      color: #fff;
-      text-decoration: none;
-      font-size: .85rem;
-      font-weight: 800;
-      transition: background .15s, transform .12s;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 42px; border-radius: 8px; background: var(--red);
+      color: #fff; text-decoration: none; font-size: .85rem; font-weight: 800;
+      transition: background .15s;
     }
-    .camp-registration-card a:hover {
-      background: var(--red-dark);
-      transform: translateY(-1px);
-    }
+    .camp-registration-card a:hover { background: var(--red-dark); }
 
     .results-area { padding: 2rem; background: var(--surface); }
     .results-head {
@@ -321,325 +459,21 @@
       color: var(--text-muted); cursor: pointer; transition: all .15s;
     }
     .ghost-button:hover { border-color: var(--red); color: var(--red); }
-    .map-panel {
-      display: grid;
-      grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.1fr);
-      gap: 1.25rem;
-      align-items: stretch;
-      margin-bottom: 1.5rem;
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-      overflow: hidden;
-    }
-    .map-copy {
-      padding: 1.35rem;
-      border-right: 1px solid var(--border);
-    }
-    .map-copy h3 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.55rem;
-      line-height: 1.05;
-      color: var(--dark);
-      margin: .35rem 0 .65rem;
-    }
-    .map-copy p {
-      color: var(--text-muted);
-      font-size: .86rem;
-      line-height: 1.65;
-      max-width: 34rem;
-    }
-    .map-summary {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .7rem;
-      margin-top: 1rem;
-    }
-    .map-summary div {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: .75rem;
-      background: #fff;
-    }
-    .map-summary strong {
-      display: block;
-      color: var(--red);
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.45rem;
-      line-height: 1;
-    }
-    .map-summary span {
-      color: var(--text-muted);
-      font-size: .72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-    .promo-panel {
-      position: relative;
-      min-height: 330px;
-      margin-top: 1rem;
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--dark);
-      color: #fff;
-      box-shadow: 0 16px 34px rgba(15,23,42,.16);
-    }
-    .promo-panel img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: .72;
-      transform: scale(1.02);
-    }
-    .promo-panel::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(15,23,42,.9), rgba(15,23,42,.46)),
-        linear-gradient(0deg, rgba(15,23,42,.35), rgba(15,23,42,.05));
-    }
-    .promo-content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      min-height: 330px;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: .85rem;
-      padding: 1.25rem;
-    }
-    .promo-kicker {
-      width: fit-content;
-      border-radius: 999px;
-      padding: .34rem .62rem;
-      background: rgba(220,38,38,.92);
-      color: #fff;
-      font-size: .68rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .promo-content h4 {
-      max-width: 23rem;
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(1.8rem, 3vw, 2.45rem);
-      line-height: .98;
-    }
-    .promo-content p {
-      max-width: 28rem;
-      color: rgba(255,255,255,.78);
-      font-size: .9rem;
-      line-height: 1.6;
-    }
-    .promo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .55rem;
-      margin-top: .15rem;
-    }
-    .promo-actions a {
-      display: inline-flex;
-      min-height: 38px;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--radius-sm);
-      padding: 0 .85rem;
-      background: #fff;
-      color: var(--dark);
-      text-decoration: none;
-      font-size: .78rem;
-      font-weight: 900;
-    }
-    .promo-actions a.primary {
-      background: var(--red);
-      color: #fff;
-    }
-    .thailand-map {
-      position: relative;
-      min-height: 420px;
-      padding: 1.25rem;
-      background:
-        radial-gradient(circle at 78% 20%, rgba(220,38,38,.08), transparent 35%),
-        linear-gradient(180deg, #eff6ff 0%, #ffffff 62%);
-    }
-    .map-svg {
-      width: min(100%, 410px);
-      height: 360px;
-      display: block;
-      margin: 0 auto;
-    }
-    .map-region {
-      cursor: pointer;
-      fill: #e2e8f0;
-      stroke: #ffffff;
-      stroke-width: 4;
-      transition: fill .16s, transform .16s, filter .16s;
-      transform-origin: center;
-    }
-    .map-region:hover,
-    .map-region.active {
-      fill: var(--red);
-      filter: drop-shadow(0 10px 16px rgba(220,38,38,.25));
-      transform: translateY(-2px);
-    }
-    .map-region.empty {
-      fill: #f1f5f9;
-      cursor: default;
-      opacity: .75;
-    }
-    .map-region.empty:hover {
-      transform: none;
-      filter: none;
-    }
-    .map-label {
-      pointer-events: none;
-      fill: var(--dark);
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .map-count {
-      pointer-events: none;
-      fill: #64748b;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .map-region.active + .map-label,
-    .map-region:hover + .map-label {
-      fill: #ffffff;
-    }
-    .map-region.active ~ .map-count,
-    .map-region:hover ~ .map-count {
-      fill: rgba(255,255,255,.78);
-    }
-    .map-camp-list {
-      position: absolute;
-      right: 1rem;
-      bottom: 1rem;
-      width: min(320px, calc(100% - 2rem));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: rgba(255,255,255,.92);
-      backdrop-filter: blur(8px);
-      padding: .9rem;
-      box-shadow: 0 14px 34px rgba(15,23,42,.12);
-    }
-    .map-camp-list h4 {
-      font-size: .8rem;
-      color: var(--red);
-      margin-bottom: .55rem;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .map-camp-list ul {
-      display: grid;
-      gap: .45rem;
-      list-style: none;
-    }
-    .map-camp-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: .75rem;
-      color: var(--text);
-      font-size: .82rem;
-      font-weight: 700;
-    }
-    .map-camp-list span {
-      color: var(--text-muted);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .map-image-frame {
-      position: relative;
-      width: min(100%, 720px);
-      margin: 0 auto;
-      border: 1px solid rgba(15,23,42,.08);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: #ccecf0;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
-    }
-    .map-image {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1212 / 806;
-      object-fit: cover;
-    }
-    .missing-map-note {
-      display: none;
-      padding: 2rem 1rem;
-      color: var(--text-muted);
-      text-align: center;
-      font-size: .86rem;
-      line-height: 1.6;
-    }
-    .map-image-frame.missing-map .map-image { display: none; }
-    .map-image-frame.missing-map .missing-map-note { display: block; }
-    .map-hotspot {
-      position: absolute;
-      z-index: 2;
-      border: 0;
-      border-radius: 999px;
-      padding: .38rem .6rem;
-      color: #fff;
-      background: rgba(15,23,42,.76);
-      box-shadow: 0 8px 20px rgba(15,23,42,.24);
-      cursor: pointer;
-      transform: translate(-50%, -50%);
-      transition: background .16s, transform .16s;
-    }
-    .map-hotspot strong,
-    .map-hotspot span {
-      display: block;
-      white-space: nowrap;
-    }
-    .map-hotspot strong { font-size: .78rem; line-height: 1; }
-    .map-hotspot span { margin-top: .12rem; font-size: .62rem; color: rgba(255,255,255,.78); }
-    .map-hotspot:hover,
-    .map-hotspot.active {
-      background: var(--red);
-      transform: translate(-50%, -50%) translateY(-2px);
-    }
-    .map-hotspot.empty {
-      background: rgba(100,116,139,.72);
-      cursor: default;
-    }
-    .map-hotspot.empty:hover { transform: translate(-50%, -50%); }
-    .hotspot-north { left: 36%; top: 24%; }
-    .hotspot-northeast { left: 50%; top: 34%; }
-    .hotspot-central { left: 40%; top: 43%; }
-    .hotspot-east { left: 44%; top: 48%; }
-    .hotspot-south { left: 41%; top: 70%; }
-    .camp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
 
+    .camp-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
+    }
     .camp-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem;
       display: flex; flex-direction: column; gap: .875rem;
-      transition: box-shadow .15s, border-color .15s, transform .12s;
-      position: relative;
+      transition: box-shadow .15s, border-color .15s, transform .12s; position: relative;
     }
-    .camp-card:hover {
-      box-shadow: 0 8px 28px rgba(0,0,0,0.09);
-      border-color: #cbd5e1;
-      transform: translateY(-2px);
-    }
-    .card-top {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem;
-    }
+    .camp-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.09); border-color: #cbd5e1; transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
     .rank-badge {
       flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-      background: var(--dark); color: #fff;
-      font-size: 0.68rem; font-weight: 800;
+      background: var(--dark); color: #fff; font-size: 0.68rem; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
       font-family: 'Barlow Condensed', sans-serif;
     }
@@ -647,91 +481,49 @@
     .rank-badge.silver { background: #6b7280; }
     .rank-badge.bronze { background: #92400e; }
     .gem-badge {
-      flex-shrink: 0;
-      background: #ede9fe; color: #5b21b6;
-      border: 1px solid #c4b5fd;
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
-      padding: 3px 8px; border-radius: 20px;
+      flex-shrink: 0; background: #ede9fe; color: #5b21b6;
+      border: 1px solid #c4b5fd; font-size: 0.62rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 20px;
     }
     .card-location { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-bottom: 2px; }
     .card-name { font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.2; flex: 1; }
     .card-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
     .card-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .tag {
-      font-size: 0.68rem; font-weight: 600;
-      padding: 3px 9px; border-radius: 20px;
-      text-transform: uppercase; letter-spacing: .06em;
-    }
+    .tag { font-size: 0.68rem; font-weight: 600; padding: 3px 9px; border-radius: 20px; text-transform: uppercase; letter-spacing: .06em; }
     .tag-beginner { background: #dcfce7; color: #166534; }
     .tag-intermediate { background: #dbeafe; color: #1e40af; }
     .tag-fight { background: #fee2e2; color: #991b1b; }
     .tag-focus { background: var(--surface-3); color: var(--mid); }
     .card-highlights { display: flex; flex-direction: column; gap: .3rem; }
-    .card-highlight {
-      font-size: 0.8rem; color: var(--text-muted);
-      display: flex; align-items: flex-start; gap: .4rem;
-    }
+    .card-highlight { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: .4rem; }
     .card-highlight::before { content: '✓'; color: var(--red); font-weight: 700; flex-shrink: 0; }
     .card-footer {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: .75rem; border-top: 1px solid var(--border); margin-top: auto;
     }
-    .card-price {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.1rem; font-weight: 700; color: var(--red);
-    }
+    .card-price { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--red); }
     .en-badge {
       display: flex; align-items: center; gap: 4px;
       font-size: 0.68rem; font-weight: 600; color: #0369a1;
       background: #e0f2fe; padding: 3px 8px; border-radius: 20px;
     }
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: .55rem;
-      margin-top: .2rem;
-    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: .2rem; }
     .card-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      color: var(--dark);
-      background: #fff;
-      text-decoration: none;
-      font-size: .78rem;
-      font-weight: 800;
-      transition: transform .12s, border-color .12s, background .12s;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); color: var(--dark); background: #fff;
+      text-decoration: none; font-size: .78rem; font-weight: 800;
+      transition: transform .12s, border-color .12s;
     }
     .card-action:hover { transform: translateY(-1px); border-color: var(--red); }
     .card-action.book { border-color: var(--red); background: var(--red); color: #fff; }
-    .no-results {
-      grid-column: 1 / -1; padding: 4rem 2rem; text-align: center; color: var(--text-muted);
-    }
+    .no-results { grid-column: 1/-1; padding: 4rem 2rem; text-align: center; color: var(--text-muted); }
     .no-results h3 { font-size: 1.2rem; margin-bottom: .5rem; color: var(--text); }
 
-    .tips-section {
-      background: var(--surface-3); border-top: 1px solid var(--border);
-      padding: 3.5rem 5%;
-    }
-    .tips-section .section-heading { margin-bottom: 1.5rem; }
-    .tips-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
-    }
-    .tip-card {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: var(--radius-sm); padding: 1.1rem;
-    }
-    .tip-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--red); margin-bottom: .5rem; }
-    .tip-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
-
+    /* ── Planner ── */
     .planner {
-      background: var(--dark-2);
-      padding: 5rem 5%;
-      display: grid; grid-template-columns: 1fr 2fr;
-      gap: 4rem; align-items: start;
+      background: var(--dark-2); padding: 5rem 5%;
+      display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start;
     }
     .planner-copy .eyebrow { color: var(--gold); }
     .planner-copy h2 {
@@ -751,119 +543,293 @@
     }
     .planner-steps article h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: .3rem; }
     .planner-steps article p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+    .planner-steps article.step-services {
+      border-color: rgba(217,119,6,0.35); background: rgba(217,119,6,0.08);
+    }
+    .planner-steps article.step-services span { color: var(--gold); }
+    .planner-steps article.step-services a {
+      display: inline-block; margin-top: .5rem;
+      color: var(--gold); font-size: .82rem; font-weight: 700; text-decoration: none;
+      border: 1px solid rgba(217,119,6,0.4); padding: 5px 12px; border-radius: 20px;
+      transition: background .15s;
+    }
+    .planner-steps article.step-services a:hover { background: rgba(217,119,6,0.15); }
 
+    .planner-steps article.step-special {
+      border-color: rgba(220,38,38,0.4);
+      background: linear-gradient(135deg, rgba(220,38,38,0.12), rgba(217,119,6,0.08));
+    }
+    .planner-steps article.step-special a {
+      display: inline-block; margin-top: .5rem;
+      color: #fff; background: var(--red); font-size: .82rem; font-weight: 800;
+      text-decoration: none; padding: 7px 14px; border-radius: 20px;
+      transition: background .15s, transform .12s;
+    }
+    .planner-steps article.step-special a:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    .special-request {
+      background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+      padding: 5rem 5%;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .special-request-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    .special-copy .eyebrow { color: var(--gold); }
+    .special-copy h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: .98;
+      color: #fff;
+      margin: .35rem 0 .85rem;
+    }
+    .special-copy p { color: rgba(255,255,255,.64); font-size: .92rem; line-height: 1.7; }
+    .special-highlights { display: grid; gap: .7rem; margin-top: 1.4rem; }
+    .special-highlights div {
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius-sm);
+      padding: .85rem;
+      color: rgba(255,255,255,.78);
+      font-size: .84rem;
+      line-height: 1.55;
+    }
+    .special-highlights strong { display: block; color: #fff; margin-bottom: .2rem; }
+    .special-form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .special-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+    }
+    .special-field { display: grid; gap: .35rem; }
+    .special-field.full { grid-column: 1 / -1; }
+    .special-field label {
+      color: var(--mid);
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+    .special-field input,
+    .special-field select,
+    .special-field textarea {
+      width: 100%;
+      min-height: 43px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font: inherit;
+      font-size: .88rem;
+      color: var(--dark);
+      background: #fff;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .special-field input:focus,
+    .special-field select:focus,
+    .special-field textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(220,38,38,.08);
+    }
+    .special-field textarea { min-height: 94px; resize: vertical; }
+    .special-help { color: var(--text-muted); font-size: .78rem; line-height: 1.55; }
+    .special-submit {
+      min-height: 48px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--red);
+      color: #fff;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background .15s, transform .12s;
+    }
+    .special-submit:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .special-note {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #92400e;
+      border-radius: var(--radius-sm);
+      padding: .85rem;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    /* ── Tips ── */
+    .tips-section { background: var(--surface-3); border-top: 1px solid var(--border); padding: 3.5rem 5%; }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .tip-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 1.1rem; }
+    .tip-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--red); margin-bottom: .5rem; }
+    .tip-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Map Panel (simplified) ── */
+    .map-panel {
+      display: grid; grid-template-columns: minmax(260px, 0.9fr) minmax(320px, 1.1fr);
+      gap: 1.25rem; align-items: stretch; margin-bottom: 1.5rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); overflow: hidden;
+    }
+    .map-copy { padding: 1.35rem; border-right: 1px solid var(--border); }
+    .map-copy h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.55rem; line-height: 1.05; color: var(--dark); margin: .35rem 0 .65rem; }
+    .map-copy p { color: var(--text-muted); font-size: .86rem; line-height: 1.65; max-width: 34rem; }
+    .map-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: 1rem; }
+    .map-summary div { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .75rem; background: #fff; }
+    .map-summary strong { display: block; color: var(--red); font-family: 'Barlow Condensed', sans-serif; font-size: 1.45rem; line-height: 1; }
+    .map-summary span { color: var(--text-muted); font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .thailand-map { position: relative; min-height: 320px; padding: 1.25rem; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 62%); }
+    .map-image-frame { position: relative; width: min(100%, 720px); margin: 0 auto; border: 1px solid rgba(15,23,42,.08); border-radius: var(--radius); overflow: hidden; background: #ccecf0; }
+    .map-image { display: block; width: 100%; aspect-ratio: 1212 / 806; object-fit: cover; }
+    .map-hotspot {
+      position: absolute; z-index: 2; border: 0; border-radius: 999px;
+      padding: .38rem .6rem; color: #fff; background: rgba(15,23,42,.76);
+      box-shadow: 0 8px 20px rgba(15,23,42,.24); cursor: pointer;
+      transform: translate(-50%, -50%); transition: background .16s, transform .16s;
+    }
+    .map-hotspot strong, .map-hotspot span { display: block; white-space: nowrap; }
+    .map-hotspot strong { font-size: .78rem; line-height: 1; }
+    .map-hotspot span { margin-top: .12rem; font-size: .62rem; color: rgba(255,255,255,.78); }
+    .map-hotspot:hover, .map-hotspot.active { background: var(--red); transform: translate(-50%, -50%) translateY(-2px); }
+    .hotspot-north { left: 36%; top: 24%; }
+    .hotspot-northeast { left: 50%; top: 34%; }
+    .hotspot-central { left: 40%; top: 43%; }
+    .hotspot-east { left: 44%; top: 48%; }
+    .hotspot-south { left: 41%; top: 70%; }
+    .map-camp-list {
+      position: absolute; right: 1rem; bottom: 1rem;
+      width: min(320px, calc(100% - 2rem)); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px); padding: .9rem; box-shadow: 0 14px 34px rgba(15,23,42,.12);
+    }
+    .map-camp-list h4 { font-size: .8rem; color: var(--red); margin-bottom: .55rem; text-transform: uppercase; letter-spacing: .08em; }
+    .map-camp-list ul { display: grid; gap: .45rem; list-style: none; }
+    .map-camp-list li { display: flex; justify-content: space-between; gap: .75rem; color: var(--text); font-size: .82rem; font-weight: 700; }
+    .map-camp-list span { color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+    .promo-panel {
+      position: relative; min-height: 220px; margin-top: 1rem; overflow: hidden;
+      border-radius: var(--radius); background: var(--dark); color: #fff;
+    }
+    .promo-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .72; }
+    .promo-panel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,23,42,.9), rgba(15,23,42,.46)); }
+    .promo-content { position: relative; z-index: 1; display: flex; min-height: 220px; flex-direction: column; justify-content: flex-end; gap: .65rem; padding: 1.25rem; }
+    .promo-kicker { width: fit-content; border-radius: 999px; padding: .3rem .6rem; background: rgba(220,38,38,.92); color: #fff; font-size: .68rem; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+    .promo-content h4 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: .98; }
+    .promo-content p { color: rgba(255,255,255,.78); font-size: .85rem; line-height: 1.6; }
+    .promo-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .promo-actions a {
+      display: inline-flex; min-height: 34px; align-items: center; justify-content: center;
+      border-radius: var(--radius-sm); padding: 0 .85rem; background: #fff;
+      color: var(--dark); text-decoration: none; font-size: .78rem; font-weight: 900;
+    }
+    .promo-actions a.primary { background: var(--red); color: #fff; }
+
+    /* ── Footer ── */
     .footer {
-      background: var(--dark);
-      padding: 1.5rem 5%;
+      background: var(--dark); padding: 1.5rem 5%;
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
       font-size: 0.8rem; color: rgba(255,255,255,0.38);
     }
 
+    /* ── Responsive ── */
     @media (max-width: 900px) {
       .finder { grid-template-columns: 1fr; }
       .filter-panel { position: static; border-right: none; border-bottom: 1px solid var(--border); }
       .planner { grid-template-columns: 1fr; gap: 2rem; }
-      .hero { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
-      .hero-media { object-position: center; }
-      .hero-content { padding: 4.5rem 1.25rem 3.5rem; }
-      .hero-content h1 { font-size: clamp(3rem, 12vw, 4.8rem); }
+      .special-request-inner { grid-template-columns: 1fr; }
       .map-panel { grid-template-columns: 1fr; }
       .map-copy { border-right: 0; border-bottom: 1px solid var(--border); }
+      .hotel-search-bar { grid-template-columns: 1fr 1fr; }
+      .hotel-search-btn { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
       .topbar { padding: 0 1rem; gap: 1rem; }
       .nav-links { display: none; }
-      .hero::before {
-        background:
-          linear-gradient(90deg, rgba(15,23,42,0.86) 0%, rgba(15,23,42,0.68) 62%, rgba(15,23,42,0.22) 100%),
-          linear-gradient(0deg, rgba(15,23,42,0.26), rgba(15,23,42,0.04));
-      }
       .hero-copy { font-size: 1rem; }
       .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
       .results-area { padding: 1rem; }
-      .thailand-map { min-height: 500px; padding: .85rem; }
-      .map-svg { height: 330px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .special-form-grid { grid-template-columns: 1fr; }
+      .special-field.full { grid-column: auto; }
+      .thailand-map { min-height: 400px; }
       .map-camp-list { position: static; width: 100%; margin-top: .75rem; }
+      .hotel-search-bar { grid-template-columns: 1fr; padding: 1rem; }
+      .modal-form-row { grid-template-columns: 1fr; }
+      .modal-dates-row { font-size: .85rem; }
     }
   </style>
 </head>
 <body>
-
-  <header class="topbar" aria-label="Main navigation">
+<header class="topbar" aria-label="Main navigation">
     <a class="brand" href="#home" aria-label="Sawasdee Fight Club home">
       <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#dc2626"/><text x="16" y="23" font-family="Arial Black,Arial,sans-serif" font-size="17" font-weight="900" fill="white" text-anchor="middle">SF</text></svg>
       <span>Sawasdee Fight Club</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#regions" data-i18n="navRegions">Regions</a>
-      <a href="#camps" data-i18n="navCamps">Camps</a>
-      <a href="#planner" data-i18n="navPlan">Plan</a>
+      <a href="#regions">Regions</a>
+      <a href="#camps">Camps</a>
+      <a href="#services" class="services-link">✈ Flights &amp; Insurance</a>
+      <a href="#planner">Plan</a>
     </nav>
-    <select class="language-select" data-language-select aria-label="Language"></select>
-    <a class="nav-action" href="#camps" data-i18n="navFindCamps">Find camps</a>
+    <a class="nav-action" href="#camps">Find camps</a>
   </header>
 
   <main id="home">
 
+    <!-- Hero -->
     <section class="hero">
       <img class="hero-media" src="./assets/hero-muaythai-camp.png" alt="" aria-hidden="true">
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="heroEyebrow">Train Muay Thai across Thailand</p>
-        <h1 data-i18n="heroTitle">Find the right Thai fight camp for your level, style, and stay.</h1>
-        <p class="hero-copy" data-i18n="heroCopy">
-          Explore English-friendly Muay Thai gyms by region — compare training focus, accommodation, pricing, and the local lifestyle around each camp.
-        </p>
+        <p class="eyebrow">Train Muay Thai across Thailand</p>
+        <h1>Find the right Thai fight camp for your level, style, and stay.</h1>
+        <p class="hero-copy">Explore English-friendly Muay Thai gyms by region — compare training focus, accommodation, pricing, and the local lifestyle around each camp.</p>
         <div class="hero-actions">
-          <a class="primary-button" href="#camps" data-i18n="heroExplore">Explore 126 camps</a>
-          <a class="secondary-button" href="#planner" data-i18n="heroPlan">Plan a trip</a>
+          <a class="primary-button" href="#camps">Explore 126 camps</a>
+          <a class="secondary-button" href="#services">Flights &amp; Insurance</a>
         </div>
         <dl class="hero-stats" aria-label="Platform highlights">
           <div><dt>126</dt><dd>Camps listed</dd></div>
           <div><dt>5</dt><dd>Thai regions</dd></div>
-          <div><dt>EN</dt><dd>Foreigner-ready</dd></div>
+          <div><dt>3</dt><dd>Travel services</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="region-strip" id="regions" aria-label="Region overview">
+    <!-- Regions -->
+    <section class="region-strip" id="regions">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="regionsEyebrow">Choose a training base</p>
-        <h2 data-i18n="regionsTitle">Thailand by training mood</h2>
+        <p class="eyebrow">Choose a training base</p>
+        <h2>Thailand by training mood</h2>
       </div>
       <div class="region-grid">
-        <button class="region-tile active" type="button" data-region="All">
-          <span>All</span><strong>Best overall match</strong>
-        </button>
-        <button class="region-tile" type="button" data-region="North">
-          <span>North</span><strong>Mountains, calm cities</strong>
-        </button>
-        <button class="region-tile" type="button" data-region="Central">
-          <span>Central</span><strong>Bangkok intensity</strong>
-        </button>
-        <button class="region-tile" type="button" data-region="South">
-          <span>South</span><strong>Island &amp; beach life</strong>
-        </button>
-        <button class="region-tile" type="button" data-region="East">
-          <span>East</span><strong>Pattaya beach &amp; city</strong>
-        </button>
-        <button class="region-tile" type="button" data-region="Northeast">
-          <span>Northeast</span><strong>Traditional Isan fight culture</strong>
-        </button>
+        <button class="region-tile active" type="button" data-region="All"><span>All</span><strong>Best overall match</strong></button>
+        <button class="region-tile" type="button" data-region="North"><span>North</span><strong>Mountains, calm cities</strong></button>
+        <button class="region-tile" type="button" data-region="Central"><span>Central</span><strong>Bangkok intensity</strong></button>
+        <button class="region-tile" type="button" data-region="South"><span>South</span><strong>Island &amp; beach life</strong></button>
+        <button class="region-tile" type="button" data-region="East"><span>East</span><strong>Pattaya beach &amp; city</strong></button>
+        <button class="region-tile" type="button" data-region="Northeast"><span>Northeast</span><strong>Traditional Isan fight culture</strong></button>
       </div>
     </section>
 
+    <!-- Camp Finder -->
     <section class="finder" id="camps">
-      <aside class="filter-panel" aria-label="Camp filters">
+      <aside class="filter-panel">
         <div>
-          <p class="eyebrow" data-i18n="finderEyebrow">Camp finder</p>
-          <h2 data-i18n="finderTitle">Filter by what matters</h2>
+          <p class="eyebrow">Camp finder</p>
+          <h2>Filter by what matters</h2>
         </div>
-        <label>
-          <span data-i18n="searchLabel">Search camp or city</span>
-          <input id="searchInput" type="search" placeholder="Bangkok, Phuket, beginner...">
-        </label>
-        <label>
-          <span data-i18n="levelLabel">Training level</span>
+        <label><span>Search camp or city</span><input id="searchInput" type="search" placeholder="Bangkok, Phuket, beginner..."></label>
+        <label><span>Training level</span>
           <select id="levelFilter">
             <option value="All">All levels</option>
             <option value="Beginner">Beginner friendly</option>
@@ -871,8 +837,7 @@
             <option value="Fight Team">Fight team</option>
           </select>
         </label>
-        <label>
-          <span data-i18n="stayLabel">Stay style</span>
+        <label><span>Stay style</span>
           <select id="stayFilter">
             <option value="All">Any stay style</option>
             <option value="On-site rooms">On-site rooms</option>
@@ -880,76 +845,62 @@
             <option value="Long stay">Long stay (3+ months)</option>
           </select>
         </label>
-        <label>
-          <span data-i18n="focusLabel">Focus area</span>
+        <label><span>Focus area</span>
           <select id="focusFilter">
             <option value="All">All disciplines</option>
             <option value="MMA">MMA included</option>
             <option value="BJJ">BJJ included</option>
             <option value="Yoga">Yoga included</option>
-            <option value="Muay Boran">Muay Boran</option>
           </select>
         </label>
         <div class="trust-note">
-          <strong data-i18n="readyNote">Foreigner-ready means:</strong>
-          <span data-i18n="readyText">English support, clear weekly pricing, airport access, beginner onboarding, and help with local living basics.</span>
+          <strong>Foreigner-ready means:</strong>
+          English support, clear weekly pricing, airport access, beginner onboarding, and help with local living basics.
         </div>
         <div class="camp-registration-card">
           <strong>Own a Muay Thai camp?</strong>
-          <p>Submit your camp details, photos, pricing, accommodation, and transfer information for review.</p>
+          <p>Submit your camp details, photos, pricing, and accommodation for review.</p>
           <a href="./muaythai-camp-registration-form-emailjs.html">Register your camp</a>
         </div>
       </aside>
-
       <div class="results-area">
         <div class="results-head">
           <div>
-            <p class="eyebrow" data-i18n="resultsEyebrow">Curated camps</p>
+            <p class="eyebrow">Curated camps</p>
             <h2><span id="resultCount">0</span> matches in Thailand</h2>
           </div>
-          <button class="ghost-button" id="resetButton" type="button" data-i18n="reset">Reset filters</button>
+          <button class="ghost-button" id="resetButton" type="button">Reset filters</button>
         </div>
-        <div class="map-panel" aria-label="Interactive Thailand camp map">
+        <div class="map-panel">
           <div class="map-copy">
-            <p class="eyebrow" data-i18n="mapEyebrow">Map explorer</p>
-            <h3 data-i18n="mapTitle">Find Muay Thai camps by region</h3>
-            <p data-i18n="mapCopy">Click a region on the Thailand map or use the filters on the left. The map, count, and camp list update together so visitors can explore training bases faster.</p>
+            <p class="eyebrow">Map explorer</p>
+            <h3>Find Muay Thai camps by region</h3>
+            <p>Click a region on the map or use the filters. The list updates instantly.</p>
             <div class="map-summary">
-              <div><strong id="mapRegionCount">0</strong><span data-i18n="visibleCamps">visible camps</span></div>
-              <div><strong id="mapActiveRegion">All</strong><span data-i18n="selectedArea">selected area</span></div>
+              <div><strong id="mapRegionCount">0</strong><span>visible camps</span></div>
+              <div><strong id="mapActiveRegion">All</strong><span>selected area</span></div>
             </div>
-            <div class="promo-panel" aria-label="Muay Thai promotional video">
+            <div class="promo-panel">
               <img src="./assets/hero-muaythai-camp.png" alt="Muay Thai training preview">
               <div class="promo-content">
-                <span class="promo-kicker" data-i18n="promoKicker">Training preview</span>
-                <h4 data-i18n="promoTitle">Feel the rhythm before you choose a camp.</h4>
-                <p data-i18n="promoCopy">A short Muay Thai promo area for pad work, camp atmosphere, trainer energy, and the travel-training story visitors need before booking.</p>
+                <span class="promo-kicker">Training preview</span>
+                <h4>Feel the rhythm before you choose a camp.</h4>
+                <p>Pad work, camp atmosphere, trainer energy, and the travel-training story you need before booking.</p>
                 <div class="promo-actions">
-                  <a class="primary" href="#campGrid" data-i18n="promoExplore">Explore camps</a>
-                  <a href="./camp-detail.html?id=1" data-i18n="promoDetail">View sample detail</a>
+                  <a class="primary" href="#campGrid">Explore camps</a>
+                  <a href="#services">Book travel ✈</a>
                 </div>
               </div>
             </div>
           </div>
           <div class="thailand-map">
             <div class="map-image-frame">
-              <img class="map-image" src="./assets/thailand-map.png" alt="Map of Thailand with neighbouring countries" onerror="this.closest('.map-image-frame').classList.add('missing-map')">
-              <div class="missing-map-note">Place your Thailand map image here:<br><strong>assets/thailand-map.png</strong></div>
-              <button class="map-region-group map-hotspot hotspot-north" type="button" data-region="North" aria-label="North Thailand camps">
-                <strong>North</strong><span data-count-region="North">0 camps</span>
-              </button>
-              <button class="map-region-group map-hotspot hotspot-northeast" type="button" data-region="Northeast" aria-label="Northeast Thailand camps">
-                <strong>Northeast</strong><span data-count-region="Northeast">0 camps</span>
-              </button>
-              <button class="map-region-group map-hotspot hotspot-central" type="button" data-region="Central" aria-label="Central Thailand camps">
-                <strong>Central</strong><span data-count-region="Central">0 camps</span>
-              </button>
-              <button class="map-region-group map-hotspot hotspot-east" type="button" data-region="East" aria-label="East Thailand camps">
-                <strong>East</strong><span data-count-region="East">0 camps</span>
-              </button>
-              <button class="map-region-group map-hotspot hotspot-south" type="button" data-region="South" aria-label="South Thailand camps">
-                <strong>South</strong><span data-count-region="South">0 camps</span>
-              </button>
+              <img class="map-image" src="./assets/thailand-map.png" alt="Map of Thailand">
+              <button class="map-hotspot hotspot-north" type="button" data-region="North" aria-label="North Thailand camps"><strong>North</strong><span data-count-region="North">0 camps</span></button>
+              <button class="map-hotspot hotspot-northeast" type="button" data-region="Northeast" aria-label="Northeast Thailand camps"><strong>Northeast</strong><span data-count-region="Northeast">0 camps</span></button>
+              <button class="map-hotspot hotspot-central" type="button" data-region="Central" aria-label="Central Thailand camps"><strong>Central</strong><span data-count-region="Central">0 camps</span></button>
+              <button class="map-hotspot hotspot-east" type="button" data-region="East" aria-label="East Thailand camps"><strong>East</strong><span data-count-region="East">0 camps</span></button>
+              <button class="map-hotspot hotspot-south" type="button" data-region="South" aria-label="South Thailand camps"><strong>South</strong><span data-count-region="South">0 camps</span></button>
             </div>
             <div class="map-camp-list">
               <h4 id="mapListTitle">Featured camps</h4>
@@ -961,48 +912,187 @@
       </div>
     </section>
 
+    <!-- Tips -->
     <section class="tips-section" id="tips">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="quickEyebrow">Quick guide</p>
-        <h2 data-i18n="quickTitle">Which camp suits you?</h2>
+        <p class="eyebrow">Quick guide</p>
+        <h2>Which camp suits you?</h2>
       </div>
       <div class="tips-grid">
-        <div class="tip-card">
-          <h4>Beginner &amp; Travelling</h4>
-          <p>Honour Muay Thai (Krabi), Sumalee (Phuket), Kombat Group (Pattaya) — English staff, structured beginner programs, and tourist-friendly locations.</p>
-        </div>
-        <div class="tip-card">
-          <h4>Serious Fighter / Compete</h4>
-          <p>Petchyindee Kingdom, Yokkao Training Centre (Bangkok), Santai (Chiang Mai) — active fight teams, stadium access, and world-class sparring partners.</p>
-        </div>
-        <div class="tip-card">
-          <h4>Budget Traveller</h4>
-          <p>Sitjemam Muay Thai (Pai) is Thailand's cheapest quality camp. JP Boxing Gym (Phitsanulok) and Battle Conquer Retreat (Phetchabun) are 30–40% cheaper than Phuket.</p>
-        </div>
-        <div class="tip-card">
-          <h4>Weight Loss &amp; Wellness</h4>
-          <p>Kombat Group (Pattaya), Bangarang (Chiang Mai), Sumalee (Phuket) — all offer Muay Thai alongside Yoga, nutrition coaching, and structured fitness.</p>
-        </div>
-        <div class="tip-card">
-          <h4>Luxury + Beach</h4>
-          <p>AKA Thailand, Tiger Muay Thai (Phuket), and Fairtex (Pattaya) combine elite training with premium facilities and sea access.</p>
-        </div>
-        <div class="tip-card">
-          <h4>Long Stay (3+ months)</h4>
-          <p>Santai (Chiang Mai), Rawai Muay Thai (Khao Lak), Lanna Muay Thai (Chiang Mai), and Sitmonchai (Kanchanaburi) offer the best culture and rates for long-term trainees.</p>
-        </div>
+        <div class="tip-card"><h4>Beginner &amp; Travelling</h4><p>Honour Muay Thai (Krabi), Sumalee (Phuket), Kombat Group (Pattaya) — English staff, structured beginner programs, and tourist-friendly locations.</p></div>
+        <div class="tip-card"><h4>Serious Fighter / Compete</h4><p>Petchyindee Kingdom, Yokkao Training Centre (Bangkok), Santai (Chiang Mai) — active fight teams, stadium access, and world-class sparring partners.</p></div>
+        <div class="tip-card"><h4>Budget Traveller</h4><p>Sitjemam Muay Thai (Pai) is Thailand's cheapest quality camp. JP Boxing Gym (Phitsanulok) and Battle Conquer Retreat (Phetchabun) are 30–40% cheaper than Phuket.</p></div>
+        <div class="tip-card"><h4>Weight Loss &amp; Wellness</h4><p>Kombat Group (Pattaya), Bangarang (Chiang Mai), Sumalee (Phuket) — all offer Muay Thai alongside Yoga, nutrition coaching, and structured fitness.</p></div>
+        <div class="tip-card"><h4>Luxury + Beach</h4><p>AKA Thailand, Tiger Muay Thai (Phuket), and Fairtex (Pattaya) combine elite training with premium facilities and sea access.</p></div>
+        <div class="tip-card"><h4>Long Stay (3+ months)</h4><p>Santai (Chiang Mai), Rawai Muay Thai (Khao Lak), Lanna Muay Thai (Chiang Mai), and Sitmonchai offer the best culture and rates for long-term trainees.</p></div>
       </div>
     </section>
 
+    <!-- ══════════════════════════════════════════
+         TRAVEL SERVICES SECTION
+    ══════════════════════════════════════════ -->
+    <section class="travel-services" id="services">
+      <div class="services-header">
+        <p class="eyebrow">Complete your trip</p>
+        <h2>Hotels · Flights · Travel Insurance</h2>
+        <p>Everything you need beyond booking your camp — all in one place, powered by trusted global partners.</p>
+        <div class="services-badges" aria-label="Travel service highlights">
+          <span>Camp-ready stays</span>
+          <span>Thailand airport routes</span>
+          <span>Muay Thai coverage</span>
+        </div>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- 🏨 Hotels -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon">🏨</div>
+            <div>
+              <h3>Hotels &amp; Stays</h3>
+              <span class="service-tagline">Sleep close to training</span>
+            </div>
+          </div>
+          <p>Find accommodation near your camp — from budget hostels to luxury beach resorts. 29 million listings across Thailand.</p>
+          <div class="service-widget">
+            <div class="widget-field">
+              <label>Destination</label>
+              <input type="text" id="hotel-dest" value="Thailand" placeholder="City or area near your camp">
+            </div>
+            <div class="widget-row">
+              <div class="widget-field">
+                <label>Check-in</label>
+                <input type="date" id="hotel-checkin">
+              </div>
+              <div class="widget-field">
+                <label>Check-out</label>
+                <input type="date" id="hotel-checkout">
+              </div>
+            </div>
+            <div class="widget-field">
+              <label>Guests</label>
+              <select id="hotel-guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </div>
+            <a class="service-btn service-btn-blue" id="hotel-link" href="https://www.booking.com/searchresults.html?ss=Thailand" target="_blank" rel="noopener">
+              🔍 Search Hotels on Booking.com
+            </a>
+          </div>
+          <div class="service-partner">Powered by Booking.com · Commission ~4% per stay</div>
+        </div>
+
+        <!-- ✈️ Flights -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon">✈️</div>
+            <div>
+              <h3>Flights to Thailand</h3>
+              <span class="service-tagline">Land ready for camp</span>
+            </div>
+          </div>
+          <p>Compare 500+ airlines to Bangkok (BKK/DMK), Phuket (HKT), or Chiang Mai (CNX). Find the best fare in seconds.</p>
+          <div class="service-widget">
+            <div class="widget-field">
+              <label>Flying from</label>
+              <input type="text" id="flight-from" placeholder="Your departure city or airport">
+            </div>
+            <div class="widget-field">
+              <label>Flying to</label>
+              <select id="flight-to">
+                <option value="BKK">Bangkok — Suvarnabhumi (BKK)</option>
+                <option value="DMK">Bangkok — Don Mueang (DMK)</option>
+                <option value="HKT">Phuket (HKT)</option>
+                <option value="CNX">Chiang Mai (CNX)</option>
+                <option value="UTP">Pattaya — U-Tapao (UTP)</option>
+                <option value="KBV">Krabi (KBV)</option>
+              </select>
+            </div>
+            <div class="widget-row">
+              <div class="widget-field">
+                <label>Depart</label>
+                <input type="date" id="flight-depart">
+              </div>
+              <div class="widget-field">
+                <label>Return</label>
+                <input type="date" id="flight-return">
+              </div>
+            </div>
+            <a class="service-btn service-btn-sky" id="flight-link" href="https://www.skyscanner.com/flights-to/th/cheap-flights-to-thailand.html" target="_blank" rel="noopener">
+              🔍 Search Flights on Skyscanner
+            </a>
+          </div>
+          <div class="service-partner">Powered by Skyscanner · Travelpayouts affiliate</div>
+        </div>
+
+        <!-- 🛡️ Insurance -->
+        <div class="service-card">
+          <div class="service-top">
+            <div class="service-icon">🛡️</div>
+            <div>
+              <h3>Travel Insurance</h3>
+              <span class="service-tagline">Protect the fight trip</span>
+            </div>
+          </div>
+          <p>World Nomads Explorer plan specifically covers Muay Thai training — medical costs, injuries, trip cancellation, and stolen gear.</p>
+          <div class="service-widget">
+            <div class="widget-field">
+              <label>Your home country</label>
+              <select id="ins-country">
+                <option value="US">🇺🇸 United States</option>
+                <option value="GB">🇬🇧 United Kingdom</option>
+                <option value="AU">🇦🇺 Australia</option>
+                <option value="CA">🇨🇦 Canada</option>
+                <option value="DE">🇩🇪 Germany</option>
+                <option value="FR">🇫🇷 France</option>
+                <option value="NL">🇳🇱 Netherlands</option>
+                <option value="JP">🇯🇵 Japan</option>
+                <option value="KR">🇰🇷 South Korea</option>
+                <option value="OTHER">Other country</option>
+              </select>
+            </div>
+            <div class="widget-row">
+              <div class="widget-field">
+                <label>Trip start</label>
+                <input type="date" id="ins-start">
+              </div>
+              <div class="widget-field">
+                <label>Trip end</label>
+                <input type="date" id="ins-end">
+              </div>
+            </div>
+            <div class="insurance-highlight">
+              <span class="check">✓</span> Covers Muay Thai training &amp; fight injuries
+            </div>
+            <div class="insurance-highlight">
+              <span class="check">✓</span> Medical evacuation up to $1,000,000
+            </div>
+            <a class="service-btn service-btn-green" id="ins-link" href="https://www.worldnomads.com/travel-insurance/" target="_blank" rel="noopener">
+              🛡️ Get a Quote from World Nomads
+            </a>
+          </div>
+          <div class="service-partner">Powered by World Nomads · $0.83 per lead</div>
+        </div>
+
+      </div>
+
+      <div class="services-note">
+        <p><strong>📌 หมายเหตุ (Demo):</strong> ปุ่มด้านบนเชื่อมต่อกับเว็บจริงของ Booking.com, Skyscanner, และ World Nomads แล้ว หากต้องการรับ commission จริง ต้องสมัคร affiliate แล้วแทนที่ลิงก์ด้วย affiliate link ของคุณ</p>
+      </div>
+    </section>
+
+    <!-- Planner -->
     <section class="planner" id="planner">
       <div class="planner-copy">
         <p class="eyebrow">Trip planner</p>
         <h2>Make the first week easy</h2>
-        <p>
-          Practical travel questions answered before you book. These are the details foreign trainees compare first — level, cost, arrival support, and what daily life looks like.
-        </p>
+        <p>Practical travel questions answered before you book. These are the details foreign trainees compare first — level, cost, arrival support, and what daily life looks like.</p>
       </div>
-      <div class="planner-steps" aria-label="Planning checklist">
+      <div class="planner-steps">
         <article>
           <span>01</span>
           <div>
@@ -1024,6 +1114,168 @@
             <p>Airport transfer, beginner gear, class schedule, and an English-speaking contact are the highest-trust signals. Ask before you book — good camps respond fast.</p>
           </div>
         </article>
+        <article class="step-services">
+          <span>04</span>
+          <div>
+            <h3>Book hotel, flights &amp; insurance</h3>
+            <p>Lock in your accommodation near the camp, find the best flight deal, and protect your trip with Muay Thai-specific travel insurance before you fly.</p>
+            <a href="#services">→ Complete your trip now</a>
+          </div>
+        </article>
+        <article class="step-special">
+          <span>05</span>
+          <div>
+            <h3>Special group request</h3>
+            <p>For large groups, private camp buyouts, company retreats, fight teams, or anyone who needs a custom quote before booking.</p>
+            <a href="#special-request">Request a group quote</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="special-request" id="special-request">
+      <div class="special-request-inner">
+        <div class="special-copy">
+          <p class="eyebrow">Custom group booking</p>
+          <h2>Private camp, team trip, or special group rate?</h2>
+          <p>Use this request when the normal checkout does not fit your group. Tell us the group size, training goal, dates, accommodation needs, transport, and whether you want private classes or a full camp buyout.</p>
+          <div class="special-highlights">
+            <div><strong>Best for 10+ people</strong> Fight teams, gyms, schools, companies, friend groups, and wellness retreats.</div>
+            <div><strong>Private camp options</strong> Ask for private trainers, private training blocks, full camp buyout, meals, transport, or media support.</div>
+            <div><strong>Custom quote</strong> Camps can price training, rooms, meals, vans, and special requirements together.</div>
+          </div>
+        </div>
+
+        <form class="special-form" id="specialRequestForm">
+          <div class="special-form-grid">
+            <div class="special-field">
+              <label for="srGroupType">Group type</label>
+              <select id="srGroupType" name="groupType">
+                <option>Friends / travel group</option>
+                <option>Martial arts team</option>
+                <option>Company retreat</option>
+                <option>School / university</option>
+                <option>Fight team</option>
+                <option>Fitness / wellness group</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srTotalPeople">Total people</label>
+              <input id="srTotalPeople" name="totalPeople" type="number" min="1" placeholder="e.g. 18">
+            </div>
+            <div class="special-field">
+              <label for="srTrainees">Training participants</label>
+              <input id="srTrainees" name="trainees" type="number" min="1" placeholder="e.g. 14">
+            </div>
+            <div class="special-field">
+              <label for="srObservers">Non-training guests</label>
+              <input id="srObservers" name="observers" type="number" min="0" placeholder="family, coaches, media">
+            </div>
+            <div class="special-field">
+              <label for="srCamp">Preferred camp</label>
+              <input id="srCamp" name="camp" type="text" placeholder="Camp name, or help me choose">
+            </div>
+            <div class="special-field">
+              <label for="srRegion">Preferred location</label>
+              <select id="srRegion" name="region">
+                <option>Any location in Thailand</option>
+                <option>Bangkok</option>
+                <option>Phuket</option>
+                <option>Chiang Mai</option>
+                <option>Pattaya</option>
+                <option>Krabi</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srStart">Preferred start date</label>
+              <input id="srStart" name="startDate" type="date">
+            </div>
+            <div class="special-field">
+              <label for="srFlex">Date flexibility</label>
+              <select id="srFlex" name="dateFlexibility">
+                <option>Dates are fixed</option>
+                <option>Dates are flexible</option>
+                <option>Need camp recommendation first</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srGoal">Training goal</label>
+              <select id="srGoal" name="trainingGoal">
+                <option>Beginner Muay Thai experience</option>
+                <option>Fitness / weight loss</option>
+                <option>Serious fight training</option>
+                <option>Team building</option>
+                <option>Private seminar</option>
+                <option>Fighter preparation</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srPrivacy">Private camp request</label>
+              <select id="srPrivacy" name="privacy">
+                <option>Shared camp is fine</option>
+                <option>Private classes only</option>
+                <option>Private training area</option>
+                <option>Full private camp buyout if available</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srAccommodation">Accommodation</label>
+              <select id="srAccommodation" name="accommodation">
+                <option>No accommodation needed</option>
+                <option>Shared rooms</option>
+                <option>Private rooms near camp</option>
+                <option>Hotel near camp</option>
+                <option>Resort / premium stay</option>
+                <option>Please suggest</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srMeals">Meals</label>
+              <select id="srMeals" name="meals">
+                <option>No meals</option>
+                <option>Breakfast only</option>
+                <option>2 meals per day</option>
+                <option>3 meals per day</option>
+                <option>Special diet required</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srTransport">Transport</label>
+              <select id="srTransport" name="transport">
+                <option>Airport pickup only</option>
+                <option>Airport round trip</option>
+                <option>Daily hotel-camp transfer</option>
+                <option>Private vans / bus for group</option>
+                <option>Please suggest</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srBudget">Budget range</label>
+              <select id="srBudget" name="budget">
+                <option>Budget friendly</option>
+                <option>Standard</option>
+                <option>Premium</option>
+                <option>Best available group offer</option>
+                <option>We have a fixed budget</option>
+              </select>
+            </div>
+            <div class="special-field">
+              <label for="srName">Contact name</label>
+              <input id="srName" name="name" type="text" placeholder="Your name">
+            </div>
+            <div class="special-field">
+              <label for="srContact">Email / WhatsApp / Line</label>
+              <input id="srContact" name="contact" type="text" placeholder="Best contact method">
+            </div>
+            <div class="special-field full">
+              <label for="srNotes">Special requirements</label>
+              <textarea id="srNotes" name="notes" placeholder="Private trainers, champion seminar, certificate, photo/video, translator, halal/vegan meals, group bus, fight night, recovery day, or anything the camp should know."></textarea>
+              <p class="special-help">The more detail you provide, the easier it is for the camp to send a realistic custom quote.</p>
+            </div>
+          </div>
+          <button class="special-submit" type="submit">Request Group Quote</button>
+          <p class="special-note">No payment is collected for special requests. Submit this request so the team can prepare a custom quote.</p>
+        </form>
       </div>
     </section>
 
@@ -1031,24 +1283,22 @@
 
   <footer class="footer">
     <span>Sawasdee Fight Club</span>
-    <span>Data compiled June 2026 · 126 camps · For international Muay Thai travellers in Thailand</span>
+    <span>Muay Thai camp finder · Training, accommodation, transport, and travel planning</span>
   </footer>
 
   <script src="./assets/supabase-loader.js"></script>
   <script src="./assets/i18n.js"></script>
+  <script src="./popup.js"></script>
   <script>
-    // ── ข้อมูลค่ายโหลดจาก Supabase ──
-    // กรุณาใส่ค่าจาก Supabase project ของคุณใน assets/supabase-loader.js
+    // ── Camp data ──
     let camps = [];
+    let activeRegion = 'All';
+    const mapRegions = ['North','Northeast','Central','East','South'];
 
     document.addEventListener('campsLoaded', () => {
       camps = window.MUAY_THAI_CAMPS || [];
       filterAndRender();
     });
-
-
-    let activeRegion = 'All';
-    const mapRegions = ['North','Northeast','Central','East','South'];
 
     function rankBadge(rank) {
       if (!rank) return '';
@@ -1065,7 +1315,6 @@
       const level = document.getElementById('levelFilter').value;
       const stay  = document.getElementById('stayFilter').value;
       const focus = document.getElementById('focusFilter').value;
-
       return camps.filter(c => {
         if (region !== 'All' && c.region !== region) return false;
         if (level !== 'All' && !c.levels.includes(level)) return false;
@@ -1078,7 +1327,6 @@
         return true;
       });
     }
-
     function renderCard(c) {
       const badge = c.rank ? rankBadge(c.rank) : c.hidden ? `<span class="gem-badge">Hidden Gem</span>` : '';
       const levelTags = c.levels.map(l => `<span class="${levelClass(l)}">${l}</span>`).join('');
@@ -1091,16 +1339,14 @@
             <div>
               <div class="card-location">${c.city} · ${c.region}</div>
               <div class="card-name">${c.name}</div>
-            </div>
-            ${badge}
+            </div>${badge}
           </div>
           <div class="card-tags">${levelTags}</div>
           <p class="card-desc">${c.description}</p>
           <div class="card-highlights">${hl}</div>
           <div class="card-tags">${focusTags}</div>
           <div class="card-footer">
-            <div class="card-price">${c.priceLabel}</div>
-            ${en}
+            <div class="card-price">${c.priceLabel}</div>${en}
           </div>
           <div class="card-actions">
             <a class="card-action" href="./camp-detail.html?id=${c.id}">View details</a>
@@ -1108,86 +1354,149 @@
           </div>
         </article>`;
     }
-
     function setRegion(region) {
       activeRegion = region;
       document.querySelectorAll('.region-tile').forEach(b => b.classList.toggle('active', b.dataset.region === region));
-      document.querySelectorAll('.map-region-group').forEach(g => {
-        const target = g.querySelector('.map-region') || g;
-        target.classList.toggle('active', g.dataset.region === region);
-      });
+      document.querySelectorAll('.map-hotspot').forEach(g => g.classList.toggle('active', g.dataset.region === region));
       filterAndRender();
     }
-
     function updateMap(currentResult) {
       const activeLabel = document.getElementById('mapActiveRegion');
       const regionCount = document.getElementById('mapRegionCount');
-      const listTitle = document.getElementById('mapListTitle');
-      const campList = document.getElementById('mapCampList');
-
+      const listTitle   = document.getElementById('mapListTitle');
+      const campList    = document.getElementById('mapCampList');
       mapRegions.forEach(region => {
         const count = visibleCamps(region).length;
         const countNode = document.querySelector(`[data-count-region="${region}"]`);
         if (countNode) countNode.textContent = `${count} ${count === 1 ? 'camp' : 'camps'}`;
-        const group = document.querySelector(`.map-region-group[data-region="${region}"]`);
-        const target = group ? (group.querySelector('.map-region') || group) : null;
-        if (target) target.classList.toggle('empty', count === 0);
       });
-
       const selected = activeRegion === 'All' ? currentResult : visibleCamps(activeRegion);
       activeLabel.textContent = activeRegion;
       regionCount.textContent = selected.length;
       listTitle.textContent = activeRegion === 'All' ? 'Featured camps across Thailand' : `Featured camps in ${activeRegion}`;
-      campList.innerHTML = selected.slice(0, 6).map(c => `
-        <li><strong>${c.name}</strong><span>${c.city}</span></li>
-      `).join('') || '<li><strong>No camps found</strong><span>Try another filter</span></li>';
+      campList.innerHTML = selected.slice(0, 6).map(c =>
+        `<li><strong>${c.name}</strong><span>${c.city}</span></li>`
+      ).join('') || '<li><strong>No camps found</strong><span>Try another filter</span></li>';
     }
-
     function filterAndRender() {
       const result = visibleCamps();
-
       document.getElementById('resultCount').textContent = result.length;
       const grid = document.getElementById('campGrid');
       grid.innerHTML = result.length
         ? result.map(renderCard).join('')
-        : `<div class="no-results"><h3>No camps match these filters</h3><p>Try adjusting your region, level, or stay style filters.</p></div>`;
+        : `<div class="no-results"><h3>No camps match these filters</h3><p>Try adjusting your region, level, or stay style.</p></div>`;
       updateMap(result);
     }
-
-    document.querySelectorAll('.region-tile').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setRegion(btn.dataset.region);
+    document.querySelectorAll('.region-tile').forEach(btn =>
+      btn.addEventListener('click', () => setRegion(btn.dataset.region))
+    );
+    document.querySelectorAll('.map-hotspot').forEach(g => {
+      g.addEventListener('click', () => {
+        if (visibleCamps(g.dataset.region).length > 0) setRegion(g.dataset.region);
       });
     });
-
-    document.querySelectorAll('.map-region-group').forEach(group => {
-      const choose = () => {
-        const region = group.dataset.region;
-        if (visibleCamps(region).length > 0) setRegion(region);
-      };
-      group.addEventListener('click', choose);
-      group.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          choose();
-        }
-      });
-    });
-
-    ['searchInput','levelFilter','stayFilter','focusFilter'].forEach(id => {
-      document.getElementById(id).addEventListener(id === 'searchInput' ? 'input' : 'change', filterAndRender);
-    });
-
+    ['searchInput','levelFilter','stayFilter','focusFilter'].forEach(id =>
+      document.getElementById(id).addEventListener(id === 'searchInput' ? 'input' : 'change', filterAndRender)
+    );
     document.getElementById('resetButton').addEventListener('click', () => {
       document.getElementById('searchInput').value = '';
       ['levelFilter','stayFilter','focusFilter'].forEach(id => document.getElementById(id).value = 'All');
       setRegion('All');
     });
 
-    window.SFC_initLanguageSwitcher();
+    // ── Set default dates ──
+    const today = new Date();
+    const fmt = d => d.toISOString().split('T')[0];
+    const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+
+    document.getElementById('hotel-checkin').value  = fmt(plus(today, 14));
+    document.getElementById('hotel-checkout').value = fmt(plus(today, 21));
+    document.getElementById('flight-depart').value  = fmt(plus(today, 14));
+    document.getElementById('flight-return').value  = fmt(plus(today, 35));
+    document.getElementById('ins-start').value      = fmt(plus(today, 14));
+    document.getElementById('ins-end').value        = fmt(plus(today, 35));
+
+    // ── Dynamic Booking.com link ──
+    document.getElementById('hotel-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const dest     = document.getElementById('hotel-dest').value || 'Thailand';
+      const checkin  = document.getElementById('hotel-checkin').value;
+      const checkout = document.getElementById('hotel-checkout').value;
+      const guests   = document.getElementById('hotel-guests').value;
+      const url = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(dest)}&checkin=${checkin}&checkout=${checkout}&group_adults=${guests}`;
+      window.open(url, '_blank');
+    });
+
+    // ── Dynamic Skyscanner link ──
+    document.getElementById('flight-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const to = document.getElementById('flight-to').value;
+      const url = `https://www.skyscanner.com/flights-to/${to.toLowerCase()}/`;
+      window.open(url, '_blank');
+    });
+
+    // ── Dynamic World Nomads link ──
+    document.getElementById('ins-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const country = document.getElementById('ins-country').value;
+      const url = `https://www.worldnomads.com/travel-insurance/?country=${country}&destination=TH`;
+      window.open(url, '_blank');
+    });
+
+    const specialRequestForm = document.getElementById('specialRequestForm');
+    if (specialRequestForm) {
+      specialRequestForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(specialRequestForm).entries());
+        const totalPeople = data.totalPeople || 'your group';
+        const ref = 'SFC-GROUP-' + String(Math.floor(1000 + Math.random() * 9000));
+        const payload = {
+          type: 'special_group_request',
+          reference: ref,
+          status: 'new',
+          source: 'index.html#special-request',
+          created_at_client: new Date().toISOString(),
+          group: {
+            group_type: data.groupType || '',
+            total_people: Number(data.totalPeople) || 0,
+            trainees: Number(data.trainees) || 0,
+            observers: Number(data.observers) || 0
+          },
+          preferences: {
+            preferred_camp: data.camp || '',
+            region: data.region || '',
+            start_date: data.startDate || '',
+            date_flexibility: data.dateFlexibility || '',
+            training_goal: data.trainingGoal || '',
+            privacy: data.privacy || '',
+            accommodation: data.accommodation || '',
+            meals: data.meals || '',
+            transport: data.transport || '',
+            budget: data.budget || ''
+          },
+          customer: {
+            name: data.name || '',
+            contact: data.contact || '',
+            notes: data.notes || ''
+          }
+        };
+        window.SFC_LAST_SPECIAL_REQUEST_PAYLOAD = payload;
+        console.log('SFC special request payload', payload);
+        const note = specialRequestForm.querySelector('.special-note');
+        note.textContent = `Group request prepared for ${totalPeople} people. Reference ${ref}. Backend payload is available as window.SFC_LAST_SPECIAL_REQUEST_PAYLOAD.`;
+        note.style.background = '#f0fdf4';
+        note.style.borderColor = '#bbf7d0';
+        note.style.color = '#166534';
+      });
+    }
+
+    // ── i18n (if available) ──
+    if (typeof window.SFC_initLanguageSwitcher === 'function') {
+      window.SFC_initLanguageSwitcher();
+    }
     filterAndRender();
   </script>
-  <script src="./popup.js"></script>
+
 </body>
 </html>
 

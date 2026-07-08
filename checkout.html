@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
@@ -34,6 +34,45 @@
     input, select, textarea { width:100%; min-height:44px; border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:.65rem .75rem; font:inherit; color:var(--dark); background:#fff; }
     textarea { min-height:90px; resize:vertical; }
     .full { grid-column:1 / -1; }
+    .field-note { color:var(--muted); font-size:.78rem; line-height:1.5; text-transform:none; letter-spacing:0; font-weight:600; }
+    .accommodation-preview { grid-column:1 / -1; display:grid; grid-template-columns:220px 1fr; gap:1rem; border:1px solid var(--line); border-radius:var(--radius); padding:.9rem; background:linear-gradient(180deg,#fff,#f8fafc); }
+    .accommodation-photo { min-height:150px; border:0; cursor:pointer; border-radius:10px; background:var(--photo), linear-gradient(135deg,#1e293b,#dc2626); background-size:cover; background-position:center; overflow:hidden; position:relative; }
+    .accommodation-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 35%,rgba(15,23,42,.72)); }
+    .accommodation-badge { position:absolute; left:.75rem; bottom:.7rem; z-index:1; color:#fff; font-size:.74rem; font-weight:900; background:rgba(220,38,38,.9); border-radius:999px; padding:.35rem .55rem; }
+    .accommodation-info { display:grid; gap:.65rem; align-content:start; }
+    .accommodation-head { display:flex; justify-content:space-between; gap:1rem; align-items:start; }
+    .accommodation-head h3 { font-size:1.08rem; line-height:1.2; }
+    .accommodation-price { color:var(--red); font-weight:900; white-space:nowrap; }
+    .accommodation-desc { color:var(--mid); font-size:.9rem; line-height:1.55; }
+    .amenities { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .amenities span { border:1px solid #fecaca; background:#fff1f2; color:#991b1b; border-radius:999px; padding:.35rem .55rem; font-size:.74rem; font-weight:800; }
+    .detail-button { justify-self:start; min-height:38px; border:1px solid #fecaca; border-radius:var(--radius-sm); padding:0 .8rem; background:#fff; color:#991b1b; font:inherit; font-size:.82rem; font-weight:900; cursor:pointer; }
+    .detail-button:hover { background:#fff1f2; }
+    .room-modal { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center; padding:1rem; background:rgba(15,23,42,.68); }
+    .room-modal.open { display:flex; }
+    .room-dialog { width:min(920px, 100%); max-height:min(88vh, 760px); overflow:auto; background:#fff; border-radius:var(--radius); box-shadow:0 28px 90px rgba(15,23,42,.35); }
+    .room-dialog-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:1rem 1rem .75rem; border-bottom:1px solid var(--line); }
+    .room-dialog-head h2 { font-size:1.35rem; line-height:1.2; }
+    .room-dialog-head p { margin-top:.25rem; color:var(--muted); font-size:.88rem; font-weight:700; }
+    .room-close { width:38px; height:38px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--dark); font-size:1.25rem; font-weight:900; cursor:pointer; }
+    .room-dialog-body { display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(280px, .8fr); gap:1rem; padding:1rem; }
+    .room-gallery { display:grid; gap:.75rem; }
+    .room-main-photo { min-height:360px; border-radius:var(--radius-sm); background:var(--room-photo), linear-gradient(135deg,#1e293b,#dc2626); background-size:cover; background-position:center; }
+    .room-thumbs { display:grid; grid-template-columns:repeat(3, 1fr); gap:.55rem; }
+    .room-thumb { min-height:86px; border:2px solid transparent; border-radius:var(--radius-sm); background:var(--thumb-photo), linear-gradient(135deg,#1e293b,#dc2626); background-size:cover; background-position:center; cursor:pointer; }
+    .room-thumb.active { border-color:var(--red); }
+    .room-copy { display:grid; align-content:start; gap:.85rem; }
+    .room-copy p { color:var(--mid); line-height:1.6; font-size:.94rem; }
+    .room-facts { display:grid; gap:.55rem; padding:.85rem; border:1px solid var(--line); border-radius:var(--radius-sm); background:#f8fafc; }
+    .room-fact { display:flex; justify-content:space-between; gap:1rem; color:var(--mid); font-size:.88rem; }
+    .room-fact strong { color:var(--dark); text-align:right; }
+    .room-amenities { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .room-amenities span { border:1px solid #fed7aa; background:#fff7ed; color:#92400e; border-radius:999px; padding:.38rem .6rem; font-size:.76rem; font-weight:900; }
+    .transfer-hint { grid-column:1 / -1; display:flex; justify-content:space-between; gap:1rem; align-items:center; border:1px solid #fed7aa; background:#fff7ed; color:#92400e; border-radius:var(--radius-sm); padding:.85rem; font-size:.86rem; line-height:1.5; }
+    .transfer-hint strong { color:#7c2d12; }
+    .transfer-hint.blocked { border-color:#fecaca; background:#fef2f2; color:#991b1b; }
+    .transfer-hint.blocked strong { color:#7f1d1d; }
+    .special-request-link { display:inline-flex; margin-top:.35rem; font-weight:900; color:var(--red); text-decoration:underline; text-underline-offset:3px; }
     .options { display:grid; gap:.75rem; margin-top:.75rem; }
     .option { display:flex; justify-content:space-between; gap:1rem; align-items:center; border:1px solid var(--line); border-radius:var(--radius-sm); padding:.85rem; }
     .option span { color:var(--muted); font-size:.86rem; }
@@ -42,9 +81,10 @@
     .total { display:flex; justify-content:space-between; align-items:end; padding-top:.45rem; }
     .total strong { color:var(--red); font-size:2rem; }
     .button { width:100%; min-height:48px; border:0; border-radius:var(--radius-sm); background:var(--red); color:#fff; font-weight:900; cursor:pointer; }
+    .button:disabled { background:#cbd5e1; color:#64748b; cursor:not-allowed; }
     .note { color:var(--muted); font-size:.82rem; line-height:1.6; background:#fff7ed; border:1px solid #fed7aa; border-radius:var(--radius-sm); padding:.85rem; }
     .success { display:none; margin-top:1rem; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534; border-radius:var(--radius-sm); padding:1rem; font-weight:800; }
-    @media (max-width: 900px) { .grid, .form-grid { grid-template-columns:1fr; } .full { grid-column:auto; } .summary { position:static; } }
+    @media (max-width: 900px) { .grid, .form-grid, .accommodation-preview, .room-dialog-body { grid-template-columns:1fr; } .full, .accommodation-preview, .transfer-hint { grid-column:auto; } .summary { position:static; } .accommodation-photo { min-height:190px; } .transfer-hint { align-items:flex-start; flex-direction:column; } .room-main-photo { min-height:260px; } }
   </style>
 </head>
 <body>
@@ -55,7 +95,7 @@
 
   <main class="wrap">
     <div class="heading">
-      <p class="eyebrow" data-i18n="checkoutEyebrow">Booking checkout mockup</p>
+      <p class="eyebrow" data-i18n="checkoutEyebrow">Booking checkout</p>
       <h1 id="title" data-i18n="checkoutTitle">Book your Muay Thai camp</h1>
     </div>
     <div class="grid">
@@ -70,9 +110,24 @@
           <label><span data-i18n="checkoutTrainees">Number of trainees</span>
             <input type="number" id="traineeCount" min="1" max="20" value="1">
           </label>
-          <label><span data-i18n="checkoutAccommodation">Accommodation</span>
+          <label><span>Accommodation near camp</span>
             <select id="roomSelect"></select>
+            <small class="field-note">Choose nearby camp accommodation, shared room, or no accommodation. Private rooms fit up to 3 trainees; 4+ trainees add another room.</small>
           </label>
+          <div class="accommodation-preview" id="accommodationPreview">
+            <button class="accommodation-photo" id="accommodationPhoto" type="button" aria-label="View room photos">
+              <span class="accommodation-badge" id="accommodationDistance"></span>
+            </button>
+            <div class="accommodation-info">
+              <div class="accommodation-head">
+                <h3 id="accommodationName">Accommodation</h3>
+                <strong class="accommodation-price" id="accommodationPrice"></strong>
+              </div>
+              <p class="accommodation-desc" id="accommodationDesc"></p>
+              <div class="amenities" id="accommodationAmenities"></div>
+              <button class="detail-button" id="roomDetailButton" type="button">View room details</button>
+            </div>
+          </div>
           <label><span data-i18n="checkoutTransfer">Airport transfer</span>
             <select id="transferSelect">
               <option value="0">No transfer</option>
@@ -80,20 +135,21 @@
               <option value="2">Round-trip airport transfer</option>
             </select>
           </label>
+          <div class="transfer-hint" id="transferHint"></div>
           <label><span data-i18n="checkoutName">Full name</span>
-            <input type="text" placeholder="Passport name">
+            <input type="text" id="customerName" name="customer_name" placeholder="Passport name" required>
           </label>
           <label><span data-i18n="checkoutEmail">Email</span>
-            <input type="email" placeholder="name@example.com">
+            <input type="email" id="customerEmail" name="customer_email" placeholder="name@example.com" required>
           </label>
           <label><span data-i18n="checkoutFlight">Flight number</span>
-            <input type="text" placeholder="Optional">
+            <input type="text" id="flightNumber" name="flight_number" placeholder="Optional">
           </label>
-          <label><span data-i18n="checkoutCard">Card number</span>
-            <input type="text" placeholder="4242 4242 4242 4242">
+          <label><span data-i18n="checkoutCard">Payment method</span>
+            <input type="text" id="paymentMethod" name="payment_method" placeholder="Card payment link after confirmation">
           </label>
           <label class="full"><span data-i18n="checkoutNotes">Notes for the camp</span>
-            <textarea placeholder="Training level, injuries, arrival time, room preference..."></textarea>
+            <textarea id="bookingNotes" name="notes" placeholder="Training level, injuries, arrival time, room preference..."></textarea>
           </label>
         </div>
       </section>
@@ -103,18 +159,47 @@
         <div class="summary-row"><span>Location</span><strong id="locationText"></strong></div>
         <div class="summary-row"><span data-i18n="checkoutTrainees">Trainees</span><strong id="traineeText">1</strong></div>
         <div class="summary-row"><span>Package</span><strong id="packageText"></strong></div>
-        <div class="summary-row"><span>Accommodation</span><strong id="roomText"></strong></div>
+        <div class="summary-row"><span>Nearby accommodation</span><strong id="roomText"></strong></div>
         <div class="summary-row"><span>Transfer</span><strong id="transferText"></strong></div>
         <div class="total"><span data-i18n="checkoutTotal">Total due</span><strong id="totalText">฿0</strong></div>
         <button class="button" id="payButton" type="button" data-i18n="checkoutPay">Pay by card</button>
-        <div class="note" data-i18n="checkoutPrototype">Prototype only: this button simulates card payment. Real payment should connect to Stripe, Omise/Opn Payments, or another payment gateway.</div>
+        <div class="note" data-i18n="checkoutPrototype">Booking request preview: this button prepares backend data. Real payment should use Stripe, Omise/Opn Payments, or another payment gateway token, not raw card data.</div>
         <div class="success" id="successBox" data-i18n="checkoutSuccess">Booking request created. A real system would now send confirmation email and payment receipt.</div>
       </aside>
     </div>
   </main>
 
+  <div class="room-modal" id="roomModal" aria-hidden="true">
+    <div class="room-dialog" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+      <div class="room-dialog-head">
+        <div>
+          <h2 id="roomModalTitle">Room details</h2>
+          <p id="roomModalSub"></p>
+        </div>
+        <button class="room-close" id="roomModalClose" type="button" aria-label="Close room details">×</button>
+      </div>
+      <div class="room-dialog-body">
+        <div class="room-gallery">
+          <div class="room-main-photo" id="roomMainPhoto"></div>
+          <div class="room-thumbs" id="roomThumbs"></div>
+        </div>
+        <div class="room-copy">
+          <p id="roomModalDesc"></p>
+          <p id="roomModalDetails"></p>
+          <div class="room-facts">
+            <div class="room-fact"><span>Price</span><strong id="roomModalPrice"></strong></div>
+            <div class="room-fact"><span>Distance</span><strong id="roomModalDistance"></strong></div>
+            <div class="room-fact"><span>Best for</span><strong id="roomModalBestFor"></strong></div>
+          </div>
+          <div class="room-amenities" id="roomModalAmenities"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="./assets/i18n.js"></script>
   <script src="./assets/camps-data.js"></script>
+  <script src="./assets/accommodations-data.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const campId = Number(params.get('id')) || 1;
@@ -122,39 +207,267 @@
     const base = Number(String(camp.priceLabel).replace(/[^\d]/g, '')) || 5000;
     const transferBase = { Central: 1200, North: 900, Northeast: 1100, East: 1600, South: 1200 }[camp.region] || 1200;
     const packages = [
-      { label: '1 Week Training', price: base },
-      { label: '2 Week Training', price: Math.round(base * 1.85) },
-      { label: '1 Month Training', price: Math.round(base * 3.45) }
+      { label: '1 Week Training', weeks: 1, price: base },
+      { label: '2 Week Training', weeks: 2, price: Math.round(base * 1.85) },
+      { label: '3 Week Training', weeks: 3, price: Math.round(base * 2.65) },
+      { label: '1 Month Training', weeks: 4, price: Math.round(base * 3.45) }
     ];
-    const rooms = camp.stay.includes('On-site rooms')
-      ? [{ label:'No accommodation', price:0 }, { label:'On-site room', price:8400 }, { label:'Shared room', price:4550 }, { label:'Nearby hotel', price:12600 }]
-      : [{ label:'No accommodation', price:0 }, { label:'Nearby hotel', price:10500 }, { label:'Budget guesthouse', price:5250 }, { label:'Premium hotel', price:18200 }];
+    const rooms = window.SFC_getAccommodationOptions(camp, base);
 
     document.title = `Book ${camp.name} | Sawasdee Fight Club`;
     title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
     campName.textContent = camp.name;
     locationText.textContent = `${camp.city}, ${camp.province}`;
-    packageSelect.innerHTML = packages.map((pkg, index) => `<option value="${index}">${pkg.label} · ฿${pkg.price.toLocaleString()} / trainee</option>`).join('');
-    roomSelect.innerHTML = rooms.map((room, index) => `<option value="${index}">${room.label}${room.price ? ` · ฿${room.price.toLocaleString()} / trainee` : ''}</option>`).join('');
+
+    function formatPackageOption(pkg) {
+      return `${pkg.label} · ฿${pkg.price.toLocaleString()} / trainee`;
+    }
+
+    packageSelect.innerHTML = packages.map((pkg, index) => `<option value="${index}">${formatPackageOption(pkg)}</option>`).join('');
+
+    function formatAccommodationOption(room) {
+      if (room.billing === 'none') return room.label;
+      const unit = room.billing === 'bed' ? 'bed' : 'room';
+      return `${room.label} · ฿${room.price.toLocaleString()} / ${unit} / week`;
+    }
+
+    roomSelect.innerHTML = rooms.map((room, index) => `<option value="${index}">${formatAccommodationOption(room)}</option>`).join('');
+
+    function getTransferVehicle(trainees) {
+      if (trainees > 16) {
+        return {
+          type: 'Special Request required',
+          oneWay: 0,
+          blocked: true,
+          note: 'Groups over 16 trainees cannot book airport transfer here. Please use the Special Request menu on the homepage so our team can arrange transport manually.'
+        };
+      }
+      if (trainees >= 9) {
+        return {
+          type: '2 Private Vans',
+          oneWay: Math.round(transferBase * 1.85 * 2),
+          note: '9-16 trainees require 2 vans for passengers and luggage.'
+        };
+      }
+      if (trainees >= 5) {
+        return {
+          type: 'Private Van',
+          oneWay: Math.round(transferBase * 1.85),
+          note: '5-8 trainees require 1 private van with extra luggage space.'
+        };
+      }
+      return {
+        type: 'Private Car',
+        oneWay: transferBase,
+        note: '1-4 trainees can use a standard private car.'
+      };
+    }
+
+    function getAccommodationRoomCount(trainees) {
+      return Math.max(1, Math.ceil(trainees / 3));
+    }
+
+    function getAccommodationUnit(room) {
+      if (room.billing === 'none') return 'none';
+      return room.billing === 'bed' ? 'bed' : 'room';
+    }
+
+    function getAccommodationBestFor(room) {
+      if (room.billing === 'none') return 'Guests with own hotel';
+      if (room.billing === 'bed') return 'Solo budget trainees';
+      if (room.price >= Math.round(base * 1.4)) return 'Couples and recovery days';
+      if (room.price >= base) return 'Longer stays and comfort';
+      return 'Private practical stays';
+    }
+
+    function getAccommodationCharge(room, trainees, weeks) {
+      if (room.billing === 'none') {
+        return { total: 0, label: 'None' };
+      }
+      if (room.billing === 'bed') {
+        const total = room.price * trainees * weeks;
+        return { total, label: `${room.label} · ${trainees} bed${trainees > 1 ? 's' : ''} · ${weeks} week${weeks > 1 ? 's' : ''} · ฿${total.toLocaleString()}` };
+      }
+      const roomCount = getAccommodationRoomCount(trainees);
+      const total = room.price * roomCount * weeks;
+      return { total, label: `${room.label} · ${roomCount} room${roomCount > 1 ? 's' : ''} · ${weeks} week${weeks > 1 ? 's' : ''} · ฿${total.toLocaleString()}` };
+    }
+
+    function getCheckoutState() {
+      const pkgIndex = Number(packageSelect.value) || 0;
+      const roomIndex = Number(roomSelect.value) || 0;
+      const pkg = packages[pkgIndex] || packages[0];
+      const room = rooms[roomIndex] || rooms[0];
+      const trainees = Math.max(1, Number(traineeCount.value) || 1);
+      const weeks = pkg.weeks || 1;
+      const transferCount = Number(transferSelect.value);
+      const vehicle = getTransferVehicle(trainees);
+      const accommodation = getAccommodationCharge(room, trainees, weeks);
+      const packageTotal = pkg.price * trainees;
+      const roomTotal = accommodation.total;
+      const transferPrice = vehicle.blocked ? 0 : vehicle.oneWay * transferCount;
+      const total = packageTotal + roomTotal + transferPrice;
+
+      return {
+        pkgIndex,
+        roomIndex,
+        pkg,
+        room,
+        trainees,
+        weeks,
+        transferCount,
+        vehicle,
+        accommodation,
+        packageTotal,
+        roomTotal,
+        transferPrice,
+        total
+      };
+    }
+
+    function buildBookingPayload() {
+      const state = getCheckoutState();
+      return {
+        type: 'booking_request',
+        status: 'new',
+        source: 'checkout.html',
+        created_at_client: new Date().toISOString(),
+        camp: {
+          id: camp.id,
+          name: camp.name,
+          city: camp.city,
+          province: camp.province,
+          region: camp.region
+        },
+        customer: {
+          name: customerName.value.trim(),
+          email: customerEmail.value.trim(),
+          flight_number: flightNumber.value.trim(),
+          notes: bookingNotes.value.trim()
+        },
+        training_package: {
+          index: state.pkgIndex,
+          label: state.pkg.label,
+          weeks: state.weeks,
+          price_per_trainee_thb: state.pkg.price,
+          trainees: state.trainees,
+          subtotal_thb: state.packageTotal
+        },
+        accommodation: {
+          index: state.roomIndex,
+          label: state.room.label,
+          billing_unit: state.room.billing,
+          unit_price_per_week_thb: state.room.price,
+          weeks: state.weeks,
+          rooms_required: state.room.billing === 'room' ? getAccommodationRoomCount(state.trainees) : 0,
+          beds_required: state.room.billing === 'bed' ? state.trainees : 0,
+          subtotal_thb: state.roomTotal
+        },
+        transfer: {
+          selected: state.transferCount,
+          vehicle_type: state.vehicle.type,
+          one_way_thb: state.vehicle.oneWay,
+          subtotal_thb: state.transferPrice,
+          blocked: Boolean(state.vehicle.blocked)
+        },
+        payment: {
+          method_note: paymentMethod.value.trim(),
+          raw_card_stored: false,
+          recommended_gateway: 'Stripe or Omise/Opn payment token'
+        },
+        totals: {
+          training_thb: state.packageTotal,
+          accommodation_thb: state.roomTotal,
+          transfer_thb: state.transferPrice,
+          total_thb: state.total
+        }
+      };
+    }
+
+    function updateAccommodationPreview() {
+      const room = rooms[Number(roomSelect.value)] || rooms[0];
+      const unit = getAccommodationUnit(room);
+      accommodationName.textContent = room.label;
+      accommodationPrice.textContent = room.billing === 'none'
+        ? 'No room charge'
+        : `฿${room.price.toLocaleString()} / ${unit} / week`;
+      accommodationDistance.textContent = room.distance;
+      accommodationDesc.textContent = room.desc;
+      accommodationAmenities.innerHTML = room.amenities.map(item => `<span>${item}</span>`).join('');
+      accommodationPhoto.style.setProperty('--photo', `linear-gradient(180deg, transparent, rgba(15,23,42,.2)), url("${room.photo}")`);
+    }
+
+    function setRoomModalPhoto(photo, index) {
+      roomMainPhoto.style.setProperty('--room-photo', `url("${photo}")`);
+      [...roomThumbs.querySelectorAll('.room-thumb')].forEach((thumb, thumbIndex) => {
+        thumb.classList.toggle('active', thumbIndex === index);
+      });
+    }
+
+    function openRoomModal() {
+      const room = rooms[Number(roomSelect.value)] || rooms[0];
+      const unit = getAccommodationUnit(room);
+      const gallery = room.gallery && room.gallery.length ? room.gallery : [room.photo];
+      roomModalTitle.textContent = room.label;
+      roomModalSub.textContent = room.billing === 'none' ? 'Training-only option' : `${room.distance} from ${camp.name}`;
+      roomModalDesc.textContent = room.desc;
+      roomModalDetails.textContent = room.details || room.note || '';
+      roomModalPrice.textContent = room.billing === 'none' ? 'No room charge' : `฿${room.price.toLocaleString()} / ${unit} / week`;
+      roomModalDistance.textContent = room.distance;
+      roomModalBestFor.textContent = getAccommodationBestFor(room);
+      roomModalAmenities.innerHTML = room.amenities.map(item => `<span>${item}</span>`).join('');
+      roomThumbs.innerHTML = gallery.map((photo, index) => `<button class="room-thumb${index === 0 ? ' active' : ''}" type="button" style="--thumb-photo:url('${photo}')" aria-label="View room photo ${index + 1}" data-photo-index="${index}"></button>`).join('');
+      setRoomModalPhoto(gallery[0], 0);
+      roomThumbs.querySelectorAll('.room-thumb').forEach((thumb, index) => {
+        thumb.addEventListener('click', () => setRoomModalPhoto(gallery[index], index));
+      });
+      roomModal.classList.add('open');
+      roomModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRoomModal() {
+      roomModal.classList.remove('open');
+      roomModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
 
     function updateTotal() {
-      const pkg = packages[Number(packageSelect.value)];
-      const room = rooms[Number(roomSelect.value)];
-      const trainees = Math.max(1, Number(traineeCount.value) || 1);
-      const transferCount = Number(transferSelect.value);
-      const packageTotal = pkg.price * trainees;
-      const roomTotal = room.price * trainees;
-      const transferPrice = transferBase * transferCount;
-      const total = packageTotal + roomTotal + transferPrice;
-      traineeText.textContent = `${trainees}`;
-      packageText.textContent = `฿${packageTotal.toLocaleString()}`;
-      roomText.textContent = room.price ? `฿${roomTotal.toLocaleString()}` : 'None';
-      transferText.textContent = transferPrice ? `฿${transferPrice.toLocaleString()}` : 'None';
-      totalText.textContent = `฿${total.toLocaleString()}`;
+      const state = getCheckoutState();
+      traineeText.textContent = `${state.trainees}`;
+      packageText.textContent = `฿${state.packageTotal.toLocaleString()}`;
+      roomText.textContent = state.accommodation.label;
+      transferText.textContent = state.vehicle.blocked ? 'Special Request required' : (state.transferPrice ? `${state.vehicle.type} · ฿${state.transferPrice.toLocaleString()}` : 'None');
+      totalText.textContent = `฿${state.total.toLocaleString()}`;
+      transferHint.classList.toggle('blocked', Boolean(state.vehicle.blocked));
+      transferHint.innerHTML = state.vehicle.blocked
+        ? `<div><strong>${state.vehicle.type}</strong><br>${state.vehicle.note}<br><a class="special-request-link" href="./index.html#planner">Open Special Request on homepage</a></div><strong>Not available</strong>`
+        : `<div><strong>${state.vehicle.type}</strong><br>${state.vehicle.note}</div><strong>${state.transferCount ? `฿${state.transferPrice.toLocaleString()}` : 'No transfer'}</strong>`;
+      payButton.disabled = Boolean(state.vehicle.blocked);
+      payButton.textContent = state.vehicle.blocked ? 'Use Special Request' : 'Submit booking request';
+      updateAccommodationPreview();
     }
+
     [packageSelect, roomSelect, transferSelect, traineeCount].forEach(control => control.addEventListener('change', updateTotal));
     traineeCount.addEventListener('input', updateTotal);
-    payButton.addEventListener('click', () => successBox.style.display = 'block');
+    accommodationPhoto.addEventListener('click', openRoomModal);
+    roomDetailButton.addEventListener('click', openRoomModal);
+    roomModalClose.addEventListener('click', closeRoomModal);
+    roomModal.addEventListener('click', event => {
+      if (event.target === roomModal) closeRoomModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && roomModal.classList.contains('open')) closeRoomModal();
+    });
+    payButton.addEventListener('click', () => {
+      const payload = buildBookingPayload();
+      const ref = 'SFC-BOOK-' + String(Math.floor(100000 + Math.random() * 900000));
+      payload.reference = ref;
+      window.SFC_LAST_BOOKING_PAYLOAD = payload;
+      console.log('SFC booking payload', payload);
+      successBox.style.display = 'block';
+      successBox.textContent = `Booking request prepared. Reference ${ref}. Backend payload is available as window.SFC_LAST_BOOKING_PAYLOAD.`;
+    });
     window.addEventListener('sfc:language-change', () => {
       title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
     });
@@ -164,5 +477,4 @@
   </script>
 </body>
 </html>
-
 

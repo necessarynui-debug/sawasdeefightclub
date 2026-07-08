@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TQGYHBHHT3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TQGYHBHHT3');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking Checkout | Sawasdee Fight Club</title>
+  <link rel="icon" type="image/png" href="./assets/sf-logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --red:#dc2626; --dark:#0f172a; --mid:#475569; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc; --gold:#d97706; --radius:12px; --radius-sm:8px; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--dark); background: var(--soft); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { height: 60px; padding: 0 2rem; display:flex; align-items:center; gap:1rem; background:var(--dark); color:#fff; }
+    .brand { display:flex; align-items:center; gap:.65rem; font-weight:800; }
+    .brand-mark { display:block; width:32px; height:32px; border-radius:7px; overflow:hidden; box-shadow:0 0 0 1px rgba(255,255,255,.18); }
+    .language-select { margin-left:auto; min-height:36px; border:1px solid rgba(255,255,255,.18); border-radius:8px; padding:0 .55rem; color:#fff; background:rgba(255,255,255,.08); font:inherit; font-size:.82rem; font-weight:800; outline:none; }
+    .language-select option { color: var(--dark); }
+    .wrap { width:min(1120px, calc(100% - 32px)); margin: 2rem auto 4rem; }
+    .heading { margin-bottom: 1.25rem; }
+    .eyebrow { color: var(--red); text-transform: uppercase; letter-spacing:.08em; font-size:.75rem; font-weight:900; }
+    h1 { margin-top:.35rem; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:1.25rem; align-items:start; }
+    .panel { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:1.25rem; }
+    .form-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:1rem; }
+    label { display:grid; gap:.4rem; color:var(--mid); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    input, select, textarea { width:100%; min-height:44px; border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:.65rem .75rem; font:inherit; color:var(--dark); background:#fff; }
+    textarea { min-height:90px; resize:vertical; }
+    .full { grid-column:1 / -1; }
+    .field-note { color:var(--muted); font-size:.78rem; line-height:1.5; text-transform:none; letter-spacing:0; font-weight:600; }
+    .accommodation-preview { grid-column:1 / -1; display:grid; grid-template-columns:220px 1fr; gap:1rem; border:1px solid var(--line); border-radius:var(--radius); padding:.9rem; background:linear-gradient(180deg,#fff,#f8fafc); }
+    .accommodation-photo { min-height:150px; border-radius:10px; background:var(--photo), linear-gradient(135deg,#1e293b,#dc2626); background-size:cover; background-position:center; overflow:hidden; position:relative; }
+    .accommodation-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 35%,rgba(15,23,42,.72)); }
+    .accommodation-badge { position:absolute; left:.75rem; bottom:.7rem; z-index:1; color:#fff; font-size:.74rem; font-weight:900; background:rgba(220,38,38,.9); border-radius:999px; padding:.35rem .55rem; }
+    .accommodation-info { display:grid; gap:.65rem; align-content:start; }
+    .accommodation-head { display:flex; justify-content:space-between; gap:1rem; align-items:start; }
+    .accommodation-head h3 { font-size:1.08rem; line-height:1.2; }
+    .accommodation-price { color:var(--red); font-weight:900; white-space:nowrap; }
+    .accommodation-desc { color:var(--mid); font-size:.9rem; line-height:1.55; }
+    .amenities { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .amenities span { border:1px solid #fecaca; background:#fff1f2; color:#991b1b; border-radius:999px; padding:.35rem .55rem; font-size:.74rem; font-weight:800; }
+    .transfer-hint { grid-column:1 / -1; display:flex; justify-content:space-between; gap:1rem; align-items:center; border:1px solid #fed7aa; background:#fff7ed; color:#92400e; border-radius:var(--radius-sm); padding:.85rem; font-size:.86rem; line-height:1.5; }
+    .transfer-hint strong { color:#7c2d12; }
+    .transfer-hint.blocked { border-color:#fecaca; background:#fef2f2; color:#991b1b; }
+    .transfer-hint.blocked strong { color:#7f1d1d; }
+    .special-request-link { display:inline-flex; margin-top:.35rem; font-weight:900; color:var(--red); text-decoration:underline; text-underline-offset:3px; }
+    .options { display:grid; gap:.75rem; margin-top:.75rem; }
+    .option { display:flex; justify-content:space-between; gap:1rem; align-items:center; border:1px solid var(--line); border-radius:var(--radius-sm); padding:.85rem; }
+    .option span { color:var(--muted); font-size:.86rem; }
+    .summary { position:sticky; top:1rem; display:grid; gap:.85rem; }
+    .summary-row { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding-bottom:.7rem; color:var(--mid); }
+    .total { display:flex; justify-content:space-between; align-items:end; padding-top:.45rem; }
+    .total strong { color:var(--red); font-size:2rem; }
+    .button { width:100%; min-height:48px; border:0; border-radius:var(--radius-sm); background:var(--red); color:#fff; font-weight:900; cursor:pointer; }
+    .button:disabled { background:#cbd5e1; color:#64748b; cursor:not-allowed; }
+    .note { color:var(--muted); font-size:.82rem; line-height:1.6; background:#fff7ed; border:1px solid #fed7aa; border-radius:var(--radius-sm); padding:.85rem; }
+    .success { display:none; margin-top:1rem; border:1px solid #bbf7d0; background:#f0fdf4; color:#166534; border-radius:var(--radius-sm); padding:1rem; font-weight:800; }
+    @media (max-width: 900px) { .grid, .form-grid, .accommodation-preview { grid-template-columns:1fr; } .full, .accommodation-preview, .transfer-hint { grid-column:auto; } .summary { position:static; } .accommodation-photo { min-height:190px; } .transfer-hint { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="7" fill="#dc2626"/><text x="16" y="23" font-family="Arial Black,Arial,sans-serif" font-size="17" font-weight="900" fill="white" text-anchor="middle">SF</text></svg><span>Sawasdee Fight Club</span></a>
+    <select class="language-select" data-language-select aria-label="Language"></select>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <p class="eyebrow" data-i18n="checkoutEyebrow">Booking checkout mockup</p>
+      <h1 id="title" data-i18n="checkoutTitle">Book your Muay Thai camp</h1>
+    </div>
+    <div class="grid">
+      <section class="panel">
+        <div class="form-grid">
+          <label><span data-i18n="checkoutPackage">Package</span>
+            <select id="packageSelect"></select>
+          </label>
+          <label><span data-i18n="checkoutStart">Start date</span>
+            <input type="date" id="startDate">
+          </label>
+          <label><span data-i18n="checkoutTrainees">Number of trainees</span>
+            <input type="number" id="traineeCount" min="1" max="20" value="1">
+          </label>
+          <label><span>Accommodation near camp</span>
+            <select id="roomSelect"></select>
+            <small class="field-note">Choose nearby camp accommodation, shared room, or no accommodation. Private rooms fit up to 3 trainees; 4+ trainees add another room.</small>
+          </label>
+          <div class="accommodation-preview" id="accommodationPreview">
+            <div class="accommodation-photo" id="accommodationPhoto">
+              <span class="accommodation-badge" id="accommodationDistance"></span>
+            </div>
+            <div class="accommodation-info">
+              <div class="accommodation-head">
+                <h3 id="accommodationName">Accommodation</h3>
+                <strong class="accommodation-price" id="accommodationPrice"></strong>
+              </div>
+              <p class="accommodation-desc" id="accommodationDesc"></p>
+              <div class="amenities" id="accommodationAmenities"></div>
+            </div>
+          </div>
+          <label><span data-i18n="checkoutTransfer">Airport transfer</span>
+            <select id="transferSelect">
+              <option value="0">No transfer</option>
+              <option value="1">One-way airport pickup</option>
+              <option value="2">Round-trip airport transfer</option>
+            </select>
+          </label>
+          <div class="transfer-hint" id="transferHint"></div>
+          <label><span data-i18n="checkoutName">Full name</span>
+            <input type="text" placeholder="Passport name">
+          </label>
+          <label><span data-i18n="checkoutEmail">Email</span>
+            <input type="email" placeholder="name@example.com">
+          </label>
+          <label><span data-i18n="checkoutFlight">Flight number</span>
+            <input type="text" placeholder="Optional">
+          </label>
+          <label><span data-i18n="checkoutCard">Card number</span>
+            <input type="text" placeholder="4242 4242 4242 4242">
+          </label>
+          <label class="full"><span data-i18n="checkoutNotes">Notes for the camp</span>
+            <textarea placeholder="Training level, injuries, arrival time, room preference..."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <aside class="panel summary">
+        <h2 id="campName">Camp</h2>
+        <div class="summary-row"><span>Location</span><strong id="locationText"></strong></div>
+        <div class="summary-row"><span data-i18n="checkoutTrainees">Trainees</span><strong id="traineeText">1</strong></div>
+        <div class="summary-row"><span>Package</span><strong id="packageText"></strong></div>
+        <div class="summary-row"><span>Nearby accommodation</span><strong id="roomText"></strong></div>
+        <div class="summary-row"><span>Transfer</span><strong id="transferText"></strong></div>
+        <div class="total"><span data-i18n="checkoutTotal">Total due</span><strong id="totalText">฿0</strong></div>
+        <button class="button" id="payButton" type="button" data-i18n="checkoutPay">Pay by card</button>
+        <div class="note" data-i18n="checkoutPrototype">Prototype only: this button simulates card payment. Real payment should connect to Stripe, Omise/Opn Payments, or another payment gateway.</div>
+        <div class="success" id="successBox" data-i18n="checkoutSuccess">Booking request created. A real system would now send confirmation email and payment receipt.</div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="./assets/i18n.js"></script>
+  <script src="./assets/camps-data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const campId = Number(params.get('id')) || 1;
+    const camp = (window.MUAY_THAI_CAMPS || []).find(item => item.id === campId) || window.MUAY_THAI_CAMPS[0];
+    const base = Number(String(camp.priceLabel).replace(/[^\d]/g, '')) || 5000;
+    const transferBase = { Central: 1200, North: 900, Northeast: 1100, East: 1600, South: 1200 }[camp.region] || 1200;
+    const packages = [
+      { label: '1 Week Training', price: base },
+      { label: '2 Week Training', price: Math.round(base * 1.85) },
+      { label: '1 Month Training', price: Math.round(base * 3.45) }
+    ];
+    const accommodationPhotos = [
+      './assets/hero-muaythai-camp.png',
+      './assets/popup-muaythai-training.png',
+      './assets/hero-muaythai-training-loop.webp'
+    ];
+    const rooms = [
+      {
+        label: 'No accommodation',
+        price: 0,
+        billing: 'none',
+        distance: 'Training only',
+        photo: accommodationPhotos[0],
+        desc: `Book training at ${camp.name} only. Choose this if you already have your own hotel or apartment.`,
+        amenities: ['Training only', 'No room charge', 'Use your own stay']
+      },
+      {
+        label: `${camp.city} Shared Room`,
+        price: Math.round(base * 0.35),
+        billing: 'bed',
+        distance: '3-5 min walk',
+        photo: accommodationPhotos[0],
+        desc: `Budget shared-room option near ${camp.name}. Good for solo trainees who are comfortable sharing with other camp guests.`,
+        amenities: ['Shared room', 'Shared bathroom', 'Wi-Fi', 'Budget friendly']
+      },
+      {
+        label: `${camp.city} Camp Guesthouse`,
+        price: Math.round(base * 0.65),
+        billing: 'room',
+        distance: '3-5 min walk',
+        photo: accommodationPhotos[0],
+        desc: `Simple private rooms close to ${camp.name}. Best for trainees who want the lowest price and quick access to morning training.`,
+        amenities: ['Private room', 'Air-con', 'Wi-Fi', 'Laundry nearby']
+      },
+      {
+        label: `${camp.city} Training Residence`,
+        price: Math.round(base * 1.05),
+        billing: 'room',
+        distance: '5-8 min walk',
+        photo: accommodationPhotos[1],
+        desc: `Comfortable trainee-friendly stay near the camp with better room space, workspace, and easy food options around ${camp.city}.`,
+        amenities: ['Queen bed', 'Desk', 'Mini fridge', 'Weekly cleaning']
+      },
+      {
+        label: `${camp.city} Recovery Hotel`,
+        price: Math.round(base * 1.55),
+        billing: 'room',
+        distance: '8-12 min ride',
+        photo: accommodationPhotos[2],
+        desc: `A quieter hotel option for recovery days, couples, or longer stays. More comfort while staying within easy reach of the camp.`,
+        amenities: ['Pool access', 'Breakfast', 'Gym access', '24h reception']
+      }
+    ];
+
+    document.title = `Book ${camp.name} | Sawasdee Fight Club`;
+    title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
+    campName.textContent = camp.name;
+    locationText.textContent = `${camp.city}, ${camp.province}`;
+    packageSelect.innerHTML = packages.map((pkg, index) => `<option value="${index}">${pkg.label} · ฿${pkg.price.toLocaleString()} / trainee</option>`).join('');
+    roomSelect.innerHTML = rooms.map((room, index) => `<option value="${index}">${room.label}${room.price ? ` · ฿${room.price.toLocaleString()} / trainee` : ''}</option>`).join('');
+
+    function updateTotal() {
+      const pkg = packages[Number(packageSelect.value)];
+      const room = rooms[Number(roomSelect.value)];
+      const trainees = Math.max(1, Number(traineeCount.value) || 1);
+      const transferCount = Number(transferSelect.value);
+      const packageTotal = pkg.price * trainees;
+      const roomTotal = room.price * trainees;
+      const transferPrice = transferBase * transferCount;
+      const total = packageTotal + roomTotal + transferPrice;
+      traineeText.textContent = `${trainees}`;
+      packageText.textContent = `฿${packageTotal.toLocaleString()}`;
+      roomText.textContent = room.price ? `฿${roomTotal.toLocaleString()}` : 'None';
+      transferText.textContent = transferPrice ? `฿${transferPrice.toLocaleString()}` : 'None';
+      totalText.textContent = `฿${total.toLocaleString()}`;
+    }
+    packageSelect.innerHTML = packages.map((pkg, index) => `<option value="${index}">${pkg.label} · ฿${pkg.price.toLocaleString()} / trainee</option>`).join('');
+    function formatAccommodationOption(room) {
+      if (room.billing === 'none') return room.label;
+      const unit = room.billing === 'bed' ? 'bed' : 'room';
+      return `${room.label} · ฿${room.price.toLocaleString()} / ${unit}`;
+    }
+
+    roomSelect.innerHTML = rooms.map((room, index) => `<option value="${index}">${formatAccommodationOption(room)}</option>`).join('');
+
+    function getTransferVehicle(trainees) {
+      if (trainees > 16) {
+        return {
+          type: 'Special Request required',
+          oneWay: 0,
+          blocked: true,
+          note: 'Groups over 16 trainees cannot book airport transfer here. Please use the Special Request menu on the homepage so our team can arrange transport manually.'
+        };
+      }
+      if (trainees >= 9) {
+        return {
+          type: '2 Private Vans',
+          oneWay: Math.round(transferBase * 1.85 * 2),
+          note: '9-16 trainees require 2 vans for passengers and luggage.'
+        };
+      }
+      if (trainees >= 5) {
+        return {
+          type: 'Private Van',
+          oneWay: Math.round(transferBase * 1.85),
+          note: '5-8 trainees require 1 private van with extra luggage space.'
+        };
+      }
+      return {
+        type: 'Private Car',
+        oneWay: transferBase,
+        note: '1-4 trainees can use a standard private car.'
+      };
+    }
+
+    function getAccommodationRoomCount(trainees) {
+      return Math.max(1, Math.ceil(trainees / 3));
+    }
+
+    function getAccommodationCharge(room, trainees) {
+      if (room.billing === 'none') {
+        return { total: 0, label: 'None' };
+      }
+      if (room.billing === 'bed') {
+        const total = room.price * trainees;
+        return { total, label: `${room.label} · ${trainees} bed${trainees > 1 ? 's' : ''} · ฿${total.toLocaleString()}` };
+      }
+      const roomCount = getAccommodationRoomCount(trainees);
+      const total = room.price * roomCount;
+      return { total, label: `${room.label} · ${roomCount} room${roomCount > 1 ? 's' : ''} · ฿${total.toLocaleString()}` };
+    }
+
+    function updateAccommodationPreview() {
+      const room = rooms[Number(roomSelect.value)] || rooms[0];
+      accommodationName.textContent = room.label;
+      accommodationPrice.textContent = room.billing === 'none'
+        ? 'No room charge'
+        : `฿${room.price.toLocaleString()} / ${room.billing === 'bed' ? 'bed' : 'room'}`;
+      accommodationDistance.textContent = room.distance;
+      accommodationDesc.textContent = room.desc;
+      accommodationAmenities.innerHTML = room.amenities.map(item => `<span>${item}</span>`).join('');
+      accommodationPhoto.style.setProperty('--photo', `linear-gradient(180deg, transparent, rgba(15,23,42,.2)), url("${room.photo}")`);
+    }
+
+    function updateTotal() {
+      const pkg = packages[Number(packageSelect.value)];
+      const room = rooms[Number(roomSelect.value)] || rooms[0];
+      const trainees = Math.max(1, Number(traineeCount.value) || 1);
+      const transferCount = Number(transferSelect.value);
+      const vehicle = getTransferVehicle(trainees);
+      const accommodation = getAccommodationCharge(room, trainees);
+      const packageTotal = pkg.price * trainees;
+      const roomTotal = accommodation.total;
+      const transferPrice = vehicle.blocked ? 0 : vehicle.oneWay * transferCount;
+      const total = packageTotal + roomTotal + transferPrice;
+      traineeText.textContent = `${trainees}`;
+      packageText.textContent = `฿${packageTotal.toLocaleString()}`;
+      roomText.textContent = accommodation.label;
+      transferText.textContent = vehicle.blocked ? 'Special Request required' : (transferPrice ? `${vehicle.type} · ฿${transferPrice.toLocaleString()}` : 'None');
+      totalText.textContent = `฿${total.toLocaleString()}`;
+      transferHint.classList.toggle('blocked', Boolean(vehicle.blocked));
+      transferHint.innerHTML = vehicle.blocked
+        ? `<div><strong>${vehicle.type}</strong><br>${vehicle.note}<br><a class="special-request-link" href="./index.html#planner">Open Special Request on homepage</a></div><strong>Not available</strong>`
+        : `<div><strong>${vehicle.type}</strong><br>${vehicle.note}</div><strong>${transferCount ? `฿${transferPrice.toLocaleString()}` : 'No transfer'}</strong>`;
+      payButton.disabled = Boolean(vehicle.blocked);
+      payButton.textContent = vehicle.blocked ? 'Use Special Request' : 'Pay by card';
+      updateAccommodationPreview();
+    }
+
+    [packageSelect, roomSelect, transferSelect, traineeCount].forEach(control => control.addEventListener('change', updateTotal));
+    traineeCount.addEventListener('input', updateTotal);
+    payButton.addEventListener('click', () => successBox.style.display = 'block');
+    window.addEventListener('sfc:language-change', () => {
+      title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
+    });
+    window.SFC_initLanguageSwitcher();
+    title.textContent = `${SFC_t('checkoutTitle')}: ${camp.name}`;
+    updateTotal();
+  </script>
+</body>
+</html>

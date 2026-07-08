@@ -15,11 +15,12 @@
       '<div class="sf-popup__panel">',
       '  <button class="sf-popup__close" type="button" aria-label="Close popup">&times;</button>',
       '  <div class="sf-popup__content">',
-      '    <span class="sf-popup__eyebrow">Training camp update</span>',
-      '    <h2 class="sf-popup__title" id="sf-popup-title">Up coming</h2>',
-      '    <p class="sf-popup__copy">Register your Muay Thai camp and prepare your profile for international trainees looking to train in Thailand.</p>',
+      '    <span class="sf-popup__eyebrow">For Muay Thai camps in Thailand</span>',
+      '    <h2 class="sf-popup__title" id="sf-popup-title">Register your camp</h2>',
+      '    <p class="sf-popup__copy">Add your camp details, packages, rooms, photos, airport pickup, and booking information so we can prepare your profile for international trainees.</p>',
       '    <div class="sf-popup__actions">',
       '      <a class="sf-popup__button" href="./muaythai-camp-registration-form-emailjs.html">Register your camp</a>',
+      '      <button class="sf-popup__secondary" type="button">Maybe later</button>',
       '    </div>',
       '  </div>',
       '</div>'
@@ -29,6 +30,10 @@
     document.body.classList.add('sf-popup-open');
 
     popup.querySelector('.sf-popup__close').addEventListener('click', function () {
+      closePopup(popup);
+    });
+
+    popup.querySelector('.sf-popup__secondary').addEventListener('click', function () {
       closePopup(popup);
     });
 
