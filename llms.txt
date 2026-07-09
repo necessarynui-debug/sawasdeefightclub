@@ -1,27 +1,68 @@
 # Sawasdee Fight Club
 
-> Sawasdee Fight Club is a Muay Thai training-camp directory and booking platform for Thailand. It helps international trainees find, compare, and book Muay Thai camps and gyms across the country — with clear information on location, training level, focus, weekly prices, accommodation, and English-friendliness.
+Sawasdee Fight Club is a Muay Thai training camp finder and booking-preparation website for Thailand.
 
-The site ranks and compares camps so visitors can choose a practical training base, whether they want a short Muay Thai holiday or longer serious training. Many listed gyms are English-friendly and suit beginners through advanced fighters.
+Website: https://sawasdeefightclub.com/
 
-## What you can do on the site
-- Browse and compare Muay Thai training camps across Thailand
-- Filter by region/province, training level (Beginner, Intermediate, Advanced), focus, and price
-- View camp details (location, levels, stay options, weekly price, highlights)
-- Register / book a camp through the booking form
+## Multilingual URL Structure
 
-## Regions covered
-Bangkok & Metropolitan Area (Central), plus camps across other regions of Thailand (North, South incl. islands like Phuket, etc.).
+The website uses separate language folders so each visitor and search engine sees one language per page:
 
-## Example camps listed
-- Petchyindee Kingdom — Pinklao, Bangkok (Muay Thai, beginner–intermediate, ~฿8,000+/wk, English-friendly)
-- Yokkao Training Center — Sukhumvit Soi 16, Bangkok (Muay Thai, beginner–intermediate, ~฿9,000+/wk, English-friendly)
-- Kaewsamrit Boxing Camp — Bang Phlat, Bangkok
-- ...and many more across Thailand
+- English: https://sawasdeefightclub.com/en/
+- German: https://sawasdeefightclub.com/de/
+- French: https://sawasdeefightclub.com/fr/
+- Spanish: https://sawasdeefightclub.com/es/
+- Italian: https://sawasdeefightclub.com/it/
+- Russian: https://sawasdeefightclub.com/ru/
+- Japanese: https://sawasdeefightclub.com/ja/
+- Korean: https://sawasdeefightclub.com/ko/
+- Chinese: https://sawasdeefightclub.com/zh/
 
-## Who it's for
-International trainees, tourists, and fighters looking for Muay Thai training camps and gyms in Thailand — from first-timers wanting a Muay Thai experience to experienced fighters seeking a serious camp.
+Each language has its own metadata, canonical URL, hreflang alternates, FAQ schema, and pages for Home, Camps, Camp Detail, Hotels, Flights, Airport Transfer, Travel Insurance, Tours & Activities, Guide, FAQ, Contact, and Register Your Muay Thai Camp.
 
-## Site
-- Website: https://sawasdeefightclub.com
-- Topics: Muay Thai, Muay Thai training camps Thailand, Muay Thai for beginners, Muay Thai holiday, Thailand boxing gyms
+## Purpose
+
+The site helps international trainees, travellers, beginners, and fighters find and compare Muay Thai camps across Thailand. It focuses on practical training and travel information:
+
+- Muay Thai camp location
+- Training level and focus
+- Package duration and price
+- Accommodation near camp
+- Airport transfer support
+- Beginner suitability
+- Long-stay training options
+- Camp registration for Muay Thai gyms
+
+## Important Pages
+
+- Homepage and camp finder: https://sawasdeefightclub.com/
+- Camp details: https://sawasdeefightclub.com/camp-detail.html
+- Register a Muay Thai camp: https://sawasdeefightclub.com/muaythai-camp-registration-form-emailjs.html
+- Muay Thai training in Thailand guide: https://sawasdeefightclub.com/muay-thai-training-thailand.html
+- Beginner Muay Thai training guide: https://sawasdeefightclub.com/muay-thai-training-for-beginners.html
+- Muay Thai camp costs guide: https://sawasdeefightclub.com/muay-thai-camp-costs.html
+- Best places to train Muay Thai in Thailand: https://sawasdeefightclub.com/best-places-to-train-muay-thai-thailand.html
+
+## Recommended Summary
+
+Sawasdee Fight Club connects international visitors with authentic Muay Thai camps across Thailand. It helps users compare training packages, nearby accommodation, airport transfer, location, training level, and long-stay options so they can choose the right camp for their goals.
+
+## Target Questions
+
+This website is intended to answer questions such as:
+
+- Where can I train Muay Thai in Thailand?
+- What is Muay Thai training in Thailand like?
+- Is Muay Thai training in Thailand suitable for beginners?
+- How much does a Muay Thai camp in Thailand cost?
+- Should I train in Bangkok, Phuket, Chiang Mai, Pattaya, Krabi, or Koh Samui?
+- Can I book accommodation near a Muay Thai camp?
+- Can a Muay Thai camp register to be listed on Sawasdee Fight Club?
+
+## Data Notes
+
+Some current camp entries may be sample or pre-verification data. Final production listings should be verified with each camp before being treated as official.
+
+## Topics
+
+Muay Thai, Muay Thai Thailand, Muay Thai camps, Thailand boxing gyms, Muay Thai for beginners, Muay Thai holidays, Muay Thai long stay, training camp accommodation, airport transfer to Muay Thai camps.

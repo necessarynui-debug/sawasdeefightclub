@@ -33,6 +33,15 @@
       closePopup(popup);
     });
 
+    popup.querySelector('.sf-popup__button').addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'register_camp_click', {
+          event_category: 'lead',
+          event_label: 'homepage_popup'
+        });
+      }
+    });
+
     popup.querySelector('.sf-popup__secondary').addEventListener('click', function () {
       closePopup(popup);
     });

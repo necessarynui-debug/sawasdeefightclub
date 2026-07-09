@@ -12,6 +12,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Booking Checkout | Sawasdee Fight Club</title>
+  <meta name="description" content="Prepare a Muay Thai camp booking request with package duration, nearby accommodation, airport transfer, and trainee details.">
+  <link rel="canonical" href="https://sawasdeefightclub.com/checkout.html">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sawasdee Fight Club">
+  <meta property="og:title" content="Muay Thai Camp Booking Checkout">
+  <meta property="og:description" content="Preview Muay Thai training packages, accommodation, and airport transfer before submitting a booking request.">
+  <meta property="og:image" content="https://sawasdeefightclub.com/og-image.png">
   <link rel="icon" type="image/png" href="./assets/sf-logo.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -489,6 +497,13 @@
       payload.reference = ref;
       window.SFC_LAST_BOOKING_PAYLOAD = payload;
       console.log('SFC booking payload', payload);
+      if (typeof gtag === 'function') {
+        gtag('event', 'booking_request_prepared', {
+          event_category: 'booking',
+          event_label: camp.name,
+          value: payload.totals.total_thb
+        });
+      }
       successBox.style.display = 'block';
       successBox.textContent = `Booking request prepared. Reference ${ref}. Backend payload is available as window.SFC_LAST_BOOKING_PAYLOAD.`;
     });

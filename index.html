@@ -16,6 +16,16 @@
 
   <meta name="description" content="Find, compare, and book Muay Thai training camps across Thailand. English-friendly gyms with prices, locations, levels, accommodation, airport transfer, and travel planning tools.">
   <link rel="canonical" href="https://sawasdeefightclub.com/">
+  <link rel="alternate" hreflang="en" href="https://sawasdeefightclub.com/en/">
+  <link rel="alternate" hreflang="de" href="https://sawasdeefightclub.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://sawasdeefightclub.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://sawasdeefightclub.com/es/">
+  <link rel="alternate" hreflang="it" href="https://sawasdeefightclub.com/it/">
+  <link rel="alternate" hreflang="ru" href="https://sawasdeefightclub.com/ru/">
+  <link rel="alternate" hreflang="ja" href="https://sawasdeefightclub.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://sawasdeefightclub.com/ko/">
+  <link rel="alternate" hreflang="zh" href="https://sawasdeefightclub.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://sawasdeefightclub.com/en/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f172a">
 
@@ -157,6 +167,17 @@
       transition: background .15s; white-space: nowrap;
     }
     .nav-action:hover { background: var(--red-dark); }
+    .site-language-select {
+      height: 38px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      background: rgba(15,23,42,0.86);
+      color: #fff;
+      padding: 0 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      outline: none;
+    }
 
     .hero {
       position: relative; overflow: hidden;
@@ -795,8 +816,9 @@
       .hotel-search-btn { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
-      .topbar { padding: 0 1rem; gap: 1rem; }
+      .topbar { padding: 0 1rem; gap: .75rem; }
       .nav-links { display: none; }
+      .site-language-select { margin-left: auto; max-width: 82px; }
       .hero-copy { font-size: 1rem; }
       .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
       .results-area { padding: 1rem; }
@@ -825,6 +847,17 @@
       <a href="#planner">Plan</a>
     </nav>
     <a class="nav-action" href="#camps">Find camps</a>
+    <select class="site-language-select" aria-label="Choose language" onchange="if(this.value) location.href=this.value">
+      <option value="/en/" selected>EN</option>
+      <option value="/de/">DE</option>
+      <option value="/fr/">FR</option>
+      <option value="/es/">ES</option>
+      <option value="/it/">IT</option>
+      <option value="/ru/">RU</option>
+      <option value="/ja/">JP</option>
+      <option value="/ko/">KR</option>
+      <option value="/zh/">ZH</option>
+    </select>
   </header>
 
   <main id="home">
@@ -832,7 +865,7 @@
     <!-- Hero -->
     <section class="hero">
       <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="./assets/hero-muaythai-camp.png" aria-hidden="true">
-        <source src="./ad42ec02-b84a-4f5d-b403-e96b0a8ae5df.mp4" type="video/mp4">
+        <source src="./7381ad50-d671-452a-8f6b-90c1ea3b0241.mp4" type="video/mp4">
       </video>
       <div class="hero-content">
         <p class="eyebrow">Train Muay Thai across Thailand</p>

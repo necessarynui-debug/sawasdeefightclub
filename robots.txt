@@ -3,5 +3,11 @@ Allow: /
 Disallow: /checkout.html
 Disallow: /thank-you.html
 Disallow: /registration-success.html
+Allow: /muaythai-camp-registration-form-emailjs.html
+Allow: /muay-thai-training-thailand.html
+Allow: /muay-thai-training-for-beginners.html
+Allow: /muay-thai-camp-costs.html
+Allow: /best-places-to-train-muay-thai-thailand.html
 
 Sitemap: https://sawasdeefightclub.com/sitemap.xml
+Sitemap: https://sawasdeefightclub.com/sitemap-multilingual.xml

@@ -21,6 +21,18 @@ The site currently supports:
 - `muaythai-camp-registration-form-emailjs.html` - camp registration form for Muay Thai gyms
 - `registration-success.html` - registration success page
 - `thank-you.html` - general thank-you page
+- `muay-thai-training-thailand.html` - SEO/AEO guide for training in Thailand
+- `muay-thai-training-for-beginners.html` - beginner training guide
+- `muay-thai-camp-costs.html` - camp pricing guide
+- `best-places-to-train-muay-thai-thailand.html` - regional training guide
+
+## Multilingual SEO Pages
+
+- `build-multilingual-seo-pages.mjs` generates the multilingual SEO/GEO/AEO page structure.
+- Generated language folders: `en`, `de`, `fr`, `es`, `it`, `ru`, `ja`, `ko`, and `zh`.
+- Each language folder contains Home, Muay Thai Camps, Camp Detail, Hotels, Flights, Airport Transfer, Travel Insurance, Tours & Activities, Blog / Guide, FAQ, Contact, and Register Your Muay Thai Camp pages.
+- `sitemap-multilingual.xml` lists all multilingual URLs for search engines.
+- Each generated page includes canonical tags, hreflang alternates, Open Graph metadata, Google Analytics, and FAQ schema.
 
 ## Data Files
 
@@ -86,6 +98,7 @@ Supabase files are included for the future backend:
 - `supabase-full-setup.sql`
 - `DATABASE_SETUP.md`
 - `SYSTEM_DATA_FLOW_AUDIT.md`
+- `SEO_GEO_AEO_SETUP.md`
 
 Planned backend flow:
 
