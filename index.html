@@ -48,6 +48,53 @@
     "knowsAbout": ["Muay Thai", "Muay Thai training camps", "Thailand boxing gyms", "Muay Thai for beginners", "Muay Thai holidays"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Sawasdee Fight Club",
+    "url": "https://sawasdeefightclub.com/",
+    "description": "Find, compare, and book Muay Thai training camps across Thailand.",
+    "inLanguage": "en",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://sawasdeefightclub.com/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Sawasdee Fight Club?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sawasdee Fight Club is a Muay Thai training camp finder and booking platform for international visitors who want to train in Thailand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can beginners find Muay Thai camps in Thailand?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The site helps beginners compare Muay Thai camps by region, training level, price, accommodation, and travel support."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Sawasdee Fight Club include accommodation and airport transfer information?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Camp listings and booking previews can include nearby accommodation, room details, and airport transfer options when available."
+        }
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="./assets/sf-logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
@@ -542,6 +589,14 @@
     }
     .planner-steps article.step-services a:hover { background: rgba(217,119,6,0.15); }
 
+    .guide-section { padding: 3rem 0 4rem; background: #fff; }
+    .section-inner { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .guide-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.15rem; background: #fff; box-shadow: 0 10px 24px rgba(15,23,42,.06); }
+    .guide-card strong { display: block; color: var(--dark); font-size: 1rem; margin-bottom: .45rem; }
+    .guide-card p { color: var(--text-muted); font-size: .88rem; line-height: 1.6; margin-bottom: .8rem; }
+    .guide-card a { color: var(--red); font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+
     .planner-steps article.step-special {
       border-color: rgba(220,38,38,0.4);
       background: linear-gradient(135deg, rgba(220,38,38,0.12), rgba(217,119,6,0.08));
@@ -746,6 +801,7 @@
       .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
       .results-area { padding: 1rem; }
       .services-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
       .special-form-grid { grid-template-columns: 1fr; }
       .special-field.full { grid-column: auto; }
       .thailand-map { min-height: 400px; }
@@ -775,7 +831,9 @@
 
     <!-- Hero -->
     <section class="hero">
-      <img class="hero-media" src="./assets/hero-muaythai-camp.png" alt="" aria-hidden="true">
+      <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="./assets/hero-muaythai-camp.png" aria-hidden="true">
+        <source src="./ad42ec02-b84a-4f5d-b403-e96b0a8ae5df.mp4" type="video/mp4">
+      </video>
       <div class="hero-content">
         <p class="eyebrow">Train Muay Thai across Thailand</p>
         <h1>Find the right Thai fight camp for your level, style, and stay.</h1>
@@ -1067,6 +1125,38 @@
 
       </div>
 
+    </section>
+
+    <section class="guide-section" id="guides">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="eyebrow">Muay Thai guides</p>
+          <h2>Plan your training experience in Thailand</h2>
+          <p>Practical answers for travellers, beginners, long-stay trainees, and AI search engines looking for clear Muay Thai camp information.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <strong>Muay Thai training in Thailand</strong>
+            <p>What visitors can expect from real camp life, daily training, coaches, and local culture.</p>
+            <a href="./muay-thai-training-thailand.html">Read guide</a>
+          </article>
+          <article class="guide-card">
+            <strong>Muay Thai for beginners</strong>
+            <p>A simple guide for first-time trainees choosing a camp, package, and training schedule.</p>
+            <a href="./muay-thai-training-for-beginners.html">Read guide</a>
+          </article>
+          <article class="guide-card">
+            <strong>Muay Thai camp costs</strong>
+            <p>How prices work for one week, one month, accommodation, airport transfer, and long stays.</p>
+            <a href="./muay-thai-camp-costs.html">Read guide</a>
+          </article>
+          <article class="guide-card">
+            <strong>Best places to train</strong>
+            <p>Compare Bangkok, Phuket, Chiang Mai, Pattaya, Krabi, Samui, and regional Thai camps.</p>
+            <a href="./best-places-to-train-muay-thai-thailand.html">Read guide</a>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- Planner -->
