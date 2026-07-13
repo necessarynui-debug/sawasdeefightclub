@@ -86,6 +86,58 @@ function answerFor(lang, index) {
   return faqAnswers[lang.code]?.[index] || lang.description;
 }
 
+const pillarCards = {
+  en: [
+    { title: 'Train', text: 'Find Muay Thai training camps in Thailand with packages, accommodation, airport transfer, flights, insurance, tours, and beginner-friendly guides.' },
+    { title: 'Stay', text: 'Compare accommodation near camp, on-site rooms, shared rooms, hotels, and long-stay options.' },
+    { title: 'Fly + Transfer', text: 'Prepare flights, airport routes, pickup options, travel insurance, and local Thailand experiences.' }
+  ],
+  de: [
+    { title: 'Trainieren', text: 'Finde Muay Thai Camps in Thailand mit Trainingspaketen, Unterkunft, Flughafentransfer, Flügen, Versicherung und Guides für Anfänger.' },
+    { title: 'Übernachten', text: 'Vergleiche Unterkünfte nahe am Camp, Zimmer vor Ort, Gemeinschaftszimmer, Hotels und Long-Stay-Optionen.' },
+    { title: 'Flug + Transfer', text: 'Plane Flüge, Flughafenrouten, Abholoptionen, Reiseversicherung und lokale Thailand-Erlebnisse.' }
+  ],
+  fr: [
+    { title: 'S’entraîner', text: 'Trouvez des camps de Muay Thai en Thaïlande avec forfaits, hébergement, transfert aéroport, vols, assurance, tours et guides débutants.' },
+    { title: 'Séjourner', text: 'Comparez les hébergements près du camp, les chambres sur place, les chambres partagées, les hôtels et les options longue durée.' },
+    { title: 'Vol + Transfert', text: 'Préparez vos vols, itinéraires depuis l’aéroport, options de prise en charge, assurance voyage et expériences locales en Thaïlande.' }
+  ],
+  es: [
+    { title: 'Entrenar', text: 'Encuentra campamentos de Muay Thai en Tailandia con paquetes, alojamiento, traslado al aeropuerto, vuelos, seguro, tours y guías para principiantes.' },
+    { title: 'Alojamiento', text: 'Compara alojamientos cerca del campamento, habitaciones en el lugar, habitaciones compartidas, hoteles y opciones de larga estancia.' },
+    { title: 'Vuelo + Traslado', text: 'Prepara vuelos, rutas desde el aeropuerto, opciones de recogida, seguro de viaje y experiencias locales en Tailandia.' }
+  ],
+  it: [
+    { title: 'Allenamento', text: 'Trova camp di Muay Thai in Thailandia con pacchetti, alloggio, transfer aeroportuale, voli, assicurazione, tour e guide per principianti.' },
+    { title: 'Soggiorno', text: 'Confronta alloggi vicino al camp, camere in sede, camere condivise, hotel e opzioni long-stay.' },
+    { title: 'Volo + Transfer', text: 'Prepara voli, itinerari dall’aeroporto, opzioni di pickup, assicurazione viaggio ed esperienze locali in Thailandia.' }
+  ],
+  ru: [
+    { title: 'Тренировки', text: 'Найдите лагеря Муай Тай в Таиланде с пакетами тренировок, проживанием, трансфером из аэропорта, перелетами, страховкой, турами и гидами для новичков.' },
+    { title: 'Проживание', text: 'Сравните жилье рядом с лагерем, комнаты на территории, общие комнаты, отели и варианты для длительного проживания.' },
+    { title: 'Перелет + Трансфер', text: 'Подготовьте перелеты, маршруты из аэропорта, варианты встречи, туристическую страховку и местные впечатления в Таиланде.' }
+  ],
+  ja: [
+    { title: 'トレーニング', text: 'タイのムエタイキャンプを検索し、練習パッケージ、宿泊、空港送迎、航空券、保険、ツアー、初心者向けガイドを比較できます。' },
+    { title: '宿泊', text: 'キャンプ近くの宿泊施設、敷地内の部屋、相部屋、ホテル、長期滞在オプションを比較できます。' },
+    { title: '航空券 + 送迎', text: '航空券、空港からのルート、送迎オプション、旅行保険、タイ現地体験を準備できます。' }
+  ],
+  ko: [
+    { title: '훈련', text: '태국 무에타이 캠프를 찾고 훈련 패키지, 숙소, 공항 이동, 항공권, 보험, 투어, 초보자 가이드를 비교하세요.' },
+    { title: '숙소', text: '캠프 근처 숙소, 캠프 내 객실, 공용 객실, 호텔, 장기 숙박 옵션을 비교하세요.' },
+    { title: '항공 + 이동', text: '항공권, 공항 경로, 픽업 옵션, 여행 보험, 태국 현지 경험을 준비하세요.' }
+  ],
+  zh: [
+    { title: '训练', text: '查找泰国泰拳训练营，比较训练套餐、住宿、机场接送、机票、保险、旅游活动和初学者指南。' },
+    { title: '住宿', text: '比较训练营附近住宿、营内房间、合住房、酒店和长期住宿选项。' },
+    { title: '航班 + 接送', text: '准备航班、机场路线、接送选项、旅行保险和泰国当地体验。' }
+  ]
+};
+
+function pillarsFor(lang) {
+  return pillarCards[lang.code] || pillarCards.en;
+}
+
 const pageSlugs = [
   { slug: '', key: 'home', priority: '1.0' },
   { slug: 'camps/', key: 'camps', priority: '0.9' },
@@ -191,6 +243,7 @@ function html(lang, page) {
   const isHome = page.key === 'home';
   const title = isHome ? `${lang.title} | Sawasdee Fight Club` : `${displayName} | ${lang.title}`;
   const description = isHome ? lang.description : `${displayName} for Sawasdee Fight Club. ${lang.description}`;
+  const pillars = pillarsFor(lang);
 
   return `<!doctype html>
 <html lang="${lang.htmlLang}">
@@ -256,9 +309,7 @@ function html(lang, page) {
       ${pageSlugs.map(p => `<a href="/${lang.code}/${p.slug}">${esc(pageLabel(lang, p))}</a>`).join('\n      ')}
     </nav>
     <section class="grid" aria-label="Platform pillars">
-      <article class="card"><h2>Train</h2><p>${esc(lang.description)}</p></article>
-      <article class="card"><h2>Stay</h2><p>Compare accommodation near camp, on-site rooms, shared rooms, hotels, and long-stay options.</p></article>
-      <article class="card"><h2>Fly + Transfer</h2><p>Prepare flights, airport routes, pickup options, travel insurance, and local Thailand experiences.</p></article>
+      ${pillars.map(card => `<article class="card"><h2>${esc(card.title)}</h2><p>${esc(card.text)}</p></article>`).join('\n      ')}
     </section>
     <section class="section-title">
       <h2>${esc(lang.faq)}</h2>
